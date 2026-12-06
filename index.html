@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapitre 2 : Expériences comparatives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Manrope:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: un labo vivant, enthousiaste mais rigoureux, pour des étudiants ingénieurs
+   IDEA: le carnet de laboratoire du mortier Portland : deux formulations qui s'affrontent
+   PICTURE: une planche de Galton animée, puis des courbes, nuages de points et mini-vidéos sous-titrées
+   COLOUR and TYPE: graphite profond, corail (modifié), turquoise (non modifié), or pour l'essentiel ; Sora + Manrope, KaTeX
+   LAYOUT: héros pleine largeur, sections en bandes, chaque notion = texte + widget, quiz mobile d'abord */
+:root{color-scheme:dark;--bg:#101317;--bg2:#171b21;--card:#1c2129cc;--line:#2c333d;--ink:#eef1f4;--mute:#9aa4b1;--co:#ff6b4a;--te:#33c9b4;--go:#ffc857;--ok:#52d68a;--ko:#ff5d6c}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(36px,6vw,62px);font-weight:800}
+h2{font-size:clamp(28px,4vw,44px);font-weight:700}
+h3{font-size:21px;font-weight:700}
+p{margin:0 0 1em;max-width:68ch}
+a{color:var(--te)}
+#bgc{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+.blob{position:fixed;width:46vmax;height:46vmax;border-radius:50%;filter:blur(90px);opacity:.22;z-index:-2;animation:drift 26s ease-in-out infinite alternate}
+.b1{background:var(--co);top:-18vmax;left:-12vmax}.b2{background:var(--te);bottom:-20vmax;right:-14vmax;animation-delay:-9s}.b3{background:var(--go);top:40%;left:45%;width:28vmax;height:28vmax;opacity:.08;animation-delay:-15s}
+@keyframes drift{to{transform:translate(9vmax,7vmax) scale(1.15)}}
+nav{position:sticky;top:0;z-index:20;background:#101317e6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:6px;align-items:center;padding:10px max(4vw,12px);overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:var(--mute);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:99px;transition:.25s}
+nav a:hover,nav a.on{color:var(--ink);background:#ffffff14}
+nav a.qz{background:var(--co);color:#1a0d08}
+.band{padding:clamp(40px,6vw,90px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.pill{display:inline-block;font:700 13px Sora,sans-serif;padding:5px 12px;border-radius:99px;background:#ffffff12;border:1px solid var(--line);color:var(--go);margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,26px);backdrop-filter:blur(6px)}
+.key{border-left:3px solid var(--go);background:#ffc8570f;padding:14px 18px;border-radius:0 14px 14px 0;margin:18px 0}
+.key b{color:var(--go)}
+.eq{background:#0b0e12aa;border:1px solid var(--line);border-radius:16px;padding:6px 16px;margin:14px 0;overflow-x:auto}
+.co{color:var(--co)}.te{color:var(--te)}.go{color:var(--go)}
+.mute{color:var(--mute);font-size:14px}
+.fig{position:relative;min-height:260px}.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+svg text{font:12px Manrope,sans-serif;fill:var(--mute)}
+button,.btn{font:700 15px Manrope,sans-serif;min-height:44px;padding:10px 18px;border-radius:14px;border:1px solid var(--line);background:#ffffff10;color:var(--ink);cursor:pointer;transition:.2s;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button:hover,.btn:hover{background:#ffffff1f;transform:translateY(-1px)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--go);outline-offset:2px}
+.btn.p{background:var(--co);border-color:var(--co);color:#1b0c07}
+.btn.t{background:var(--te);border-color:var(--te);color:#06201c}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+input,select,textarea{font:16px Manrope,sans-serif;background:#0b0e12;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+textarea{width:100%;min-height:74px;resize:vertical}
+input[type=range]{width:100%;padding:0;accent-color:var(--go);background:none;border:0;min-height:32px}
+label{font-weight:600;font-size:14px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:14px 0}
+.stat{background:#0b0e12aa;border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat span{display:block;font-size:12.5px;color:var(--mute)}.stat b{font:700 21px Sora,sans-serif;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right}
+th{color:var(--mute);font-weight:600}th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button.on{background:var(--go);color:#211800;border-color:var(--go)}
+.verdict{font:700 18px Sora,sans-serif;padding:12px 16px;border-radius:14px;margin-top:10px}
+.v-r{background:#ff6b4a22;color:var(--co);border:1px solid #ff6b4a66}.v-a{background:#33c9b422;color:var(--te);border:1px solid #33c9b466}
+/* hero */
+.hero{min-height:calc(100vh - 56px);display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center}
+.hero h1 .g{background:linear-gradient(100deg,var(--co),var(--go) 50%,var(--te));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:sh 6s linear infinite}
+@keyframes sh{to{background-position:200% center}}
+.lead{font-size:19px;color:#cfd6de}
+.obj{list-style:none;padding:0;margin:20px 0;display:grid;gap:8px}
+.obj li{padding-left:28px;position:relative}.obj li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:14px;border-radius:4px;background:linear-gradient(135deg,var(--co),var(--te))}
+/* video frames */
+.vid{background:#07090ccc;border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 30px 80px -30px #000}
+.vid .scr{position:relative;aspect-ratio:16/11}
+.vid .scr canvas,.vid .scr svg{position:absolute;inset:0;width:100%;height:100%}
+.vid .bar{display:flex;align-items:center;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.vid .bar button{min-height:36px;padding:6px 12px;font-size:14px}
+.vid .tl{flex:1;height:5px;border-radius:9px;background:#ffffff1a;overflow:hidden}.vid .tl i{display:block;height:100%;width:0;background:var(--co)}
+.vid .cap{min-height:3.4em;padding:10px 16px 14px;font-size:15px;color:#dfe5ea;background:#00000040}
+.vid .ttl{padding:10px 16px 0;font:700 13px Sora,sans-serif;color:var(--go)}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.js .rv.in{opacity:1;transform:none}
+/* qr */
+.qrbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.qr{background:#fff;border-radius:14px;padding:8px;width:150px;height:150px;display:grid;place-items:center;flex:none}
+.qr svg{width:100%;height:100%}
+#qrBig{position:fixed;inset:0;background:#000d;z-index:50;display:none;place-items:center;padding:20px}
+#qrBig.on{display:grid}
+#qrBig .qr{width:min(80vmin,520px);height:min(80vmin,520px);padding:18px}
+/* decision tree */
+.tree button{margin:4px 6px 4px 0}
+.ans{font:700 20px Sora,sans-serif;color:var(--go);margin-top:10px}
+/* quiz */
+#quiz{background:linear-gradient(180deg,transparent,#0b0e12 18%)}
+.qwrap{max-width:720px;margin:0 auto}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.qbar{height:8px;border-radius:9px;background:#ffffff14;overflow:hidden;margin-bottom:16px}.qbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--co),var(--go));transition:width .5s}
+.qcard{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.qq{font:700 clamp(19px,3vw,24px)/1.3 Sora,sans-serif;margin:4px 0 16px}
+.opt{display:flex;width:100%;text-align:left;justify-content:flex-start;margin:8px 0;padding:14px 16px;font-size:16px;font-weight:600;border-radius:16px;gap:12px;align-items:center}
+.opt .l{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#ffffff14;font:700 14px Sora}
+.opt.ok{background:#52d68a26;border-color:var(--ok)}.opt.ok .l{background:var(--ok);color:#06210f}
+.opt.ko{background:#ff5d6c26;border-color:var(--ko);animation:shk .4s}.opt.ko .l{background:var(--ko);color:#2a0509}
+.opt.gone{opacity:.25;pointer-events:none}
+.opt:disabled{cursor:default;transform:none}
+@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.expl{margin-top:14px;padding:14px 16px;border-radius:14px;background:#0b0e12;border:1px solid var(--line);animation:pop .4s}
+.expl b.y{color:var(--ok)}.expl b.n{color:var(--ko)}
+.chip{font:700 13px Sora;padding:6px 10px;border-radius:99px;background:#ffffff12;white-space:nowrap}
+.streak{color:var(--go)}
+.ring{width:170px;height:170px;margin:0 auto 10px;display:block}
+.rev{border-top:1px solid var(--line);padding:12px 0}.rev .mute{display:block}
+#conf{position:fixed;inset:0;pointer-events:none;z-index:60;width:100%;height:100%}
+body.qmode .course{display:none}
+body.qmode #quiz{min-height:100vh;padding-top:24px}
+.qonly{display:none}body.qmode .qonly{display:block}
+footer{padding:40px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+
+/* v2 : progression segmentée, rail, transitions, bulles, histoire */
+nav .top{display:flex;align-items:center}
+nav .top .in{flex:1}
+.nring{flex:none;display:flex;align-items:center;gap:8px;padding:0 max(4vw,12px) 0 10px;font:700 13px Sora,sans-serif;white-space:nowrap}
+.nring svg{width:34px;height:34px;transform:rotate(-90deg)}
+.nring #rgTxt{min-width:7.5em;color:var(--mute)}
+@media(max-width:700px){.nring #rgTxt{display:none}}
+#seg{display:flex;gap:4px;padding:0 max(4vw,12px) 8px}
+#seg span{flex:1;height:5px;border-radius:9px;background:#ffffff12;overflow:hidden;cursor:pointer;position:relative}
+#seg span i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--co),var(--go))}
+#seg span.done i{background:var(--te)}
+#seg span.on{box-shadow:0 0 12px #ffc85766}
+#rail{position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:15;display:none;flex-direction:column;gap:16px}
+#rail::before{content:"";position:absolute;left:8px;top:8px;bottom:8px;width:2px;background:#ffffff14}
+#rail .fill{position:absolute;left:8px;top:8px;width:2px;height:0;background:linear-gradient(var(--co),var(--go),var(--te));transition:height .3s}
+#rail a{position:relative;display:block;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid #ffffff30;transition:.35s}
+#rail a.done{border-color:var(--te);background:var(--te)}
+#rail a.on{border-color:var(--go);background:var(--go);box-shadow:0 0 0 7px #ffc85722;transform:scale(1.2)}
+#rail a span{position:absolute;left:30px;top:50%;transform:translate(-8px,-50%);white-space:nowrap;font:700 13px Sora,sans-serif;color:var(--ink);background:#1c2129;border:1px solid var(--line);padding:5px 10px;border-radius:10px;opacity:0;pointer-events:none;transition:.25s}
+#rail a:hover span,#rail a:focus-visible span{opacity:1;transform:translate(0,-50%)}
+@media(min-width:1400px){#rail{display:flex}}
+#glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;z-index:-1;background:radial-gradient(circle,#ffc85712,transparent 62%);opacity:0;transition:opacity .6s}
+.blob{transition:translate 2.8s cubic-bezier(.5,0,.2,1),background-color 2.8s}
+/* interludes */
+.inter{min-height:66vh;display:grid;place-items:center;text-align:center;padding:60px max(6vw,16px);position:relative}
+.inter .n{font:800 clamp(70px,15vw,180px)/1 Sora,sans-serif;background:linear-gradient(180deg,#ffffff30,#ffffff00 85%);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:-.25em}
+.inter .hk{font:700 clamp(23px,3.6vw,40px)/1.22 Sora,sans-serif;max-width:24ch;margin:0 auto;text-wrap:balance}
+.inter .hk .w{display:inline-block;opacity:.13;transform:translateY(10px);transition:opacity .5s,transform .5s,color .5s}
+.inter .hk .w.lit{opacity:1;transform:none}
+.inter .hk .w.k{color:var(--go)}
+.inter .ln{width:0;height:2px;margin:26px auto 0;background:linear-gradient(90deg,transparent,var(--go),transparent);transition:width 1.4s}
+.inter.in .ln{width:min(60%,440px)}
+.inter .sc{margin-top:18px;color:var(--mute);font-size:14px}
+/* effets d'entrée propres à chaque section */
+.js [data-fx]>.wrap,.js [data-fx]>.qwrap{transition:clip-path 1.2s cubic-bezier(.7,0,.2,1),opacity 1s,transform 1.2s cubic-bezier(.2,.8,.2,1),filter 1s}
+.js [data-fx=wipe]:not(.in)>.wrap{clip-path:inset(0 100% 0 0)}
+.js [data-fx=wipe-r]:not(.in)>.wrap{clip-path:inset(0 0 0 100%)}
+.js [data-fx=curtain]:not(.in)>.wrap{clip-path:inset(50% 0 50% 0)}
+.js [data-fx=wipe].in:not(.fxd)>.wrap,.js [data-fx=wipe-r].in:not(.fxd)>.wrap,.js [data-fx=curtain].in:not(.fxd)>.wrap{clip-path:inset(0 0 0 0)}
+.js [data-fx=circle]:not(.in)>.wrap{clip-path:circle(0% at 50% 20%)}
+.js [data-fx=circle].in:not(.fxd)>.wrap{clip-path:circle(150% at 50% 20%)}
+.js [data-fx=zoom]:not(.in)>.wrap{transform:scale(.86);opacity:0}
+.js [data-fx=blur]:not(.in)>.wrap{filter:blur(16px);opacity:0}
+.js [data-fx=tilt]:not(.in)>.wrap{transform:perspective(1200px) rotateX(16deg) translateY(70px);opacity:0}
+.js [data-fx=slide]:not(.in)>.wrap{transform:translateX(-90px);opacity:0}
+.js [data-fx=rise]:not(.in)>.wrap,.js [data-fx=rise]:not(.in)>.qwrap{transform:translateY(90px);opacity:0}
+.js h2 .w{display:inline-block;opacity:0;transform:translateY(.45em) rotate(3deg);transition:opacity .6s,transform .7s cubic-bezier(.2,.9,.2,1.2)}
+.js .in h2 .w,.js h2.in .w{opacity:1;transform:none}
+/* bulles d'information */
+.tip{border-bottom:2px dotted var(--go);cursor:help;font-weight:700}
+.tip::after{content:"i";display:inline-grid;place-items:center;width:15px;height:15px;margin-left:4px;border-radius:50%;background:#ffc85733;color:var(--go);font:800 10px Sora,sans-serif;vertical-align:2px}
+#tipb{position:fixed;z-index:70;max-width:300px;background:#232a34;border:1px solid #ffc85766;color:var(--ink);font-size:14.5px;line-height:1.45;padding:11px 14px;border-radius:14px;box-shadow:0 20px 44px -12px #000;pointer-events:none;opacity:0;transform:translateY(8px) scale(.96);transition:opacity .18s,transform .18s}
+#tipb.on{opacity:1;transform:none}
+#tipb b{color:var(--go);display:block;font:700 13px Sora,sans-serif;margin-bottom:3px}
+/* exemples réels */
+.real{margin-top:30px;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:22px;align-items:center;background:linear-gradient(120deg,#33c9b416,#ff6b4a10);border:1px solid var(--line);border-radius:22px;padding:18px 22px}
+.real svg{width:100%;height:auto;display:block}
+.real .lab{font:700 13px Sora,sans-serif;color:var(--te);margin-bottom:4px}
+.real h3{margin-bottom:6px}.real p{margin:0 0 6px;max-width:none}
+.real .src{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.real{grid-template-columns:minmax(0,1fr)}.real svg{max-width:200px}}
+/* histoire (scrollytelling) */
+.story{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px)}
+.stage{position:sticky;top:96px;height:min(72vh,540px);background:#07090cdd;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 30px 80px -30px #000}
+.stage svg{position:absolute;inset:0;width:100%;height:100%}
+.stage [data-s]{opacity:0;transition:opacity .9s,transform 1s cubic-bezier(.2,.8,.2,1)}
+.stage [data-s].on{opacity:1}
+.stage .chap{position:absolute;left:18px;top:14px;font:700 13px Sora,sans-serif;color:var(--go);z-index:2}
+.steps .step{min-height:78vh;display:flex;align-items:center}
+.steps .step .card{opacity:.3;transform:scale(.97);transition:.5s}
+.steps .step.on .card{opacity:1;transform:none;border-color:#ffc85766}
+.stc{font:700 13px Sora,sans-serif;color:var(--go);display:block;margin-bottom:6px}
+.vids{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
+.vcard{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;transition:.25s}
+.vcard:hover{transform:translateY(-3px);border-color:var(--co)}
+.vcard .pl{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--co)}
+.vcard .pl::before{content:"";border-left:14px solid #1b0c07;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.vcard small{display:block;color:var(--mute)}
+@media(max-width:860px){.story{grid-template-columns:minmax(0,1fr)}.stage{top:112px;height:44vh;z-index:3;background:#07090c}.steps .step{min-height:74vh;align-items:flex-end;padding-bottom:2vh}.steps .step .card{background:#1c2129}}
+body.qmode #seg,body.qmode #rail,body.qmode .nring{display:none}
+@media(max-width:860px){.grid2,.hero{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}}
+@media(max-width:600px){body{font-size:16px}table{font-size:13px}.lead{font-size:17px}.vid .scr{aspect-ratio:4/3.4}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="bgc" aria-hidden="true"></canvas><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<canvas id="conf" aria-hidden="true"></canvas>
+
+<nav class="course" aria-label="Sections"><div class="top"><div class="in" id="navin">
+<a href="#accueil">Accueil</a><a href="#intro">2.1 Mortier</a><a href="#concepts">2.2 Concepts</a><a href="#echantillonnage">2.3 Lois</a><a href="#test-t">2.4.1 Test t</a><a href="#intervalle">2.4.2 IC</a><a href="#taille">2.4.3 Taille n</a><a href="#cas">2.4.4–2.4.7 Cas</a><a href="#apparie">2.5 Apparié</a><a href="#variances">2.6 Variances</a><a href="#resume">Résumé</a><a href="#quiz" class="qz">Quiz</a>
+</div><div class="nring" aria-live="polite"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#ffffff18" stroke-width="4"/><circle id="rgC" cx="18" cy="18" r="15" fill="none" stroke="url(#rgG)" stroke-width="4" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="94.2"/><defs><linearGradient id="rgG"><stop offset="0" stop-color="#ff6b4a"/><stop offset="1" stop-color="#33c9b4"/></linearGradient></defs></svg><b id="rgP">0 %</b><span id="rgTxt">Accueil</span></div></div><div id="seg" aria-hidden="true"></div></nav>
+<aside id="rail" class="course" aria-label="Progression du chapitre"><i class="fill"></i></aside><div id="glow" aria-hidden="true"></div><div id="tipb" role="tooltip"></div>
+
+<!-- ACCUEIL -->
+<header class="band course" id="accueil"><div class="wrap hero">
+<div>
+<span class="pill">Plans d'expériences · Montgomery, chapitre 2</span>
+<h1>Expériences <span class="g">comparatives simples</span></h1>
+<p class="lead">Deux formulations de mortier, deux pointes de duromètre, deux variances. Comment savoir si une différence observée est réelle ou due au hasard ? Ce chapitre donne les outils pour trancher avec des preuves.</p>
+<ul class="obj">
+<li>Décrire la variabilité : moyenne, variance, boxplot</li>
+<li>Connaître les lois normale, χ², t et F</li>
+<li>Faire un test t, lire une p-value, construire un intervalle de confiance</li>
+<li>Choisir la taille d'échantillon, apparier, comparer des variances</li>
+</ul>
+<div class="row"><a class="btn p" href="#intro">Commencer le cours</a><a class="btn" href="#quiz">Aller au quiz</a></div>
+<div class="card" style="margin-top:22px"><div class="qrbox"><div class="qr" id="qr1" role="img" aria-label="QR code vers le quiz"></div><div style="flex:1;min-width:200px"><h3 style="margin-bottom:6px">Quiz sur téléphone</h3><p class="mute" style="margin-bottom:10px">Les étudiants scannent ce code et arrivent directement sur le quiz : <a class="qrlink" href="#quiz" style="overflow-wrap:anywhere"></a></p><button id="qrOpen">Afficher en grand</button></div></div></div>
+</div>
+<div class="vid rv" data-vid="galton"><div class="ttl">Mini-vidéo 1 · Pourquoi la loi normale est partout</div><div class="scr"><canvas id="galton"></canvas></div><div class="bar"><button data-act="play">Pause</button><button data-act="re">Rejouer</button><div class="tl"><i></i></div></div><div class="cap">Chaque bille rebondit au hasard à gauche ou à droite…</div></div>
+</div></header>
+
+<!-- 2.1 -->
+<div class="inter course" aria-hidden="false"><div><div class="n">2.1</div><p class="hk"><span class="w">Tout</span> <span class="w">commence</span> <span class="w">sur</span> <span class="w">un</span> <span class="w">chantier,</span> <span class="w">avec</span> <span class="w">un</span> <span class="w">mortier</span> <span class="w">qui</span> <span class="w">prend</span> <span class="w k">plus</span> <span class="w k">vite…</span> <span class="w">mais</span> <span class="w">qui</span> <span class="w">est</span> <span class="w">peut-être</span> <span class="w k">moins</span> <span class="w k">solide.</span></p><div class="ln"></div></div></div>
+<section class="band course" id="intro" data-fx="wipe"><div class="wrap">
+<span class="pill">2.1 Introduction</span>
+<h2>L'expérience du mortier de ciment Portland</h2>
+<div class="grid2">
+<div class="rv">
+<p>Un ingénieur a ajouté une émulsion de latex polymère au mortier pour réduire le temps de prise. Ça marche. Mais <b>la résistance à l'adhérence en traction</b> a-t-elle baissé ?</p>
+<p>Il fabrique <b>10 éprouvettes</b> de chaque formulation : <span class="co">modifiée</span> et <span class="te">non modifiée</span>. Chaque essai est un <span class="tip" tabindex="0" data-t="Run (essai)" data-tip="Une exécution de l’expérience : ici, une éprouvette fabriquée puis testée en traction.">run</span>. Les valeurs ne sont jamais identiques : c'est le <span class="tip" tabindex="0" data-t="Erreur expérimentale" data-tip="La variation non contrôlée entre deux essais faits dans les mêmes conditions : matière, opérateur, appareil… Elle est inévitable.">bruit</span>, ou erreur expérimentale.</p>
+<div class="key"><b>La question du chapitre.</b> La différence entre \(\bar y_1 = 16{,}76\) et \(\bar y_2 = 17{,}04\) kgf/cm² est-elle réelle, ou simplement due aux fluctuations d'échantillonnage ?</div>
+<svg viewBox="0 0 420 150" width="100%" role="img" aria-label="Illustration : deux murs de briques avec mortier corail et turquoise">
+<defs><linearGradient id="br" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c46a4d"/><stop offset="1" stop-color="#8a4130"/></linearGradient></defs>
+<g id="wall"><rect x="0" y="0" width="190" height="120" rx="8" fill="#ff6b4a"/>
+<g fill="url(#br)"><rect x="6" y="6" width="56" height="22" rx="3"/><rect x="66" y="6" width="56" height="22" rx="3"/><rect x="126" y="6" width="58" height="22" rx="3"/><rect x="6" y="32" width="26" height="22" rx="3"/><rect x="36" y="32" width="56" height="22" rx="3"/><rect x="96" y="32" width="56" height="22" rx="3"/><rect x="156" y="32" width="28" height="22" rx="3"/><rect x="6" y="58" width="56" height="22" rx="3"/><rect x="66" y="58" width="56" height="22" rx="3"/><rect x="126" y="58" width="58" height="22" rx="3"/><rect x="6" y="84" width="26" height="30" rx="3"/><rect x="36" y="84" width="56" height="30" rx="3"/><rect x="96" y="84" width="56" height="30" rx="3"/><rect x="156" y="84" width="28" height="30" rx="3"/></g></g>
+<use href="#wall" x="220"/><rect x="220" y="0" width="190" height="120" rx="8" fill="#33c9b4" style="mix-blend-mode:color"/>
+<text x="95" y="142" text-anchor="middle" style="fill:#ff6b4a;font-weight:700">Mortier modifié</text><text x="315" y="142" text-anchor="middle" style="fill:#33c9b4;font-weight:700">Mortier non modifié</text>
+</svg>
+</div>
+<div class="card rv">
+<h3>Diagramme à points (Figure 2.1)</h3>
+<div class="fig" style="min-height:200px"><svg id="dots"></svg></div>
+<p class="mute">Les points tombent un à un. Les traits verticaux sont les moyennes. Survolez ou touchez un point pour voir sa valeur.</p>
+<div class="scroll"><table><thead><tr><th>j</th><th class="co">Modifié y₁ⱼ</th><th class="te">Non modifié y₂ⱼ</th></tr></thead><tbody id="tab21"></tbody></table></div>
+</div>
+</div><div class="real rv"><svg viewBox="0 0 200 140" role="img" aria-label="Presse de compression écrasant un cylindre de béton"><rect x="30" y="8" width="140" height="16" rx="4" fill="#3a424d"/><rect x="92" y="24" width="16" height="22" fill="#5b6572"/><rect x="60" y="46" width="80" height="10" rx="3" fill="#8794a3"/><rect x="70" y="58" width="60" height="58" rx="6" fill="#b9b2a6"/><g fill="#9a9285"><circle cx="84" cy="74" r="3"/><circle cx="110" cy="88" r="4"/><circle cx="92" cy="104" r="3"/><circle cx="118" cy="70" r="2.5"/></g><path d="M100 60l-6 18 8 10-5 16" stroke="#ff6b4a" stroke-width="2.5" fill="none"/><rect x="40" y="118" width="120" height="12" rx="4" fill="#3a424d"/><path d="M100 30v12m-6-6l6 6 6-6" stroke="#ffc857" stroke-width="3" fill="none"/></svg><div><div class="lab">Dans la vraie vie · génie civil</div><h3>Béton et ajouts : la même question chaque jour</h3><p>Les laboratoires de matériaux comparent sans cesse un béton de référence à un béton avec ajouts (cendres volantes, fumée de silice, latex, fibres). On coule plusieurs éprouvettes de chaque mélange, on les écrase à la presse, souvent après 28 jours, puis on compare les moyennes. C’est exactement l’expérience du mortier.</p><p class="src">Pratique standard des essais de résistance à la compression des bétons.</p></div></div></div></section>
+
+<!-- 2.2 -->
+<div class="inter course" aria-hidden="false"><div><div class="n">2.2</div><p class="hk"><span class="w">Aucune</span> <span class="w">mesure</span> <span class="w">ne</span> <span class="w">se</span> <span class="w">répète</span> <span class="w">à</span> <span class="w">l’identique.</span> <span class="w">Ce</span> <span class="w k">bruit,</span> <span class="w">il</span> <span class="w">faut</span> <span class="w">apprendre</span> <span class="w">à</span> <span class="w">le</span> <span class="w k">décrire.</span></p><div class="ln"></div></div></div>
+<section class="band course" id="concepts" data-fx="rise"><div class="wrap">
+<span class="pill">2.2 Concepts statistiques de base</span>
+<h2>Variable aléatoire, moyenne et variance</h2>
+<div class="grid2">
+<div class="rv">
+<p>La résistance mesurée est une <span class="tip" tabindex="0" data-t="Variable aléatoire" data-tip="Une grandeur dont la valeur change d’un essai à l’autre à cause du hasard. On ne prédit pas sa valeur, mais sa loi.">variable aléatoire</span> y : discrète si ses valeurs se comptent, continue si elles forment un intervalle. On la décrit par sa <b>loi de probabilité</b> : p(y) dans le cas discret (la hauteur est la probabilité), f(y) dans le cas continu (l'aire sous la courbe est la probabilité).</p>
+<div class="eq">\[\mu = E(y)=\begin{cases}\displaystyle\int_{-\infty}^{\infty} y\,f(y)\,dy & \text{continue}\\[4pt] \displaystyle\sum_{y} y\,p(y) & \text{discrète}\end{cases}\qquad \sigma^2=V(y)=E\big[(y-\mu)^2\big]\]</div>
+<h3>Propriétés à connaître</h3>
+<div class="eq">\[E(cy)=c\,\mu \qquad V(cy)=c^2\sigma^2 \qquad V(c)=0\]
+\[V(y_1\pm y_2)=\sigma_1^2+\sigma_2^2 \;\;\text{si } y_1,y_2 \text{ indépendantes}\]
+\[\operatorname{Cov}(y_1,y_2)=E[(y_1-\mu_1)(y_2-\mu_2)]\]</div>
+<div class="key"><b>Piège classique.</b> Une variance s'additionne toujours, même pour une différence : \(V(y_1-y_2)=\sigma_1^2+\sigma_2^2\).</div>
+<h3>Trois façons de voir des données</h3>
+<p><b>Diagramme à points</b> : jusqu'à environ 20 observations. <b>Histogramme</b> : au moins 75 à 100 observations, sinon sa forme dépend trop des classes. <b>Boîte à moustaches</b> : minimum, quartiles Q1 et Q3, médiane, maximum.</p>
+<div class="fig" style="min-height:190px"><svg id="box"></svg></div>
+</div>
+<div class="card rv">
+<h3>À vous : déplacez les points</h3>
+<p class="mute">Faites glisser les points horizontalement. La moyenne (trait or) et la bande ±S (zone claire) suivent en direct.</p>
+<div class="fig" style="min-height:220px;touch-action:none"><svg id="drag"></svg></div>
+<div class="stats"><div class="stat"><span>Moyenne ȳ</span><b id="dM">–</b></div><div class="stat"><span>Variance S²</span><b id="dV">–</b></div><div class="stat"><span>Écart type S</span><b id="dS">–</b></div></div>
+<div class="row"><button id="dSpread">Disperser</button><button id="dTight">Resserrer</button><button id="dReset">Réinitialiser</button></div>
+<div class="eq">\[\bar y=\frac{1}{n}\sum_{i=1}^{n} y_i \qquad S^2=\frac{\sum_{i=1}^{n}(y_i-\bar y)^2}{n-1}\]</div>
+</div>
+</div><div class="real rv"><svg viewBox="0 0 200 140" role="img" aria-label="Ligne de production avec pièces mesurées"><rect x="10" y="92" width="180" height="12" rx="6" fill="#3a424d"/><g fill="#5b6572"><circle cx="30" cy="110" r="7"/><circle cx="100" cy="110" r="7"/><circle cx="170" cy="110" r="7"/></g><g><rect x="22" y="66" width="26" height="26" rx="4" fill="#33c9b4"/><rect x="66" y="64" width="26" height="28" rx="4" fill="#33c9b4"/><rect x="110" y="67" width="26" height="25" rx="4" fill="#ff6b4a"/><rect x="154" y="65" width="26" height="27" rx="4" fill="#33c9b4"/></g><path d="M118 20v30" stroke="#8794a3" stroke-width="4"/><rect x="104" y="12" width="30" height="12" rx="3" fill="#3a424d"/><path d="M110 52h18" stroke="#ffc857" stroke-width="3"/><rect x="150" y="10" width="44" height="34" rx="6" fill="#1c2129" stroke="#ffc857"/><path d="M156 36l8-8 8 4 8-12 8 6" stroke="#ffc857" stroke-width="2" fill="none"/></svg><div><div class="lab">Dans la vraie vie · industrie</div><h3>Le contrôle qualité vit de moyennes et de variances</h3><p>Sur une ligne de production, on mesure régulièrement des pièces (diamètre, poids, épaisseur). Les cartes de contrôle et les boîtes à moustaches par machine ou par équipe font apparaître immédiatement une dérive de la moyenne ou une hausse de la dispersion.</p><p class="src">Méthodes de maîtrise statistique des procédés (MSP / SPC).</p></div></div></div></section>
+
+<!-- 2.3 -->
+<div class="inter course" aria-hidden="false"><div><div class="n">2.3</div><p class="hk"><span class="w">On</span> <span class="w">ne</span> <span class="w">voit</span> <span class="w">jamais</span> <span class="w">toute</span> <span class="w">la</span> <span class="w">population,</span> <span class="w">seulement</span> <span class="w">un</span> <span class="w k">échantillon.</span> <span class="w">Que</span> <span class="w">peut-il</span> <span class="w">nous</span> <span class="w k">dire</span> <span class="w">?</span></p><div class="ln"></div></div></div>
+<section class="band course" id="echantillonnage" data-fx="zoom"><div class="wrap">
+<span class="pill">2.3 Échantillonnage et lois d'échantillonnage</span>
+<h2>Des échantillons aux lois de référence</h2>
+<div class="grid2">
+<div class="rv">
+<p>Une <span class="tip" tabindex="0" data-t="Statistique" data-tip="Toute quantité calculée uniquement à partir des données de l’échantillon, comme ȳ ou S².">statistique</span> est une fonction des observations sans paramètre inconnu, comme \(\bar y\) ou \(S^2\). Ce sont des <b>estimateurs ponctuels</b> de μ et σ². Un bon estimateur est <span class="tip" tabindex="0" data-t="Sans biais" data-tip="En moyenne, sur un très grand nombre d’échantillons, l’estimateur tombe exactement sur la vraie valeur.">sans biais</span> et de <b>variance minimale</b>. On montre que \(E(\bar y)=\mu\) et \(E(S^2)=\sigma^2\).</p>
+<div class="key"><b><span class="tip" tabindex="0" data-t="Degrés de liberté (ddl)" data-tip="Le nombre de valeurs libres de varier. Si on connaît la moyenne de 10 valeurs, seules 9 sont libres : la 10ᵉ est imposée.">Degrés de liberté</span>.</b> La somme des carrés \(SS=\sum (y_i-\bar y)^2\) a n − 1 degrés de liberté, car les écarts vérifient \(\sum (y_i-\bar y)=0\) : un seul est « imposé » par les autres.</div>
+<div class="eq">\[\text{Normale : } z=\frac{y-\mu}{\sigma}\sim N(0,1) \qquad \frac{SS}{\sigma^2}\sim\chi^2_{n-1}\]
+\[t=\frac{\bar y-\mu}{S/\sqrt n}\sim t_{n-1}\qquad \frac{S_1^2}{S_2^2}\sim F_{n_1-1,\,n_2-1}\]</div>
+<p><b><span class="tip" tabindex="0" data-t="TCL" data-tip="Additionnez beaucoup de petits effets aléatoires indépendants : le total suit presque une loi normale, quelle que soit la loi de départ.">Théorème central limite</span>.</b> Une somme de n variables indépendantes et de même loi est approximativement normale. C'est pour cela que l'erreur expérimentale, somme de nombreuses petites causes, est souvent normale.</p>
+</div>
+<div class="card rv">
+<h3>Explorateur de lois</h3>
+<div class="tabs" id="dtabs"><button data-d="n" class="on">Normale</button><button data-d="c">Khi-deux χ²</button><button data-d="t">Student t</button><button data-d="f">Fisher F</button></div>
+<div class="fig" style="min-height:240px"><svg id="dist"></svg></div>
+<div id="dctl"></div>
+<p class="mute" id="dtxt"></p>
+</div>
+</div>
+<div class="vid rv" data-vid="samp" style="margin-top:28px;max-width:900px"><div class="ttl">Mini-vidéo 2 · La loi de la moyenne ȳ</div><div class="scr" style="aspect-ratio:16/8"><canvas id="samp"></canvas></div><div class="bar"><button data-act="play">Lecture</button><button data-act="re">Rejouer</button><label style="display:flex;gap:8px;align-items:center">n = <b id="sN">5</b><input id="sNr" type="range" min="1" max="30" value="5" style="width:110px"></label><div class="tl"><i></i></div></div><div class="cap">On tire des échantillons dans une population très asymétrique…</div></div>
+<div class="real rv"><svg viewBox="0 0 200 140" role="img" aria-label="Tonneau de brasserie, houblon et petit échantillon"><ellipse cx="80" cy="30" rx="44" ry="12" fill="#8a5a36"/><path d="M36 30v76c0 7 20 12 44 12s44-5 44-12V30" fill="#a56c40"/><path d="M36 50c0 7 20 12 44 12s44-5 44-12M36 88c0 7 20 12 44 12s44-5 44-12" stroke="#3a2a1d" stroke-width="5" fill="none"/><ellipse cx="80" cy="30" rx="44" ry="12" fill="#c58a55"/><g transform="translate(150 40)"><ellipse cx="0" cy="0" rx="12" ry="16" fill="#7bc96f"/><path d="M-10-4h20M-11 4h22M-8 11h16" stroke="#4f9a45" stroke-width="2"/><path d="M0-16v-10" stroke="#4f9a45" stroke-width="3"/></g><g transform="translate(152 92)"><path d="M-12-16h24l-3 34h-18z" fill="#ffffff22" stroke="#eef1f4"/><path d="M-10-4h20l-2 22h-16z" fill="#ffc857"/><circle cx="-3" cy="6" r="2" fill="#fff8"/></g></svg><div><div class="lab">Dans la vraie vie · histoire</div><h3>La loi t est née dans une brasserie</h3><p>Au début du XXᵉ siècle, William Sealy Gosset, chimiste chez Guinness à Dublin, devait juger l’orge et le houblon à partir de très petits échantillons. Les méthodes de l’époque supposaient de grands échantillons. Il a donc établi la loi t et l’a publiée en 1908 dans la revue <i>Biometrika</i> sous le pseudonyme « Student », car Guinness ne voulait pas révéler ses méthodes à la concurrence.</p><p class="src">Sources : <a href="https://en.wikipedia.org/wiki/William_Sealy_Gosset">Wikipédia, William Sealy Gosset</a> · <a href="https://www.scientificamerican.com/article/how-the-guinness-brewery-invented-the-most-important-statistical-method-in/">Scientific American</a></p></div></div></div></section>
+
+<!-- 2.4.1 -->
+<div class="inter course" aria-hidden="false"><div><div class="n">2.4.1</div><p class="hk"><span class="w">Le</span> <span class="w">moment</span> <span class="w">du</span> <span class="w k">verdict</span> <span class="w">:</span> <span class="w">la</span> <span class="w">différence</span> <span class="w">est-elle</span> <span class="w k">réelle</span> <span class="w">ou</span> <span class="w">due</span> <span class="w">au</span> <span class="w k">hasard</span> <span class="w">?</span></p><div class="ln"></div></div></div>
+<section class="band course" id="test-t" data-fx="slide"><div class="wrap">
+<span class="pill">2.4.1 Test d'hypothèse</span>
+<h2>Le test t à deux échantillons</h2>
+<div class="grid2">
+<div class="rv">
+<p>Modèle : \(y_{ij}=\mu_i+\varepsilon_{ij}\), avec des erreurs \(\varepsilon_{ij}\) normales, indépendantes, de variance σ². On teste :</p>
+<div class="eq">\[H_0:\ \mu_1=\mu_2 \qquad\qquad H_1:\ \mu_1\neq\mu_2\]</div>
+<h3>Deux façons de se tromper</h3>
+<div class="scroll"><table><thead><tr><th>Décision</th><th>H₀ vraie</th><th>H₀ fausse</th></tr></thead><tbody>
+<tr><td>Rejeter H₀</td><td class="co">Erreur de type I (α)</td><td class="te">Bonne décision (puissance 1 − β)</td></tr>
+<tr><td>Ne pas rejeter H₀</td><td class="te">Bonne décision</td><td class="co">Erreur de type II (β)</td></tr></tbody></table></div>
+<div class="eq">\[t_0=\frac{\bar y_1-\bar y_2}{S_p\sqrt{\dfrac{1}{n_1}+\dfrac{1}{n_2}}}\qquad S_p^2=\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}\]</div>
+<p>On compare \(t_0\) à la loi t à \(n_1+n_2-2\) degrés de liberté. On rejette H₀ si \(|t_0|>t_{\alpha/2,\,n_1+n_2-2}\).</p>
+<div class="key"><b><span class="tip" tabindex="0" data-t="p-value" data-tip="Si H₀ était vraie, quelle serait la probabilité d’observer un résultat au moins aussi extrême ? Petite p-value = H₀ peu crédible.">La p-value</span></b> est la probabilité d'obtenir une statistique au moins aussi extrême que celle observée, si H₀ est vraie. C'est le plus petit α qui ferait rejeter H₀. Petite p-value = preuve forte contre H₀.</div>
+<p><b>Hypothèses à vérifier</b> : échantillons aléatoires indépendants, normalité, variances égales. On les contrôle avec une <span class="tip" tabindex="0" data-t="Droite de Henry" data-tip="Graphique de probabilité normale : si les points s’alignent à peu près (test du gros crayon), la loi normale convient.">droite de Henry</span> (normal probability plot) et le test du « gros crayon ».</p>
+</div>
+<div class="card rv">
+<h3>Calculatrice de test t</h3>
+<label for="x1" class="co">Échantillon 1 (modifié)</label><textarea id="x1"></textarea>
+<label for="x2" class="te">Échantillon 2 (non modifié)</label><textarea id="x2"></textarea>
+<div class="row" style="margin:10px 0"><label>α <select id="al"><option>0.10</option><option selected>0.05</option><option>0.01</option></select></label><label>H₁ <select id="h1"><option value="2">μ₁ ≠ μ₂</option><option value="g">μ₁ &gt; μ₂</option><option value="l">μ₁ &lt; μ₂</option></select></label><button id="tEx">Données du livre</button></div>
+<div class="fig" style="min-height:220px"><svg id="tplot"></svg></div>
+<div class="stats" id="tstats"></div>
+<div id="tver" class="verdict"></div>
+</div>
+</div><div class="real rv"><svg viewBox="0 0 200 140" role="img" aria-label="Deux versions d'une application comparées, et une gélule"><rect x="18" y="14" width="64" height="112" rx="12" fill="#1c2129" stroke="#ff6b4a" stroke-width="2"/><rect x="28" y="30" width="44" height="30" rx="4" fill="#ff6b4a55"/><rect x="28" y="94" width="44" height="16" rx="8" fill="#ff6b4a"/><text x="50" y="80" text-anchor="middle" style="fill:#ff6b4a;font:800 18px Sora">A</text><rect x="100" y="14" width="64" height="112" rx="12" fill="#1c2129" stroke="#33c9b4" stroke-width="2"/><rect x="110" y="30" width="44" height="30" rx="4" fill="#33c9b455"/><rect x="110" y="94" width="44" height="16" rx="8" fill="#33c9b4"/><text x="132" y="80" text-anchor="middle" style="fill:#33c9b4;font:800 18px Sora">B</text><g transform="translate(182 110) rotate(-35)"><rect x="-14" y="-7" width="28" height="14" rx="7" fill="#eef1f4"/><path d="M0-7h7a7 7 0 010 14H0z" fill="#ffc857"/></g></svg><div><div class="lab">Dans la vraie vie · santé et numérique</div><h3>Médicament contre placebo, version A contre version B</h3><p>Un essai clinique compare un groupe traité et un groupe placebo, tirés au hasard : c’est un plan complètement randomisé à deux traitements. Les entreprises du numérique font la même chose avec les tests A/B, en montrant deux versions d’une page à deux groupes d’utilisateurs. Dans les deux cas : H₀, statistique de test, p-value.</p><p class="src">Principe des essais contrôlés randomisés et des tests A/B.</p></div></div></div></section>
+
+<!-- 2.4.2 -->
+<div class="inter course" aria-hidden="false"><div><div class="n">2.4.2</div><p class="hk"><span class="w">D’accord,</span> <span class="w">les</span> <span class="w">mortiers</span> <span class="w">diffèrent.</span> <span class="w">Mais</span> <span class="w k">de</span> <span class="w k">combien</span> <span class="w">?</span></p><div class="ln"></div></div></div>
+<section class="band course" id="intervalle" data-fx="blur"><div class="wrap">
+<span class="pill">2.4.2 Intervalles de confiance</span>
+<h2>De combien les moyennes diffèrent-elles ?</h2>
+<div class="grid2">
+<div class="rv">
+<p>Un test dit « oui ou non ». Un <span class="tip" tabindex="0" data-t="Intervalle de confiance" data-tip="Une fourchette construite par une méthode qui capture la vraie valeur dans 95 % des cas (pour un IC à 95 %).">intervalle de confiance</span> dit « de combien », avec une précision.</p>
+<div class="eq">\[\bar y_1-\bar y_2 \;\pm\; t_{\alpha/2,\,n_1+n_2-2}\; S_p\sqrt{\frac1{n_1}+\frac1{n_2}}\]</div>
+<p>Mortier : \(-0{,}28 \pm 0{,}27\), soit \(-0{,}55\le\mu_1-\mu_2\le-0{,}01\) kgf/cm². <b>0 n'est pas dans l'intervalle</b>, donc la différence est significative à 5 %.</p>
+<div class="card"><h3>Changez le niveau de confiance</h3>
+<label for="ciL">Niveau : <b id="ciV" class="go">95 %</b></label><input id="ciL" type="range" min="80" max="99" value="95">
+<div class="fig" style="min-height:120px"><svg id="ci"></svg></div>
+<p class="mute" id="ciT"></p></div>
+</div>
+<div class="vid rv" data-vid="cover"><div class="ttl">Mini-vidéo 3 · Que veut dire « 95 % de confiance » ?</div><div class="scr"><canvas id="cover"></canvas></div><div class="bar"><button data-act="play">Lecture</button><button data-act="re">Rejouer</button><div class="tl"><i></i></div></div><div class="cap">On répète 60 fois la même expérience…</div></div>
+</div><div class="real rv"><svg viewBox="0 0 200 140" role="img" aria-label="Sondage avec marge d'erreur"><rect x="20" y="20" width="160" height="100" rx="12" fill="#1c2129" stroke="#2c333d"/><rect x="40" y="56" width="40" height="54" rx="4" fill="#ff6b4a"/><rect x="110" y="44" width="40" height="66" rx="4" fill="#33c9b4"/><path d="M60 46v20M52 46h16M52 66h16M130 34v20M122 34h16M122 54h16" stroke="#ffc857" stroke-width="3"/><text x="100" y="134" text-anchor="middle" style="fill:#9aa4b1;font:700 11px Manrope">marge d’erreur ± 3 points</text></svg><div><div class="lab">Dans la vraie vie · sondages</div><h3>La « marge d’erreur » d’un sondage est un intervalle de confiance</h3><p>Un sondage sur environ 1 000 personnes annonce souvent une marge d’erreur d’environ ± 3 points. C’est la demi-largeur d’un intervalle de confiance à 95 % : 1,96 × √(0,5 × 0,5 / 1000) ≈ 0,031, soit 3,1 points.</p><p class="src">Calcul classique pour une proportion proche de 50 %.</p></div></div></div></section>
+
+<!-- 2.4.3 -->
+<div class="inter course" aria-hidden="false"><div><div class="n">2.4.3</div><p class="hk"><span class="w">Et</span> <span class="w">si</span> <span class="w">l’ingénieur</span> <span class="w">avait</span> <span class="w">fait</span> <span class="w k">plus</span> <span class="w k">d’essais</span> <span class="w">?</span></p><div class="ln"></div></div></div>
+<section class="band course" id="taille" data-fx="tilt"><div class="wrap">
+<span class="pill">2.4.3 Choix de la taille d'échantillon</span>
+<h2>Combien d'essais faut-il faire ?</h2>
+<div class="grid2">
+<div class="rv">
+<p>La <span class="tip" tabindex="0" data-t="Puissance" data-tip="La probabilité de détecter une différence qui existe vraiment. On vise souvent 0,80 à 0,95.">puissance</span> \(1-\beta\) est la probabilité de détecter une vraie différence \(\delta=\mu_1-\mu_2\). Elle augmente quand :</p>
+<ul><li>la différence δ à détecter est plus grande ;</li><li>la taille d'échantillon n augmente ;</li><li>la variabilité σ diminue.</li></ul>
+<div class="eq">\[d=\frac{|\delta|}{2\sigma}\qquad \text{précision de l'IC} \propto t_{\alpha/2,\,2n-2}\sqrt{2/n}\]</div>
+<div class="key"><b>Exemple du livre.</b> Pour détecter δ = 0,5 kgf/cm² avec σ ≈ 0,25 et une puissance de 0,95 à α = 0,05, il faut environ <b>8 éprouvettes par formulation</b>. Au-delà de n ≈ 10 à 12, on gagne peu en précision.</div>
+</div>
+<div class="card rv">
+<h3>Courbe de puissance</h3>
+<div class="row" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px">
+<label>δ = <b id="pDv" class="go"></b><input id="pD" type="range" min="0.1" max="1" step="0.05" value="0.5"></label>
+<label>σ = <b id="pSv" class="go"></b><input id="pS" type="range" min="0.1" max="0.6" step="0.05" value="0.25"></label></div>
+<div class="fig" style="min-height:240px"><svg id="pw"></svg></div>
+<p id="pT" class="verdict v-a"></p>
+</div>
+</div><div class="real rv"><svg viewBox="0 0 200 140" role="img" aria-label="Groupes de patients pour un essai clinique"><g fill="#ff6b4a"><circle cx="30" cy="40" r="7"/><rect x="24" y="49" width="12" height="10" rx="5"/><circle cx="48" cy="40" r="7"/><rect x="42" y="49" width="12" height="10" rx="5"/><circle cx="66" cy="40" r="7"/><rect x="60" y="49" width="12" height="10" rx="5"/><circle cx="84" cy="40" r="7"/><rect x="78" y="49" width="12" height="10" rx="5"/><circle cx="30" cy="66" r="7"/><rect x="24" y="75" width="12" height="10" rx="5"/><circle cx="48" cy="66" r="7"/><rect x="42" y="75" width="12" height="10" rx="5"/><circle cx="66" cy="66" r="7"/><rect x="60" y="75" width="12" height="10" rx="5"/><circle cx="84" cy="66" r="7"/><rect x="78" y="75" width="12" height="10" rx="5"/><circle cx="30" cy="92" r="7"/><rect x="24" y="101" width="12" height="10" rx="5"/><circle cx="48" cy="92" r="7"/><rect x="42" y="101" width="12" height="10" rx="5"/><circle cx="66" cy="92" r="7"/><rect x="60" y="101" width="12" height="10" rx="5"/><circle cx="84" cy="92" r="7"/><rect x="78" y="101" width="12" height="10" rx="5"/></g><g fill="#33c9b4"><circle cx="118" cy="40" r="7"/><rect x="112" y="49" width="12" height="10" rx="5"/><circle cx="136" cy="40" r="7"/><rect x="130" y="49" width="12" height="10" rx="5"/><circle cx="154" cy="40" r="7"/><rect x="148" y="49" width="12" height="10" rx="5"/><circle cx="172" cy="40" r="7"/><rect x="166" y="49" width="12" height="10" rx="5"/><circle cx="118" cy="66" r="7"/><rect x="112" y="75" width="12" height="10" rx="5"/><circle cx="136" cy="66" r="7"/><rect x="130" y="75" width="12" height="10" rx="5"/><circle cx="154" cy="66" r="7"/><rect x="148" y="75" width="12" height="10" rx="5"/><circle cx="172" cy="66" r="7"/><rect x="166" y="75" width="12" height="10" rx="5"/><circle cx="118" cy="92" r="7"/><rect x="112" y="101" width="12" height="10" rx="5"/><circle cx="136" cy="92" r="7"/><rect x="130" y="101" width="12" height="10" rx="5"/><circle cx="154" cy="92" r="7"/><rect x="148" y="101" width="12" height="10" rx="5"/><circle cx="172" cy="92" r="7"/><rect x="166" y="101" width="12" height="10" rx="5"/></g><text x="57" y="126" text-anchor="middle" style="fill:#ff6b4a;font:700 11px Manrope">traitement</text><text x="145" y="126" text-anchor="middle" style="fill:#33c9b4;font:700 11px Manrope">placebo</text></svg><div><div class="lab">Dans la vraie vie · recherche médicale</div><h3>Avant un essai clinique, on calcule n</h3><p>Les protocoles d’essais cliniques justifient leur nombre de patients par un calcul de puissance : on fixe la différence jugée importante, la variabilité attendue, α (souvent 0,05) et une puissance visée (souvent 80 % ou 90 %). Trop peu de patients : on risque de rater un vrai effet. Trop : coût et éthique.</p><p class="src">Pratique courante des protocoles d’essais cliniques.</p></div></div></div></section>
+
+<!-- 2.4.4 - 2.4.7 -->
+<div class="inter course" aria-hidden="false"><div><div class="n">2.4.4</div><p class="hk"><span class="w">Les</span> <span class="w">hypothèses</span> <span class="w">du</span> <span class="w">test</span> <span class="w">ne</span> <span class="w">sont</span> <span class="w k">pas</span> <span class="w k">toujours</span> <span class="w">réunies…</span></p><div class="ln"></div></div></div>
+<section class="band course" id="cas" data-fx="curtain"><div class="wrap">
+<span class="pill">2.4.4 à 2.4.7 Autres cas</span>
+<h2>Quand les hypothèses changent</h2>
+<div class="grid2" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+<div class="card rv"><h3>Variances inégales σ₁² ≠ σ₂²</h3><p>Test de <span class="tip" tabindex="0" data-t="Test de Welch" data-tip="Version du test t qui ne suppose pas des variances égales. C’est le choix par défaut de la fonction t.test du logiciel R.">Welch</span> : on ne regroupe pas les variances, et les degrés de liberté sont ajustés.</p><div class="eq">\[t_0=\frac{\bar y_1-\bar y_2}{\sqrt{\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}}}\]\[\nu=\frac{\left(\frac{S_1^2}{n_1}+\frac{S_2^2}{n_2}\right)^2}{\frac{(S_1^2/n_1)^2}{n_1-1}+\frac{(S_2^2/n_2)^2}{n_2-1}}\]</div></div>
+<div class="card rv"><h3>Variances connues</h3><p>Si σ₁² et σ₂² sont connues, on utilise la <b>loi normale</b> : test Z.</p><div class="eq">\[Z_0=\frac{\bar y_1-\bar y_2}{\sqrt{\frac{\sigma_1^2}{n_1}+\frac{\sigma_2^2}{n_2}}}\]</div><p class="mute">Rejet si |Z₀| &gt; z<sub>α/2</sub> (1,96 pour α = 0,05).</p></div>
+<div class="card rv"><h3>Une moyenne contre une valeur μ₀</h3><p>Exemple : la résistance moyenne atteint-elle la norme μ₀ ?</p><div class="eq">\[H_0:\mu=\mu_0\qquad t_0=\frac{\bar y-\mu_0}{S/\sqrt n}\]</div><p class="mute">Loi t à n − 1 degrés de liberté (ou Z₀ si σ est connu).</p></div>
+</div>
+<div class="card rv" style="margin-top:24px"><h3>2.4.7 Tableau récapitulatif</h3><div class="scroll"><table><thead><tr><th>Situation</th><th>Statistique</th><th>Loi de référence</th></tr></thead><tbody>
+<tr><td>Une moyenne, σ² connue</td><td>\(Z_0=\frac{\bar y-\mu_0}{\sigma/\sqrt n}\)</td><td>N(0, 1)</td></tr>
+<tr><td>Une moyenne, σ² inconnue</td><td>\(t_0=\frac{\bar y-\mu_0}{S/\sqrt n}\)</td><td>t<sub>n−1</sub></td></tr>
+<tr><td>Deux moyennes, σ² connues</td><td>\(Z_0\)</td><td>N(0, 1)</td></tr>
+<tr><td>Deux moyennes, σ₁² = σ₂² inconnues</td><td>\(t_0\) avec \(S_p\)</td><td>t<sub>n₁+n₂−2</sub></td></tr>
+<tr><td>Deux moyennes, σ₁² ≠ σ₂² inconnues</td><td>\(t_0\) de Welch</td><td>t<sub>ν</sub></td></tr>
+<tr><td>Données appariées</td><td>\(t_0=\frac{\bar d}{S_d/\sqrt n}\)</td><td>t<sub>n−1</sub></td></tr>
+</tbody></table></div></div>
+<div class="real rv"><svg viewBox="0 0 200 140" role="img" aria-label="Console de logiciel statistique"><rect x="14" y="16" width="172" height="108" rx="12" fill="#0b0e12" stroke="#2c333d"/><circle cx="30" cy="30" r="4" fill="#ff6b4a"/><circle cx="44" cy="30" r="4" fill="#ffc857"/><circle cx="58" cy="30" r="4" fill="#33c9b4"/><text x="26" y="58" style="fill:#33c9b4;font:700 12px monospace">&gt; t.test(a, b)</text><text x="26" y="78" style="fill:#9aa4b1;font:12px monospace">Welch Two Sample</text><text x="26" y="98" style="fill:#ffc857;font:12px monospace">p-value = …</text></svg><div><div class="lab">Dans la vraie vie · logiciels</div><h3>Le test de Welch est souvent le choix par défaut</h3><p>Dans le logiciel R, la fonction <code>t.test(a, b)</code> utilise par défaut le test de Welch, qui ne suppose pas des variances égales. Il faut écrire <code>var.equal = TRUE</code> pour obtenir le test t classique avec Sₚ vu dans ce chapitre.</p><p class="src">Documentation de la fonction t.test du logiciel R.</p></div></div></div></section>
+
+<!-- 2.5 -->
+<div class="inter course" aria-hidden="false"><div><div class="n">2.5</div><p class="hk"><span class="w">Une</span> <span class="w">astuce</span> <span class="w">d’expérimentateur</span> <span class="w">pour</span> <span class="w">faire</span> <span class="w k">disparaître</span> <span class="w k">le</span> <span class="w k">bruit.</span></p><div class="ln"></div></div></div>
+<section class="band course" id="apparie" data-fx="wipe-r"><div class="wrap">
+<span class="pill">2.5 Plan apparié</span>
+<h2>Le duromètre et ses deux pointes</h2>
+<div class="grid2">
+<div class="rv">
+<p>Un duromètre enfonce une pointe dans une éprouvette métallique ; la profondeur donne la dureté. On veut savoir si <span class="co">la pointe 1</span> et <span class="te">la pointe 2</span> donnent la même lecture.</p>
+<svg viewBox="0 0 400 130" width="100%" role="img" aria-label="Illustration : deux pointes de duromètre au-dessus d'une même éprouvette">
+<rect x="20" y="88" width="360" height="34" rx="6" fill="#5b6572"/><rect x="20" y="88" width="360" height="8" rx="4" fill="#8794a3"/>
+<g><rect x="105" y="6" width="30" height="40" rx="5" fill="#3a424d"/><path d="M108 46h24l-12 34z" fill="#ff6b4a"/><path d="M114 88q6 6 12 0" fill="none" stroke="#2a3038" stroke-width="3"/><text x="120" y="20" text-anchor="middle" style="fill:#fff;font-weight:700">1</text></g>
+<g><rect x="265" y="6" width="30" height="40" rx="5" fill="#3a424d"/><path d="M268 46h24l-12 34z" fill="#33c9b4"/><path d="M274 88q6 6 12 0" fill="none" stroke="#2a3038" stroke-width="3"/><text x="280" y="20" text-anchor="middle" style="fill:#fff;font-weight:700">2</text></g>
+<text x="200" y="112" text-anchor="middle" style="fill:#e8edf2">une même éprouvette = une paire</text></svg>
+<p>Les éprouvettes ne sont pas toutes aussi dures. Si l'on testait la pointe 1 sur certaines éprouvettes et la pointe 2 sur d'autres, cette différence entre éprouvettes gonflerait l'erreur. <b>Solution</b> : tester les deux pointes sur <b>chaque</b> éprouvette et analyser les <b>différences</b>.</p>
+<div class="eq">\[d_j=y_{1j}-y_{2j}\qquad t_0=\frac{\bar d}{S_d/\sqrt n}\quad (n-1\ \text{ddl})\]</div>
+<div class="key"><b>Résultat.</b> \(\bar d=-0{,}10\), \(S_d=1{,}20\), \(t_0=-0{,}26\) avec 9 ddl, très loin de \(t_{0{,}025;9}=2{,}262\). Les deux pointes donnent la même lecture. L'appariement est un cas simple de <span class="tip" tabindex="0" data-t="Blocage" data-tip="Regrouper les essais par unité semblable (même éprouvette, même lot, même jour) pour retirer cette source de variation de l’erreur.">blocage</span> : il retire l'effet éprouvette au prix de quelques degrés de liberté.</div>
+</div>
+<div class="vid rv" data-vid="pair"><div class="ttl">Mini-vidéo 4 · Pourquoi apparier réduit le bruit</div><div class="scr"><svg id="pair"></svg></div><div class="bar"><button data-act="play">Lecture</button><button data-act="re">Rejouer</button><div class="tl"><i></i></div></div><div class="cap">Voici les 20 mesures de dureté, sans tenir compte des éprouvettes.</div></div>
+</div>
+<div class="card rv" style="margin-top:24px"><div class="scroll"><table><thead><tr><th>Éprouvette</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody id="tab26"></tbody></table></div><p class="mute" style="margin-top:10px" id="pairCmp"></p></div>
+<div class="real rv"><svg viewBox="0 0 200 140" role="img" aria-label="Une paire de chaussures avec deux semelles différentes"><g transform="translate(20 40)"><path d="M0 50c0-20 10-40 30-44 10 10 26 14 44 18 14 3 20 12 20 26z" fill="#3a424d"/><rect x="-2" y="50" width="98" height="12" rx="6" fill="#ff6b4a"/><text x="46" y="78" text-anchor="middle" style="fill:#ff6b4a;font:800 13px Sora">A</text></g><g transform="translate(105 40)"><path d="M0 50c0-20 10-40 30-44 10 10 26 14 44 18 14 3 20 12 20 26z" fill="#3a424d"/><rect x="-2" y="50" width="98" height="12" rx="6" fill="#33c9b4"/><text x="46" y="78" text-anchor="middle" style="fill:#33c9b4;font:800 13px Sora">B</text></g><text x="100" y="22" text-anchor="middle" style="fill:#ffc857;font:700 12px Manrope">même enfant = une paire</text></svg><div><div class="lab">Dans la vraie vie · un exemple célèbre</div><h3>Les chaussures des garçons</h3><p>Dans le manuel <i>Statistics for Experimenters</i> de Box, Hunter et Hunter, dix garçons portent des chaussures dont une semelle est en matériau A et l’autre en matériau B, le pied étant tiré au hasard. Comparer les deux pieds d’un même enfant élimine l’énorme différence d’usure d’un enfant à l’autre. Les essais « avant / après » sur un même patient suivent la même logique.</p><p class="src">Jeu de données <a href="https://vincentarelbundock.github.io/Rdatasets/doc/MASS/shoes.html">shoes (Box, Hunter et Hunter, 1978)</a>.</p></div></div></div></section>
+
+<!-- 2.6 -->
+<div class="inter course" aria-hidden="false"><div><div class="n">2.6</div><p class="hk"><span class="w">La</span> <span class="w">moyenne</span> <span class="w">ne</span> <span class="w">dit</span> <span class="w">pas</span> <span class="w">tout</span> <span class="w">:</span> <span class="w">la</span> <span class="w k">régularité</span> <span class="w">compte</span> <span class="w">aussi.</span></p><div class="ln"></div></div></div>
+<section class="band course" id="variances" data-fx="circle"><div class="wrap">
+<span class="pill">2.6 Inférence sur les variances</span>
+<h2>Comparer la dispersion, pas seulement la moyenne</h2>
+<div class="grid2">
+<div class="rv">
+<p>Une formulation plus régulière (variance plus faible) peut être préférable même à moyenne égale. Deux tests classiques :</p>
+<div class="eq">\[\text{Une variance : } H_0:\sigma^2=\sigma_0^2 \qquad \chi_0^2=\frac{SS}{\sigma_0^2}=\frac{(n-1)S^2}{\sigma_0^2}\sim\chi^2_{n-1}\]
+\[\text{Deux variances : } H_0:\sigma_1^2=\sigma_2^2 \qquad F_0=\frac{S_1^2}{S_2^2}\sim F_{n_1-1,\,n_2-1}\]</div>
+<p>On rejette \(H_0:\sigma_1^2=\sigma_2^2\) si \(F_0>F_{\alpha/2,\,n_1-1,\,n_2-1}\) ou \(F_0<F_{1-\alpha/2,\,n_1-1,\,n_2-1}\).</p>
+<div class="key"><b>Attention.</b> Ces tests sont sensibles à la non-normalité. Vérifiez la normalité avant de conclure.</div>
+</div>
+<div class="card rv"><h3>Test F sur le mortier</h3><div class="fig" style="min-height:230px"><svg id="fplot"></svg></div><div class="stats" id="fstats"></div><div id="fver" class="verdict v-a"></div></div>
+</div><div class="real rv"><svg viewBox="0 0 200 140" role="img" aria-label="Bouteilles remplies à des niveaux plus ou moins réguliers"><rect x="10" y="118" width="180" height="8" rx="4" fill="#3a424d"/><g transform="translate(22 40)"><path d="M4 0h8v14c6 4 8 8 8 14v50H-4V28c0-6 2-10 8-14z" fill="#ffffff14" stroke="#9aa4b1"/><rect x="-3" y="30" width="22" height="47" fill="#33c9b4" opacity=".8"/></g><g transform="translate(44 40)"><path d="M4 0h8v14c6 4 8 8 8 14v50H-4V28c0-6 2-10 8-14z" fill="#ffffff14" stroke="#9aa4b1"/><rect x="-3" y="31" width="22" height="46" fill="#33c9b4" opacity=".8"/></g><g transform="translate(66 40)"><path d="M4 0h8v14c6 4 8 8 8 14v50H-4V28c0-6 2-10 8-14z" fill="#ffffff14" stroke="#9aa4b1"/><rect x="-3" y="29" width="22" height="48" fill="#33c9b4" opacity=".8"/></g><g transform="translate(88 40)"><path d="M4 0h8v14c6 4 8 8 8 14v50H-4V28c0-6 2-10 8-14z" fill="#ffffff14" stroke="#9aa4b1"/><rect x="-3" y="30" width="22" height="47" fill="#33c9b4" opacity=".8"/></g><g transform="translate(110 40)"><path d="M4 0h8v14c6 4 8 8 8 14v50H-4V28c0-6 2-10 8-14z" fill="#ffffff14" stroke="#9aa4b1"/><rect x="-3" y="22" width="22" height="55" fill="#ff6b4a" opacity=".8"/></g><g transform="translate(132 40)"><path d="M4 0h8v14c6 4 8 8 8 14v50H-4V28c0-6 2-10 8-14z" fill="#ffffff14" stroke="#9aa4b1"/><rect x="-3" y="40" width="22" height="37" fill="#ff6b4a" opacity=".8"/></g><g transform="translate(154 40)"><path d="M4 0h8v14c6 4 8 8 8 14v50H-4V28c0-6 2-10 8-14z" fill="#ffffff14" stroke="#9aa4b1"/><rect x="-3" y="26" width="22" height="51" fill="#ff6b4a" opacity=".8"/></g><g transform="translate(176 40)"><path d="M4 0h8v14c6 4 8 8 8 14v50H-4V28c0-6 2-10 8-14z" fill="#ffffff14" stroke="#9aa4b1"/><rect x="-3" y="36" width="22" height="41" fill="#ff6b4a" opacity=".8"/></g><path d="M20 69h86" stroke="#ffc857" stroke-dasharray="4 3"/><text x="58" y="30" text-anchor="middle" style="fill:#33c9b4;font:700 11px Manrope">machine 1</text><text x="146" y="30" text-anchor="middle" style="fill:#ff6b4a;font:700 11px Manrope">machine 2</text></svg><div><div class="lab">Dans la vraie vie · conditionnement</div><h3>Deux machines de remplissage, même moyenne, régularité différente</h3><p>Une usine d’embouteillage veut des bouteilles remplies au bon volume, mais surtout de façon régulière : une machine trop dispersée crée des bouteilles sous-remplies (non conformes) ou trop remplies (perte de produit). Le test F permet de comparer la dispersion de deux machines ou de deux fournisseurs.</p><p class="src">Problème classique de maîtrise de la variabilité (démarche Six Sigma).</p></div></div></div></section>
+
+<!-- résumé -->
+<div class="inter course" aria-hidden="false"><div><div class="n">★</div><p class="hk"><span class="w">Revivons</span> <span class="w">toute</span> <span class="w">l’histoire,</span> <span class="w">en</span> <span class="w k">huit</span> <span class="w k">scènes.</span></p><div class="ln"></div></div></div>
+<section class="band course" id="resume" data-fx="zoom"><div class="wrap">
+<span class="pill">Résumé · l’histoire du chapitre</span>
+<h2>Le mortier, du doute au verdict</h2>
+<p class="mute">Faites défiler : l’illustration change à chaque scène.</p>
+<div class="story"><div class="stage" id="stage"><span class="chap" id="stChap">Scène 1</span><svg id="stsvg" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Illustration animée de l’histoire du chapitre"></svg></div>
+<div class="steps"><div class="step" data-i="1"><div class="card"><span class="stc">Scène 1 · Le problème</span><h3>Un mortier qui prend plus vite</h3><p style="margin:0">Un ingénieur ajoute du latex au mortier Portland. Le temps de prise baisse nettement. Mais un doute apparaît : la résistance à l’adhérence a-t-elle chuté ?</p></div></div><div class="step" data-i="2"><div class="card"><span class="stc">Scène 2 · Les données</span><h3>Dix éprouvettes de chaque côté</h3><p style="margin:0">Il fabrique 10 éprouvettes modifiées et 10 non modifiées, dans un ordre tiré au hasard. Moyennes : 16,76 contre 17,04 kgf/cm².</p></div></div><div class="step" data-i="3"><div class="card"><span class="stc">Scène 3 · Le bruit</span><h3>Les points se chevauchent</h3><p style="margin:0">Les deux nuages se recouvrent largement. Une autre série de 20 essais aurait donné d’autres moyennes. L’écart de 0,28 est-il réel, ou un coup de chance ?</p></div></div><div class="step" data-i="4"><div class="card"><span class="stc">Scène 4 · L’arbitre</span><h3>La loi t à 18 degrés de liberté</h3><p style="margin:0">Si H₀ (μ₁ = μ₂) est vraie, t₀ suit une loi t à 18 ddl. Les zones corail sont les valeurs trop extrêmes : moins de 5 % de chances d’y tomber par hasard (au-delà de ± 2,101).</p></div></div><div class="step" data-i="5"><div class="card"><span class="stc">Scène 5 · Le verdict</span><h3>t₀ = −2,20 : H₀ est rejetée</h3><p style="margin:0">La statistique tombe dans la zone de rejet. p = 0,042 < 0,05. Le mortier modifié est moins résistant, de façon statistiquement significative.</p></div></div><div class="step" data-i="6"><div class="card"><span class="stc">Scène 6 · L’ampleur</span><h3>Entre −0,55 et −0,01 kgf/cm²</h3><p style="margin:0">L’intervalle de confiance à 95 % ne contient pas 0 : cohérent avec le test. Il dit aussi de combien : la perte peut être faible (0,01) ou plus sensible (0,55). À l’ingénieur de juger si c’est important en pratique.</p></div></div><div class="step" data-i="7"><div class="card"><span class="stc">Scène 7 · Le rebondissement</span><h3>Et si on appariait ?</h3><p style="margin:0">Avec le duromètre, tester les deux pointes sur la même éprouvette efface la différence entre éprouvettes. Les écarts se resserrent autour de 0 : la comparaison devient bien plus précise.</p></div></div><div class="step" data-i="8"><div class="card"><span class="stc">Scène 8 · La morale</span><h3>Ce qu’il faut retenir</h3><p style="margin:0">Décrire le bruit, choisir la bonne loi, tester avec une p-value, mesurer l’ampleur avec un IC, prévoir assez d’essais, et bloquer ce qu’on peut bloquer.</p></div></div></div></div>
+<div class="grid2" style="margin-top:50px">
+<div class="card rv tree" id="tree"></div>
+<div class="rv"><h3>Pour aller plus loin en vidéo</h3><p class="mute">Liens externes, en anglais pour les deux premiers.</p>
+<div class="vids" style="grid-template-columns:minmax(0,1fr)">
+<a class="vcard" href="https://www.3blue1brown.com/lessons/clt"><span class="pl"></span><span><b>3Blue1Brown</b> : le théorème central limite<small>Animation de référence, avec la planche de Galton</small></span></a>
+<a class="vcard" href="https://www.youtube.com/results?search_query=StatQuest+p-values+explained"><span class="pl"></span><span><b>StatQuest</b> : les p-values expliquées<small>Recherche YouTube de la chaîne StatQuest</small></span></a>
+<a class="vcard" href="https://www.youtube.com/results?search_query=test+de+Student+deux+%C3%A9chantillons+explication"><span class="pl"></span><span><b>Test de Student, en français</b><small>Recherche YouTube : vidéos de cours</small></span></a>
+<a class="vcard" href="https://www.youtube.com/results?search_query=intervalle+de+confiance+explication+simple"><span class="pl"></span><span><b>Intervalle de confiance, en français</b><small>Recherche YouTube : explications simples</small></span></a>
+</div>
+<a class="btn p" href="#quiz" style="margin-top:16px">Je suis prêt : au quiz</a></div>
+</div></div></section>
+
+<!-- QUIZ -->
+<section class="band" id="quiz" data-fx="rise"><div class="qwrap">
+<div class="qonly" style="margin-bottom:14px"><a id="toCourse" href="#accueil">Voir le cours complet</a></div>
+<span class="pill">Zone quiz · 20 questions</span>
+<h2>Testez-vous</h2>
+<div id="qz"></div>
+</div></section>
+
+<footer class="course"><div class="wrap">Maquette pédagogique · d'après D. C. Montgomery, <i>Design and Analysis of Experiments</i>, 8ᵉ éd., chapitre 2. Les calculs du site sont faits en direct dans le navigateur.
+<div class="row" style="margin-top:12px"><label for="qrUrl">Lien public du site pour le QR code</label><input id="qrUrl" type="url" style="flex:1;min-width:220px" placeholder="https://…"><button id="qrSave">Mettre à jour le QR</button></div></div></footer>
+
+<div id="qrBig" role="dialog" aria-label="QR code en grand"><div style="text-align:center"><div class="qr" id="qr2"></div><p style="font:700 22px Sora;margin-top:16px">Scannez pour ouvrir le quiz</p><p><a class="qrlink" href="#quiz" style="overflow-wrap:anywhere"></a></p><button id="qrClose">Fermer</button></div></div>
+
+<script>
+{
+/* ---------- maths ---------- */
+const LG=x=>{const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(x<0.5)return Math.log(Math.PI/Math.sin(Math.PI*x))-LG(1-x);x-=1;let a=c[0];const t=x+7.5;for(let i=1;i<9;i++)a+=c[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)};
+const T=1e-30;
+function bcf(a,b,x){const qab=a+b,qap=a+1,qam=a-1;let c=1,d=1-qab*x/qap;if(Math.abs(d)<T)d=T;d=1/d;let h=d;for(let m=1;m<=300;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<T)d=T;c=1+aa/c;if(Math.abs(c)<T)c=T;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<T)d=T;c=1+aa/c;if(Math.abs(c)<T)c=T;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}return h}
+function ib(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(LG(a+b)-LG(a)-LG(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*bcf(a,b,x)/a:1-bt*bcf(b,a,1-x)/b}
+const tcdf=(t,k)=>{const p=0.5*ib(k/2,0.5,k/(k+t*t));return t>0?1-p:p};
+const fcdf=(x,u,v)=>x<=0?0:ib(u/2,v/2,u*x/(u*x+v));
+const inv=(F,p,lo,hi)=>{for(let i=0;i<90;i++){const m=(lo+hi)/2;F(m)<p?lo=m:hi=m}return(lo+hi)/2};
+const tq=(p,k)=>inv(x=>tcdf(x,k),p,-80,80);
+const fq=(p,u,v)=>inv(x=>fcdf(x,u,v),p,0,800);
+const npdf=(x,m=0,s=1)=>Math.exp(-(((x-m)/s)**2)/2)/(s*Math.sqrt(2*Math.PI));
+const tpdf=(x,k)=>Math.exp(LG((k+1)/2)-LG(k/2)-0.5*Math.log(k*Math.PI)-(k+1)/2*Math.log(1+x*x/k));
+const cpdf=(x,k)=>x<=0?0:Math.exp((k/2-1)*Math.log(x)-x/2-(k/2)*Math.log(2)-LG(k/2));
+const fpdf=(x,u,v)=>x<=0?0:Math.exp(LG((u+v)/2)-LG(u/2)-LG(v/2)+(u/2)*Math.log(u/v)+(u/2-1)*Math.log(x)-((u+v)/2)*Math.log(1+u*x/v));
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length;
+const vari=a=>{const m=mean(a);return a.reduce((s,x)=>s+(x-m)**2,0)/(a.length-1)};
+const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+const fr=(x,d=2)=>Number.isFinite(x)?x.toFixed(d).replace('.',',').replace('-','−'):'–';
+const $=s=>document.querySelector(s);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CO='#ff6b4a',TE='#33c9b4',GO='#ffc857',MU='#9aa4b1',LN='#2c333d';
+const M1=[16.85,16.40,17.21,16.35,16.52,17.04,16.96,17.15,16.59,16.57],M2=[16.62,16.75,17.37,17.12,16.98,16.87,17.34,17.02,17.08,17.27];
+const H1=[7,3,3,4,8,3,2,9,5,4],H2=[6,3,5,3,8,2,4,9,4,5];
+
+/* ---------- svg plot helper ---------- */
+const nice=r=>{const e=10**Math.floor(Math.log10(r)),f=r/e;return(f<1.5?1:f<3?2:f<7?5:10)*e};
+const ro=new ResizeObserver(es=>es.forEach(e=>e.target._d&&e.target._d()));
+function live(svg,fn){svg._d=()=>{if(svg.clientWidth)fn()};ro.observe(svg);svg._d()}
+function plot(svg,o){if(!svg.clientWidth)return;
+ const W=svg.clientWidth||500,H=svg.clientHeight||240,P={l:12,r:12,t:18,b:28},N=260,cs=o.curves;
+ const sx=x=>P.l+(x-o.x0)/(o.x1-o.x0)*(W-P.l-P.r);
+ const pts=cs.map(c=>{const a=[];for(let i=0;i<=N;i++){const x=o.x0+(o.x1-o.x0)*i/N;a.push([x,c.f(x)])}return a});
+ const ym=o.ymax||Math.max(...pts.flat().map(p=>p[1]).filter(Number.isFinite))*1.15;
+ const sy=y=>H-P.b-Math.min(Math.max(y,0),ym)/ym*(H-P.t-P.b);
+ let s='';
+ (o.shade||[]).forEach(z=>{const a=Math.max(z.a,o.x0),b=Math.min(z.b,o.x1);if(b<=a)return;let d=`M${sx(a)},${sy(0)}`;for(let i=0;i<=80;i++){const x=a+(b-a)*i/80;d+=`L${sx(x)},${sy(cs[0].f(x))}`}d+=`L${sx(b)},${sy(0)}Z`;s+=`<path d="${d}" fill="${z.c}" opacity=".55"/>`});
+ pts.forEach((a,i)=>{const c=cs[i];s+=`<path d="${a.map((p,j)=>(j?'L':'M')+sx(p[0]).toFixed(1)+','+sy(p[1]).toFixed(1)).join('')}" fill="none" stroke="${c.c}" stroke-width="${c.w||2.5}" ${c.dash?'stroke-dasharray="6 5"':''}/>`});
+ s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${H-P.b}" y2="${H-P.b}" stroke="${LN}"/>`;
+ const st=nice((o.x1-o.x0)/(W<420?4:7));for(let x=Math.ceil(o.x0/st)*st;x<=o.x1+1e-9;x+=st)s+=`<text x="${sx(x)}" y="${H-8}" text-anchor="middle">${fr(x,st<1?(st<.1?2:1):0)}</text>`;
+ (o.marks||[]).forEach((m,i)=>{if(m.x<o.x0||m.x>o.x1)return;const X=sx(m.x);s+=`<line x1="${X}" x2="${X}" y1="${P.t}" y2="${H-P.b}" stroke="${m.c}" stroke-width="2" ${m.dash?'stroke-dasharray="4 4"':''}/>`;if(m.l)s+=`<text x="${X+(X>W-90?-6:6)}" y="${P.t+12+i*16}" text-anchor="${X>W-90?'end':'start'}" style="fill:${m.c};font-weight:700">${m.l}</text>`});
+ svg.innerHTML=s;
+}
+
+/* ---------- reveal & nav ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.dispatchEvent(new Event('show'))}}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+const links=[...document.querySelectorAll('#navin a')];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section[id],header[id]').forEach(s=>so.observe(s));
+
+/* progression : segments, anneau, rail */
+const SECS=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+const seg=$('#seg'),rail=$('#rail');
+seg.innerHTML=SECS.map(()=>'<span><i></i></span>').join('');
+rail.insertAdjacentHTML('beforeend',SECS.map((x,i)=>`<a href="#${x.id}"><span>${links[i].textContent}</span></a>`).join(''));
+const segS=[...seg.children],railA=[...rail.querySelectorAll('a')];
+segS.forEach((e,i)=>e.onclick=()=>SECS[i].scrollIntoView({behavior:RM?'auto':'smooth'}));
+const BLOB=[[0,0,0,0],[30,10,-20,-10],[60,30,-40,-30],[10,40,-60,-20],[-20,20,10,-40],[40,-10,-30,10],[20,50,-10,-50],[-10,-20,20,-10],[50,20,-50,0],[0,40,-20,-30],[30,30,-30,-30],[10,10,0,-20]];
+let cur=-1,tick=false;
+const prog=()=>{tick=false;const h=document.documentElement,mid=innerHeight*.45;let ci=0;
+ SECS.forEach((x,i)=>{const r=x.getBoundingClientRect(),p=Math.max(0,Math.min(1,(mid-r.top)/r.height));segS[i].firstChild.style.width=(p*100)+'%';segS[i].classList.toggle('done',p>=1);railA[i].classList.toggle('done',p>=1);if(r.top<=mid)ci=i});
+ const tot=Math.max(0,Math.min(1,h.scrollTop/(h.scrollHeight-h.clientHeight)));$('#rgC').style.strokeDashoffset=94.2*(1-tot);$('#rgP').textContent=Math.round(tot*100)+' %';
+ if(ci!==cur){cur=ci;$('#rgTxt').textContent=links[ci].textContent;segS.forEach((e,i)=>e.classList.toggle('on',i===ci));railA.forEach((e,i)=>e.classList.toggle('on',i===ci));
+  const b=BLOB[ci%BLOB.length];document.querySelector('.b1').style.translate=`${b[0]}vw ${b[1]}vh`;document.querySelector('.b2').style.translate=`${b[2]}vw ${b[3]}vh`}
+ rail.querySelector('.fill').style.height=`calc(${(ci/(SECS.length-1))*100}% - 16px * ${ci/(SECS.length-1)})`;
+ document.querySelectorAll('.inter').forEach(it=>{const r=it.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const q=Math.max(0,Math.min(1,(innerHeight*.9-r.top)/(r.height*.55)));const w=it.querySelectorAll('.hk .w');w.forEach((e,j)=>e.classList.toggle('lit',j<Math.ceil(q*w.length)||RM));if(q>.3)it.classList.add('in')})};
+addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(prog)}},{passive:true});addEventListener('resize',prog);prog();
+
+/* effets d'entrée de section + titres mot à mot */
+document.querySelectorAll('section h2,header h1').forEach(h=>{if(h.querySelector('.w')||h.closest('#accueil'))return;h.innerHTML=h.textContent.split(' ').map((w,i)=>`<span class="w" style="transition-delay:${.25+i*.07}s">${w}</span>`).join(' ')});
+const fxo=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');fxo.unobserve(t);setTimeout(()=>t.classList.add('fxd'),1400)}}),{threshold:.04});
+document.querySelectorAll('[data-fx]').forEach(e=>fxo.observe(e));
+
+/* bulles d'information */
+{const B=$('#tipb');let on=null;
+ const show=el=>{on=el;B.innerHTML=`<b>${el.dataset.t}</b>${el.dataset.tip}`;B.classList.add('on');const r=el.getBoundingClientRect(),bw=B.offsetWidth,bh=B.offsetHeight;let x=Math.max(10,Math.min(innerWidth-bw-10,r.left+r.width/2-bw/2)),y=r.top-bh-10;if(y<70)y=r.bottom+10;B.style.left=x+'px';B.style.top=y+'px'};
+ const hide=()=>{on=null;B.classList.remove('on')};
+ document.querySelectorAll('.tip').forEach(el=>{el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(el)});el.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hide()});el.addEventListener('focus',()=>show(el));el.addEventListener('blur',hide);el.addEventListener('click',e=>{e.stopPropagation();on===el?hide():show(el)})});
+ document.addEventListener('click',hide);addEventListener('scroll',()=>{if(on)hide()},{passive:true});}
+
+/* halo qui suit la souris (bureau seulement) */
+if(matchMedia('(pointer:fine)').matches&&!RM){const g=$('#glow');addEventListener('pointermove',e=>{g.style.opacity=1;g.style.transform=`translate(${e.clientX}px,${e.clientY}px)`},{passive:true})}
+
+
+/* ---------- fond dynamique : symboles flottants + poussière, parallaxe douce ---------- */
+{const c=$('#bgc'),x=c.getContext('2d');let W,H,P=[],G=[],d=1;
+ const SYM=['μ','σ²','Σ','ȳ','t','F','χ²','H₀','α','β','S²','∫','p','n'];
+ const rs=()=>{d=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  P=Array.from({length:Math.min(46,Math.floor(W*H/30000))},()=>({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.18,vy:(Math.random()-.5)*.18,r:Math.random()*1.6+.5,c:[CO,TE,GO][Math.floor(Math.random()*3)]}));
+  G=Array.from({length:Math.min(16,Math.floor(W/90))},()=>({s:SYM[Math.floor(Math.random()*SYM.length)],x:Math.random()*W,y:Math.random()*H,z:Math.random()*.6+.2,sz:18+Math.random()*34,ph:Math.random()*6}))};
+ rs();addEventListener('resize',rs);let t=0;
+ const fr2=()=>{if(document.hidden){setTimeout(()=>requestAnimationFrame(fr2),400);return}t+=.006;x.clearRect(0,0,W,H);const sy=scrollY;
+  for(const g of G){g.y-=g.z*.12;if(g.y<-60)g.y=H+60;const yy=((g.y-sy*g.z*.25)%(H+120)+H+120)%(H+120)-60;x.globalAlpha=.045+.03*g.z;x.fillStyle=g.z>.55?GO:'#dfe5ea';x.font=`700 ${g.sz}px Sora, sans-serif`;x.fillText(g.s,g.x+Math.sin(t+g.ph)*14,yy)}
+  for(const p of P){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+  x.strokeStyle=MU;x.lineWidth=1;for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++){const a=P[i],b=P[j],dd=Math.hypot(a.x-b.x,a.y-b.y);if(dd<110){x.globalAlpha=.09*(1-dd/110);x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+  for(const p of P){x.globalAlpha=.55;x.fillStyle=p.c;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()}
+  if(!RM)requestAnimationFrame(fr2)};fr2();}
+
+/* ---------- video framework ---------- */
+function video(name,o){ // o:{dur, init(ctx), draw(time), caps:[[t,text]]}
+ const box=document.querySelector(`[data-vid="${name}"]`),btn=box.querySelector('[data-act=play]'),bar=box.querySelector('.tl i'),cap=box.querySelector('.cap');
+ let t=0,last=0,play=false,started=false;
+ const setCap=()=>{let s='';for(const c of o.caps)if(t>=c[0])s=c[1];if(cap.textContent!==s)cap.textContent=s};
+ const step=now=>{if(!play)return;const dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;if(t>=o.dur){t=o.dur;o.draw(t);setCap();bar.style.width='100%';if(o.loop){setTimeout(()=>{if(play){t=0;o.init();last=performance.now();requestAnimationFrame(step)}},1800)}else{play=false;btn.textContent='Lecture'}return}o.draw(t);setCap();bar.style.width=(t/o.dur*100)+'%';requestAnimationFrame(step)};
+ const go=()=>{play=true;btn.textContent='Pause';last=performance.now();requestAnimationFrame(step)};
+ btn.onclick=()=>{if(play){play=false;btn.textContent='Lecture'}else{if(t>=o.dur){t=0;o.init()}go()}};
+ box.querySelector('[data-act=re]').onclick=()=>{t=0;o.init();o.draw(0);setCap();if(!play)go()};
+ o.init();o.draw(0);setCap();
+ box.addEventListener('show',()=>{if(!started&&!RM){started=true;go()}});
+ return{reset:()=>{t=0;o.init();o.draw(0);setCap()}};
+}
+function cv(id){const c=document.getElementById(id),x=c.getContext('2d');const f=()=>{const r=c.getBoundingClientRect(),d=devicePixelRatio||1;c.width=r.width*d;c.height=r.height*d;x.setTransform(d,0,0,d,0,0);c.W=r.width;c.H=r.height};f();new ResizeObserver(f).observe(c);return[c,x]}
+
+/* Galton */
+{const[c,x]=cv('galton');const R=11;let balls,bins,next;
+ const init=()=>{balls=[];bins=Array(R+1).fill(0);next=0};
+ video('galton',{dur:26,loop:true,init,caps:[[0,'Chaque bille rebondit au hasard à gauche ou à droite sur 11 clous.'],[6,'Sa position finale est la somme de 11 petits effets aléatoires.'],[13,'Peu de billes vont aux extrêmes : il faudrait 11 rebonds du même côté.'],[19,'La forme en cloche apparaît : c’est le théorème central limite.']],
+ draw(t){const W=c.W,H=c.H;x.clearRect(0,0,W,H);const top=24,gap=Math.min(W/(R+3),(H*.5)/R),cx=W/2,bot=top+gap*R;
+  while(next<t*16&&next<400){const p=[];let k=0;for(let i=0;i<R;i++){const r=Math.random()<.5?0:1;k+=r;p.push(r)}balls.push({t0:next/16,p,k,done:false});next++}
+  x.fillStyle='#5b6572';for(let r=0;r<R;r++)for(let i=0;i<=r;i++){x.beginPath();x.arc(cx+(i-r/2)*gap,top+r*gap,2.6,0,7);x.fill()}
+  const bw=gap,bh=H-bot-14,mx=Math.max(8,...bins);
+  for(let i=0;i<=R;i++){const h=bins[i]/Math.max(mx,40)*bh;const g=x.createLinearGradient(0,H-h,0,H);g.addColorStop(0,CO);g.addColorStop(1,TE);x.fillStyle=g;x.fillRect(cx+(i-R/2)*bw-bw*.42,H-6-h,bw*.84,h)}
+  if(t>14){x.strokeStyle=GO;x.lineWidth=2.5;x.globalAlpha=Math.min(1,(t-14)/3);x.beginPath();const n=bins.reduce((a,b)=>a+b,0);for(let i=0;i<=120;i++){const z=-R/2-1+(R+2)*i/120;const y=n*npdf(z,0,Math.sqrt(R/4))/Math.max(mx,40)*bh;i?x.lineTo(cx+z*bw,H-6-y):x.moveTo(cx+z*bw,H-6-y)}x.stroke();x.globalAlpha=1}
+  for(const b of balls){if(b.done)continue;const age=(t-b.t0)*7;if(age<0)continue;const row=Math.floor(age);if(row>=R){b.done=true;bins[b.k]++;continue}let pos=0;for(let i=0;i<row;i++)pos+=b.p[i];const f=age-row,px=cx+(pos-row/2)*gap+(b.p[row]-.5)*gap*f,py=top+row*gap+gap*f-Math.sin(f*Math.PI)*gap*.35;x.fillStyle=GO;x.beginPath();x.arc(px,py,4,0,7);x.fill()}
+ }});}
+
+/* ---------- 2.1 dot diagram ---------- */
+$('#tab21').innerHTML=M1.map((v,i)=>`<tr><td>${i+1}</td><td>${fr(v)}</td><td>${fr(M2[i])}</td></tr>`).join('')+`<tr><td><b>ȳ</b></td><td class="co"><b>${fr(mean(M1))}</b></td><td class="te"><b>${fr(mean(M2))}</b></td></tr>`;
+{const s=$('#dots');let shown=RM;live(s,()=>{const W=s.clientWidth,H=s.clientHeight,x0=16.3,x1=17.45,sx=v=>14+(v-x0)/(x1-x0)*(W-28);let h=`<line x1="10" x2="${W-10}" y1="${H-30}" y2="${H-30}" stroke="${LN}"/>`;for(let v=16.4;v<=17.41;v+=.2)h+=`<text x="${sx(v)}" y="${H-10}" text-anchor="middle">${fr(v)}</text>`;
+ [[M1,CO,H*.3],[M2,TE,H*.58]].forEach(([d,c,y],k)=>{const m=mean(d);h+=`<line x1="${sx(m)}" x2="${sx(m)}" y1="${y-34}" y2="${y+16}" stroke="${c}" stroke-width="2" stroke-dasharray="4 3"/><text x="${sx(m)}" y="${y-38}" text-anchor="middle" style="fill:${c};font-weight:700">ȳ${k+1} = ${fr(m)}</text>`;d.forEach((v,i)=>{h+=`<circle cx="${sx(v)}" cy="${y}" r="7" fill="${c}" stroke="#101317" stroke-width="1.5" style="transition:transform .6s ${i*.12+k*.6}s cubic-bezier(.3,1.6,.5,1),opacity .4s ${i*.12+k*.6}s;${shown?'':'transform:translateY(-60px);opacity:0'}" ><title>${fr(v)} kgf/cm²</title></circle>`})});
+ s.innerHTML=h});
+ s.closest('.rv').addEventListener('show',()=>{shown=true;setTimeout(()=>s.querySelectorAll('circle').forEach(c=>{c.style.transform='none';c.style.opacity=1}),60)});}
+
+/* ---------- 2.2 boxplot ---------- */
+const q=(a,p)=>{const s=[...a].sort((x,y)=>x-y),i=(s.length-1)*p,l=Math.floor(i);return s[l]+(s[Math.ceil(i)]-s[l])*(i-l)};
+{const s=$('#box');live(s,()=>{const W=s.clientWidth,H=s.clientHeight,x0=16.25,x1=17.5,sx=v=>70+(v-x0)/(x1-x0)*(W-90);let h='';
+ [[M1,CO,'Modifié'],[M2,TE,'Non mod.']].forEach(([d,c,l],k)=>{const y=40+k*62,mn=Math.min(...d),mx=Math.max(...d),a=q(d,.25),b=q(d,.75),m=q(d,.5);h+=`<text x="0" y="${y+5}" style="fill:${c};font-weight:700">${l}</text><line x1="${sx(mn)}" x2="${sx(mx)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="2"/><line x1="${sx(mn)}" x2="${sx(mn)}" y1="${y-10}" y2="${y+10}" stroke="${c}" stroke-width="2"/><line x1="${sx(mx)}" x2="${sx(mx)}" y1="${y-10}" y2="${y+10}" stroke="${c}" stroke-width="2"/><rect x="${sx(a)}" y="${y-18}" width="${sx(b)-sx(a)}" height="36" rx="6" fill="${c}33" stroke="${c}" stroke-width="2"/><line x1="${sx(m)}" x2="${sx(m)}" y1="${y-18}" y2="${y+18}" stroke="${GO}" stroke-width="3"/>`});
+ h+=`<line x1="70" x2="${W-20}" y1="${H-26}" y2="${H-26}" stroke="${LN}"/>`;for(let v=16.4;v<=17.41;v+=.2)h+=`<text x="${sx(v)}" y="${H-8}" text-anchor="middle">${fr(v)}</text>`;s.innerHTML=h})}
+
+/* ---------- 2.2 draggable points ---------- */
+{const s=$('#drag'),D0=[3.2,4.1,4.8,5.0,5.6,6.1,6.9,7.4];let D=[...D0],drag=-1;
+ const sx=v=>20+v/10*(s.clientWidth-40),iv=px=>Math.max(0,Math.min(10,(px-20)/(s.clientWidth-40)*10));
+ const draw=()=>{const W=s.clientWidth,H=s.clientHeight,m=mean(D),sd=Math.sqrt(vari(D));let h=`<rect x="${sx(Math.max(0,m-sd))}" y="14" width="${sx(Math.min(10,m+sd))-sx(Math.max(0,m-sd))}" height="${H-58}" rx="10" fill="${GO}" opacity=".1"/><line x1="${sx(m)}" x2="${sx(m)}" y1="10" y2="${H-40}" stroke="${GO}" stroke-width="3"/><line x1="14" x2="${W-14}" y1="${H-32}" y2="${H-32}" stroke="${LN}"/>`;
+  for(let v=0;v<=10;v+=2)h+=`<text x="${sx(v)}" y="${H-12}" text-anchor="middle">${v}</text>`;
+  D.forEach((v,i)=>{const y=34+(i%4)*((H-90)/3);h+=`<line x1="${sx(m)}" x2="${sx(v)}" y1="${y}" y2="${y}" stroke="${v<m?CO:TE}" stroke-width="2" opacity=".6"/><circle data-i="${i}" cx="${sx(v)}" cy="${y}" r="13" fill="${v<m?CO:TE}" stroke="#fff" stroke-width="2" style="cursor:grab"/>`});
+  s.innerHTML=h;$('#dM').textContent=fr(m);$('#dV').textContent=fr(sd*sd);$('#dS').textContent=fr(sd)};
+ live(s,draw);
+ s.addEventListener('pointerdown',e=>{const i=e.target.dataset&&e.target.dataset.i;if(i!==undefined){drag=+i;s.setPointerCapture(e.pointerId);e.preventDefault()}});
+ s.addEventListener('pointermove',e=>{if(drag<0)return;const r=s.getBoundingClientRect();D[drag]=iv(e.clientX-r.left);draw()});
+ s.addEventListener('pointerup',()=>drag=-1);s.addEventListener('pointercancel',()=>drag=-1);
+ const anim=tgt=>{const a=[...D];let k=0;const f=()=>{k+=.08;D=a.map((v,i)=>v+(tgt[i]-v)*Math.min(1,k));draw();if(k<1)requestAnimationFrame(f)};f()};
+ $('#dSpread').onclick=()=>{const m=mean(D);anim(D.map(v=>Math.max(0,Math.min(10,m+(v-m)*1.6))))};
+ $('#dTight').onclick=()=>{const m=mean(D);anim(D.map(v=>m+(v-m)*.5))};
+ $('#dReset').onclick=()=>anim(D0);}
+
+/* ---------- 2.3 distributions ---------- */
+{let d='n';const P={n:{m:0,s:1},c:{k:5},t:{k:5},f:{u:4,v:10}};const s=$('#dist'),ctl=$('#dctl'),tx=$('#dtxt');
+ const sl=(k,l,mn,mx,st)=>`<label style="display:block;margin-top:6px">${l} = <b class="go" id="v_${k}">${P[d][k]}</b><input type="range" data-k="${k}" min="${mn}" max="${mx}" step="${st}" value="${P[d][k]}"></label>`;
+ const draw=()=>{const p=P[d];if(d==='n'){plot(s,{x0:-6,x1:6,ymax:.85,curves:[{f:x=>npdf(x,p.m,p.s),c:GO},{f:x=>npdf(x),c:MU,dash:1,w:1.5}],marks:[{x:p.m,c:GO,dash:1,l:'μ'}]});tx.textContent='Symétrique en cloche. Changer μ la déplace, changer σ l’élargit. En pointillés : N(0, 1).'}
+  if(d==='c'){plot(s,{x0:0,x1:Math.max(20,p.k*2.6),curves:[{f:x=>cpdf(x,p.k),c:CO}],ymax:p.k<=2?.6:undefined,marks:[{x:p.k,c:GO,dash:1,l:'moyenne = k'}]});tx.textContent='Somme de k carrés de N(0, 1). Asymétrique à droite, moyenne k, variance 2k. Sert pour SS/σ².'}
+  if(d==='t'){plot(s,{x0:-5,x1:5,ymax:.45,curves:[{f:x=>tpdf(x,p.k),c:TE},{f:x=>npdf(x),c:MU,dash:1,w:1.5}]});tx.textContent=`Plus étalée que la normale (queues épaisses). Quand k grandit, elle rejoint N(0, 1) en pointillés. Variance = k/(k − 2)${p.k>2?' = '+fr(p.k/(p.k-2)):''}.`}
+  if(d==='f'){plot(s,{x0:0,x1:5,ymax:Math.min(1.6,Math.max(.9,fpdf(.8,p.u,p.v)*1.3)),curves:[{f:x=>fpdf(x,p.u,p.v),c:GO}],marks:[{x:1,c:MU,dash:1,l:'1'}]});tx.textContent='Rapport de deux khi-deux divisés par leurs ddl. Sert à comparer deux variances et, plus tard, dans l’ANOVA.'}};
+ const ui=()=>{ctl.innerHTML=d==='n'?sl('m','μ',-3,3,.5)+sl('s','σ',.5,2.5,.1):d==='f'?sl('u','u (numérateur)',1,30,1)+sl('v','v (dénominateur)',1,40,1):sl('k','k (ddl)',1,40,1);draw()};
+ ctl.addEventListener('input',e=>{const k=e.target.dataset.k;P[d][k]=+e.target.value;$('#v_'+k).textContent=e.target.value;draw()});
+ $('#dtabs').addEventListener('click',e=>{if(!e.target.dataset.d)return;d=e.target.dataset.d;$('#dtabs').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));ui()});
+ s._d=draw;ro.observe(s);ui();}
+
+/* sampling video */
+{const[c,x]=cv('samp');let n=5,means,cur,last;const lam=1;
+ const pop=()=>-Math.log(1-Math.random())/lam; // exponentielle, moyenne 1, σ 1
+ const init=()=>{means=[];cur=[];last=-1};
+ const v=video('samp',{dur:24,init,caps:[[0,'Population très asymétrique (exponentielle, moyenne 1). Rien de normal ici !'],[5,'On tire n valeurs (points corail) et on calcule leur moyenne ȳ.'],[11,'Chaque moyenne tombe dans l’histogramme du bas.'],[17,'La courbe or est la loi normale N(μ, σ²/n) prévue par le théorème central limite. Augmentez n !']],
+ draw(t){const W=c.W,H=c.H;x.clearRect(0,0,W,H);const k=Math.floor(t*(t<5?2:t<11?4:22));while(last<k){last++;cur=Array.from({length:n},pop);means.push(mean(cur))}
+  const sx=v=>20+v/4*(W-40),mid=H*.32;
+  x.fillStyle='#ffffff10';x.beginPath();x.moveTo(sx(0),mid);for(let i=0;i<=80;i++){const v=i/20;x.lineTo(sx(v),mid-Math.exp(-v)*mid*.8)}x.lineTo(sx(4),mid);x.fill();x.strokeStyle=MU;x.stroke();
+  x.fillStyle=MU;x.font='12px Manrope';x.fillText('population',sx(2.6),mid-20);
+  cur.forEach(v=>{x.fillStyle=CO;x.beginPath();x.arc(sx(Math.min(v,4)),mid+10,5,0,7);x.fill()});
+  if(cur.length){const m=mean(cur);x.strokeStyle=GO;x.lineWidth=2;x.beginPath();x.moveTo(sx(m),mid+18);x.lineTo(sx(m),mid+40);x.stroke();x.fillStyle=GO;x.fillText('ȳ',sx(m)+5,mid+38)}
+  const nb=40,bins=Array(nb).fill(0);means.forEach(m=>{const i=Math.floor(m/4*nb);if(i>=0&&i<nb)bins[i]++});const base=H-22,bh=H*.48,bw=(W-40)/nb,mx=Math.max(6,...bins);
+  bins.forEach((b,i)=>{const h=b/mx*bh;x.fillStyle=TE;x.globalAlpha=.85;x.fillRect(20+i*bw+1,base-h,bw-2,h)});x.globalAlpha=1;
+  if(means.length>30){const sc=means.length*(4/nb)/mx*bh;x.strokeStyle=GO;x.lineWidth=2.5;x.beginPath();for(let i=0;i<=160;i++){const v=i/40;const y=base-npdf(v,1,1/Math.sqrt(n))*sc;i?x.lineTo(sx(v),y):x.moveTo(sx(v),y)}x.stroke()}
+  x.strokeStyle=LN;x.beginPath();x.moveTo(20,base);x.lineTo(W-20,base);x.stroke();x.fillStyle=MU;for(let v=0;v<=4;v++)x.fillText(v,sx(v)-3,H-6);
+  x.fillStyle='#eef1f4';x.fillText(`${means.length} moyennes · n = ${n}`,W-150,base-bh-6)}});
+ $('#sNr').oninput=e=>{n=+e.target.value;$('#sN').textContent=n;v.reset()};}
+
+/* ---------- 2.4.1 t calculator ---------- */
+const parse=s=>s.split(/[\s;]+/).map(v=>parseFloat(v.replace(',','.'))).filter(Number.isFinite);
+$('#x1').value=M1.join('  ');$('#x2').value=M2.join('  ');
+let TT={};
+function ttest(){const a=parse($('#x1').value),b=parse($('#x2').value),al=+$('#al').value,h=$('#h1').value,s=$('#tplot');
+ if(a.length<2||b.length<2){$('#tver').textContent='Entrez au moins deux valeurs par échantillon.';$('#tver').className='verdict v-a';return}
+ const n1=a.length,n2=b.length,m1=mean(a),m2=mean(b),v1=vari(a),v2=vari(b),df=n1+n2-2,sp=Math.sqrt(((n1-1)*v1+(n2-1)*v2)/df),se=sp*Math.sqrt(1/n1+1/n2),t0=(m1-m2)/se;
+ let p,crit,sh;if(h==='2'){p=2*(1-tcdf(Math.abs(t0),df));crit=tq(1-al/2,df);sh=[{a:-8,b:-crit,c:CO},{a:crit,b:8,c:CO}]}else if(h==='g'){p=1-tcdf(t0,df);crit=tq(1-al,df);sh=[{a:crit,b:8,c:CO}]}else{p=tcdf(t0,df);crit=tq(1-al,df);sh=[{a:-8,b:-crit,c:CO}]}
+ TT={m1,m2,sp,n1,n2,df};
+ const lim=Math.max(5,Math.abs(t0)+1);s._d=()=>plot(s,{x0:-lim,x1:lim,ymax:.45,curves:[{f:x=>tpdf(x,df),c:'#dfe5ea'}],shade:sh,marks:[{x:t0,c:GO,l:'t₀ = '+fr(t0)},{x:h==='l'?-crit:crit,c:CO,dash:1,l:(h==='l'?'−':'')+fr(crit)}]});ro.observe(s);s._d();
+ $('#tstats').innerHTML=[['ȳ₁',fr(m1)],['ȳ₂',fr(m2)],['S₁²',fr(v1,3)],['S₂²',fr(v2,3)],['Sₚ',fr(sp,3)],['ddl',df],['t₀',fr(t0)],['t critique',fr(crit,3)],['p-value',fr(p,4)]].map(([k,v])=>`<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('');
+ const r=p<al;$('#tver').className='verdict '+(r?'v-r':'v-a');$('#tver').textContent=r?`p = ${fr(p,4)} < α = ${al} : on rejette H₀. Les moyennes diffèrent significativement.`:`p = ${fr(p,4)} ≥ α = ${al} : on ne rejette pas H₀. Pas de preuve de différence.`;
+ ci();}
+['#x1','#x2','#al','#h1'].forEach(i=>$(i).addEventListener('input',ttest));
+$('#tEx').onclick=()=>{$('#x1').value=M1.join('  ');$('#x2').value=M2.join('  ');$('#al').value='0.05';$('#h1').value='2';ttest()};
+
+/* ---------- 2.4.2 CI ---------- */
+function ci(){const L=+$('#ciL').value,{m1,m2,sp,n1,n2,df}=TT;if(!sp)return;$('#ciV').textContent=L+' %';const tc=tq(1-(1-L/100)/2,df),e=tc*sp*Math.sqrt(1/n1+1/n2),d=m1-m2,lo=d-e,hi=d+e,s=$('#ci');
+ s._d=()=>{if(!s.clientWidth)return;const W=s.clientWidth,H=s.clientHeight,x0=Math.min(-1,lo-.1),x1=Math.max(.4,hi+.1),sx=v=>16+(v-x0)/(x1-x0)*(W-32);let h=`<line x1="10" x2="${W-10}" y1="${H-28}" y2="${H-28}" stroke="${LN}"/>`;const st=nice((x1-x0)/5);for(let v=Math.ceil(x0/st)*st;v<=x1;v+=st)h+=`<text x="${sx(v)}" y="${H-8}" text-anchor="middle">${fr(v,1)}</text>`;
+  const ok=lo>0||hi<0;h+=`<line x1="${sx(0)}" x2="${sx(0)}" y1="8" y2="${H-28}" stroke="#fff" stroke-dasharray="4 4"/><text x="${sx(0)+5}" y="18" style="fill:#fff">0</text><rect x="${sx(lo)}" y="${H/2-22}" width="${sx(hi)-sx(lo)}" height="18" rx="9" fill="${ok?CO:TE}" opacity=".85" style="transition:all .3s"/><circle cx="${sx(d)}" cy="${H/2-13}" r="7" fill="${GO}"/>`;s.innerHTML=h};ro.observe(s);s._d();
+ $('#ciT').textContent=`IC à ${L} % : [${fr(lo,3)} ; ${fr(hi,3)}] kgf/cm². ${lo>0||hi<0?'0 est en dehors : différence significative au seuil '+(100-L)+' %.':'0 est dedans : pas de différence significative au seuil '+(100-L)+' %.'} Plus le niveau est élevé, plus l’intervalle est large.`}
+$('#ciL').oninput=ci;ttest();
+
+/* coverage video */
+{const[c,x]=cv('cover');let I;const mu=10,sg=2,n=10,tc=tq(.975,9);
+ const init=()=>{I=[]};
+ video('cover',{dur:22,init,caps:[[0,'Vraie moyenne μ = 10 (ligne or). Chaque expérience : 10 mesures, puis un IC à 95 %.'],[6,'Turquoise : l’intervalle contient μ. Corail : il le rate.'],[13,'Le hasard décide pour chaque intervalle. On ne sait jamais si le nôtre est bon…'],[18,'… mais environ 95 % des intervalles construits ainsi contiennent μ. C’est ça, la confiance.']],
+ draw(t){const W=c.W,H=c.H,N=60;x.clearRect(0,0,W,H);while(I.length<Math.min(N,Math.floor(t*3.2))){const a=Array.from({length:n},()=>mu+sg*gauss()),m=mean(a),e=tc*Math.sqrt(vari(a)/n);I.push([m-e,m+e])}
+  const sx=v=>20+(v-6.5)/7*(W-40),rh=(H-40)/N;x.strokeStyle=GO;x.lineWidth=2;x.beginPath();x.moveTo(sx(mu),6);x.lineTo(sx(mu),H-30);x.stroke();
+  let ok=0;I.forEach(([a,b],i)=>{const g=a<=mu&&mu<=b;ok+=g;x.strokeStyle=g?TE:CO;x.lineWidth=Math.max(1.5,rh*.55);x.lineCap='round';x.beginPath();x.moveTo(sx(a),10+i*rh);x.lineTo(sx(b),10+i*rh);x.stroke()});
+  x.fillStyle='#eef1f4';x.font='700 15px Sora';x.fillText(`${ok} / ${I.length} contiennent μ`+(I.length?` (${Math.round(ok/I.length*100)} %)`:''),20,H-8)}});}
+
+/* ---------- 2.4.3 power ---------- */
+{const s=$('#pw');const pow=(n,d,sg,al)=>{const df=2*n-2,tc=tq(1-al/2,df),nc=d/(sg*Math.sqrt(2/n));return 1-tcdf(tc-nc,df)+tcdf(-tc-nc,df)};
+ const draw=()=>{const d=+$('#pD').value,sg=+$('#pS').value;$('#pDv').textContent=fr(d);$('#pSv').textContent=fr(sg);let need=0;for(let n=2;n<=60;n++)if(pow(n,d,sg,.05)>=.95){need=n;break}
+  const W=s.clientWidth,H=s.clientHeight,sx=n=>34+(n-2)/28*(W-50),sy=p=>H-28-p*(H-46);let h='';[0,.25,.5,.75,.95,1].forEach(p=>h+=`<line x1="34" x2="${W-16}" y1="${sy(p)}" y2="${sy(p)}" stroke="${p===.95?GO:LN}" ${p===.95?'stroke-dasharray="5 4"':''}/><text x="28" y="${sy(p)+4}" text-anchor="end">${fr(p,p===.95?2:2)}</text>`);
+  for(let n=2;n<=30;n+=W<420?7:4)h+=`<text x="${sx(n)}" y="${H-8}" text-anchor="middle">${n}</text>`;
+  let pa='',pts='';for(let n=2;n<=30;n++){const p=pow(n,d,sg,.05);pa+=(n>2?'L':'M')+sx(n)+','+sy(p);pts+=`<circle cx="${sx(n)}" cy="${sy(p)}" r="${n===need?7:3.5}" fill="${n===need?GO:TE}"/>`}
+  s.innerHTML=h+`<path d="${pa}" fill="none" stroke="${TE}" stroke-width="3"/>`+pts+`<text x="${W-18}" y="${H-32}" text-anchor="end">n par groupe</text>`;
+  $('#pT').textContent=need?`Il faut n = ${need} essais par formulation pour une puissance de 0,95 (α = 0,05).`:'Même avec 60 essais par groupe, la puissance reste sous 0,95 : la différence est trop petite face au bruit.'};
+ ['#pD','#pS'].forEach(i=>$(i).addEventListener('input',draw));live(s,draw);}
+
+/* ---------- 2.5 paired ---------- */
+$('#tab26').innerHTML=`<tr><td class="co">Pointe 1</td>${H1.map(v=>`<td>${v}</td>`).join('')}</tr><tr><td class="te">Pointe 2</td>${H2.map(v=>`<td>${v}</td>`).join('')}</tr><tr><td class="go">dⱼ</td>${H1.map((v,i)=>`<td>${v-H2[i]}</td>`).join('')}</tr>`;
+{const n1=10,sp=Math.sqrt((vari(H1)+vari(H2))/2),tu=(mean(H1)-mean(H2))/(sp*Math.sqrt(.2)),d=H1.map((v,i)=>v-H2[i]),td=mean(d)/Math.sqrt(vari(d)/n1);
+ $('#pairCmp').textContent=`Sans appariement : Sₚ = ${fr(sp)}, t₀ = ${fr(tu)} (18 ddl). Avec appariement : S_d = ${fr(Math.sqrt(vari(d)))}, t₀ = ${fr(td)} (9 ddl). L’écart type de l’erreur passe de ${fr(sp)} à ${fr(Math.sqrt(vari(d)/2))} par mesure, car la variabilité entre éprouvettes a disparu.`;}
+{const s=$('#pair');let stage=-1;
+ const lay=st=>{const W=s.clientWidth,H=s.clientHeight,out=[];for(let i=0;i<10;i++){for(let k=0;k<2;k++){const v=k?H2[i]:H1[i];let X,Y;
+   if(st===0){X=30+(v-1)/9*(W-60);Y=H*(k?.62:.38)+((i%5)-2)*6}
+   else if(st===1){X=30+(v-1)/9*(W-60);Y=24+i*(H-50)/9}
+   else{const dd=H1[i]-H2[i];X=W/2+dd*(W-60)/10;Y=H*.5+((i%5)-2)*12+(k?0:0)}
+   out.push([X,Y,k])}}return out};
+ const draw=st=>{stage=st;if(!s.clientWidth)return;const W=s.clientWidth,H=s.clientHeight,L=lay(st);
+  if(!s.firstChild||s.dataset.w!=W){s.dataset.w=W;let h='<g id="pl"></g><g id="pax"></g>';for(let i=0;i<20;i++)h+=`<circle r="${W<420?6:8}" cx="0" cy="0" fill="${i%2?TE:CO}" stroke="#101317" stroke-width="1.5" style="transition:transform 1.1s cubic-bezier(.6,.1,.2,1),opacity .6s"/>`;s.innerHTML=h}
+  const cs=s.querySelectorAll('circle');L.forEach(([X,Y],i)=>{cs[i].style.transform=`translate(${X}px,${Y}px)`;cs[i].style.opacity=st===2&&i%2?0:1;if(st===2&&!(i%2))cs[i].setAttribute('fill',GO);else cs[i].setAttribute('fill',i%2?TE:CO)});
+  let pl='',ax='';if(st===1)for(let i=0;i<10;i++)pl+=`<line x1="${L[2*i][0]}" x2="${L[2*i+1][0]}" y1="${L[2*i][1]}" y2="${L[2*i+1][1]}" stroke="#fff" opacity=".5" stroke-width="2"/><text x="6" y="${L[2*i][1]+4}">${i+1}</text>`;
+  if(st===2){ax=`<line x1="20" x2="${W-20}" y1="${H-30}" y2="${H-30}" stroke="${LN}"/><line x1="${W/2}" x2="${W/2}" y1="20" y2="${H-30}" stroke="#fff" stroke-dasharray="4 4"/>`;for(let v=-4;v<=4;v+=2)ax+=`<text x="${W/2+v*(W-60)/10}" y="${H-12}" text-anchor="middle">${v}</text>`;ax+=`<text x="${W/2}" y="16" text-anchor="middle" style="fill:${GO};font-weight:700">différences dⱼ, centrées sur 0</text>`}
+  else{ax=`<line x1="20" x2="${W-20}" y1="${H-14}" y2="${H-14}" stroke="${LN}"/>`;for(let v=1;v<=9;v+=2)ax+=`<text x="${30+(v-1)/9*(W-60)}" y="${H-2}" text-anchor="middle">${v}</text>`}
+  s.querySelector('#pl').innerHTML=pl;s.querySelector('#pax').innerHTML=ax};
+ video('pair',{dur:18,init:()=>{stage=-1},caps:[[0,'Voici les 20 mesures de dureté, sans tenir compte des éprouvettes. Les nuages se chevauchent et s’étalent de 2 à 9.'],[6,'Rangeons-les par éprouvette : les deux pointes donnent presque la même valeur sur chaque éprouvette. L’étalement venait des éprouvettes.'],[12,'On garde seulement dⱼ = pointe 1 − pointe 2 : le bruit des éprouvettes disparaît, tout se resserre autour de 0.']],
+  draw(t){const st=t<6?0:t<12?1:2;if(st!==stage)draw(st)}});
+ new ResizeObserver(()=>{if(stage>=0){s.dataset.w='';draw(stage)}}).observe(s);}
+
+/* ---------- 2.6 F test ---------- */
+{const s=$('#fplot'),v1=vari(M1),v2=vari(M2),F0=v1/v2,hi=fq(.975,9,9),lo=fq(.025,9,9),p=2*Math.min(fcdf(F0,9,9),1-fcdf(F0,9,9));
+ live(s,()=>plot(s,{x0:0,x1:6,curves:[{f:x=>fpdf(x,9,9),c:'#dfe5ea'}],shade:[{a:0,b:lo,c:CO},{a:hi,b:6,c:CO}],marks:[{x:F0,c:GO,l:'F₀ = '+fr(F0)},{x:hi,c:CO,dash:1,l:fr(hi)}]}));
+ $('#fstats').innerHTML=[['S₁²',fr(v1,3)],['S₂²',fr(v2,3)],['F₀',fr(F0)],['F 0,975 ; 9 ; 9',fr(lo,3)],['F 0,025 ; 9 ; 9',fr(hi,3)],['p-value',fr(p,3)]].map(([k,v])=>`<div class="stat"><span>${k}</span><b>${v}</b></div>`).join('');
+ $('#fver').textContent=`${fr(lo,2)} < F₀ = ${fr(F0)} < ${fr(hi,2)} : on ne rejette pas H₀. Les variances sont compatibles, l’hypothèse du test t à variances égales est raisonnable.`;}
+
+/* ---------- decision tree ---------- */
+{const N={s:['Combien de moyennes compare-t-on ?',[['Une seule (contre μ₀)','u'],['Deux','d']]],u:['La variance σ² est-elle connue ?',[['Oui','=Test Z : Z₀ = (ȳ − μ₀)/(σ/√n)'],['Non','=Test t à une moyenne, n − 1 ddl']]],d:['Les mesures sont-elles faites par paires (même unité) ?',[['Oui, appariées','=Test t apparié sur les dⱼ, n − 1 ddl'],['Non, indépendantes','v']]],v:['Les variances sont-elles connues ?',[['Oui','=Test Z à deux échantillons'],['Non','e']]],e:['Peut-on supposer σ₁² = σ₂² ? (vérifiez avec le test F)',[['Oui','=Test t avec Sₚ, n₁ + n₂ − 2 ddl'],['Non','=Test t de Welch, ν ddl ajustés']]]};
+ const T2=$('#tree');let path=[];const r=k=>{if(k.startsWith('=')){T2.innerHTML=`<h3>Votre test</h3><p class="ans">${k.slice(1)}</p><p class="mute">${path.join(' → ')}</p><button id="trR">Recommencer</button>`;$('#trR').onclick=()=>{path=[];r('s')};return}
+  const[qq,o]=N[k];T2.innerHTML=`<h3>${qq}</h3>`+o.map((a,i)=>`<button data-i="${i}">${a[0]}</button>`).join('')+(path.length?`<p class="mute" style="margin-top:10px">${path.join(' → ')}</p>`:'');T2.querySelectorAll('button').forEach(b=>b.onclick=()=>{path.push(o[b.dataset.i][0]);r(o[b.dataset.i][1])})};r('s');}
+
+
+/* ---------- histoire : scène animée ---------- */
+{const S=$('#stsvg');const X=v=>70+(v-16.3)/(17.45-16.3)*460;
+ let h='';
+ h+=`<g data-s="1"><g transform="translate(70 120)">${Array.from({length:4},(_,r)=>Array.from({length:4},(_,k)=>`<rect x="${k*52+(r%2?26:0)-(r%2?26:0)}" y="${r*30}" width="48" height="26" rx="4" fill="#a8573f"/>`).join('')).join('')}<rect x="-6" y="-6" width="214" height="128" rx="8" fill="none" stroke="#ff6b4a" stroke-width="4" stroke-dasharray="6 6"/></g>
+ <g transform="translate(420 180)"><circle r="70" fill="#1c2129" stroke="#ffc857" stroke-width="5"/><path d="M0 0V-48M0 0L34 20" stroke="#eef1f4" stroke-width="6" stroke-linecap="round"/><path d="M-90-80a120 120 0 0 1 60-30" stroke="#33c9b4" stroke-width="4" fill="none" marker-end="url(#ar)"/></g>
+ <text x="300" y="350" text-anchor="middle" style="fill:#eef1f4;font:700 22px Sora">Prise plus rapide… mais résistance ?</text></g>`;
+ const dots=(arr,y,c,cls)=>arr.map((v,i)=>`<circle class="${cls}" cx="${X(v)}" cy="${y}" r="9" fill="${c}" stroke="#07090c" stroke-width="2" style="transition-delay:${i*.05}s"/>`).join('');
+ h+=`<g data-s="2 3"><line x1="60" x2="540" y1="300" y2="300" stroke="#2c333d" stroke-width="2"/>${[16.4,16.6,16.8,17,17.2,17.4].map(v=>`<text x="${X(v)}" y="322" text-anchor="middle" style="font:13px Manrope;fill:#9aa4b1">${String(v).replace('.',',')}</text>`).join('')}
+ ${dots(M1,150,CO,'')}${dots(M2,230,TE,'')}
+ <line x1="${X(mean(M1))}" x2="${X(mean(M1))}" y1="120" y2="180" stroke="#ff6b4a" stroke-width="3" stroke-dasharray="5 4"/><line x1="${X(mean(M2))}" x2="${X(mean(M2))}" y1="200" y2="260" stroke="#33c9b4" stroke-width="3" stroke-dasharray="5 4"/>
+ <text x="${X(mean(M1))}" y="108" text-anchor="middle" style="fill:#ff6b4a;font:700 15px Sora">ȳ₁ = 16,76</text><text x="${X(mean(M2))}" y="282" text-anchor="middle" style="fill:#33c9b4;font:700 15px Sora">ȳ₂ = 17,04</text></g>`;
+ h+=`<g data-s="3"><rect x="${X(Math.min(...M1))}" y="132" width="${X(Math.max(...M1))-X(Math.min(...M1))}" height="36" rx="18" fill="#ff6b4a22"/><rect x="${X(Math.min(...M2))}" y="212" width="${X(Math.max(...M2))-X(Math.min(...M2))}" height="36" rx="18" fill="#33c9b422"/><g transform="translate(300 60)"><circle r="30" fill="#ffc857"/><text y="12" text-anchor="middle" style="fill:#1b1300;font:800 34px Sora">?</text></g><text x="300" y="380" text-anchor="middle" style="fill:#eef1f4;font:700 19px Sora">Signal… ou simple bruit ?</text></g>`;
+ const tx=v=>60+(v+5)/10*480,ty=v=>330-v/0.42*240;let cp='';for(let i=0;i<=200;i++){const v=-5+i/20;cp+=(i?'L':'M')+tx(v).toFixed(1)+','+ty(tpdf(v,18)).toFixed(1)}
+ const tail=(a,b)=>{let d=`M${tx(a)},330`;for(let i=0;i<=40;i++){const v=a+(b-a)*i/40;d+=`L${tx(v)},${ty(tpdf(v,18))}`}return d+`L${tx(b)},330Z`};
+ h+=`<g data-s="4 5"><path d="${tail(-5,-2.101)}" fill="#ff6b4a99"/><path d="${tail(2.101,5)}" fill="#ff6b4a99"/><path d="${cp}" fill="none" stroke="#eef1f4" stroke-width="3"/><line x1="60" x2="540" y1="330" y2="330" stroke="#2c333d" stroke-width="2"/>${[-4,-2,0,2,4].map(v=>`<text x="${tx(v)}" y="352" text-anchor="middle" style="font:13px Manrope;fill:#9aa4b1">${v}</text>`).join('')}<text x="${tx(-3.6)}" y="300" text-anchor="middle" style="fill:#ff6b4a;font:700 14px Sora">rejet</text><text x="${tx(3.6)}" y="300" text-anchor="middle" style="fill:#ff6b4a;font:700 14px Sora">rejet</text><text x="300" y="60" text-anchor="middle" style="fill:#eef1f4;font:700 19px Sora">Si H₀ est vraie : loi t à 18 ddl</text></g>`;
+ h+=`<g data-s="5"><line x1="${tx(-2.2)}" x2="${tx(-2.2)}" y1="120" y2="330" stroke="#ffc857" stroke-width="4"/><circle cx="${tx(-2.2)}" cy="120" r="9" fill="#ffc857"/><g transform="translate(${tx(-2.2)+20} 92)"><rect width="190" height="54" rx="14" fill="#ffc857"/><text x="95" y="24" text-anchor="middle" style="fill:#1b1300;font:800 17px Sora">t₀ = −2,20</text><text x="95" y="44" text-anchor="middle" style="fill:#1b1300;font:700 14px Manrope">p = 0,042 → H₀ rejetée</text></g></g>`;
+ const cx=v=>80+(v+0.8)/1.2*440;
+ h+=`<g data-s="6"><line x1="60" x2="540" y1="260" y2="260" stroke="#2c333d" stroke-width="2"/>${[-0.8,-0.6,-0.4,-0.2,0,0.2,0.4].map(v=>`<text x="${cx(v)}" y="284" text-anchor="middle" style="font:13px Manrope;fill:#9aa4b1">${String(v).replace('.',',')}</text>`).join('')}<line x1="${cx(0)}" x2="${cx(0)}" y1="120" y2="260" stroke="#fff" stroke-dasharray="6 5" stroke-width="2"/><text x="${cx(0)+8}" y="132" style="fill:#fff;font:700 14px Sora">0</text><rect x="${cx(-0.55)}" y="180" width="${cx(-0.01)-cx(-0.55)}" height="26" rx="13" fill="#ff6b4a"/><circle cx="${cx(-0.28)}" cy="193" r="11" fill="#ffc857"/><text x="${cx(-0.28)}" y="166" text-anchor="middle" style="fill:#eef1f4;font:700 16px Sora">[−0,55 ; −0,01]</text><text x="300" y="350" text-anchor="middle" style="fill:#eef1f4;font:700 19px Sora">0 est en dehors : la différence est réelle</text></g>`;
+ const hx=v=>90+(v-1)/9*420;
+ h+=`<g data-s="7">${H1.map((v,i)=>{const y=70+i*26;return `<text x="50" y="${y+5}" style="font:12px Manrope;fill:#9aa4b1">${i+1}</text><line x1="${hx(v)}" x2="${hx(H2[i])}" y1="${y}" y2="${y}" stroke="#ffc857" stroke-width="3"/><circle cx="${hx(v)}" cy="${y}" r="8" fill="#ff6b4a"/><circle cx="${hx(H2[i])}" cy="${y}" r="8" fill="#33c9b4"/>`}).join('')}<text x="300" y="350" text-anchor="middle" style="fill:#eef1f4;font:700 18px Sora">Chaque ligne = une éprouvette, deux pointes</text><text x="300" y="378" text-anchor="middle" style="fill:#ffc857;font:700 15px Manrope">les écarts dⱼ restent petits : t₀ = −0,26</text></g>`;
+ const M=['Décrire le bruit (ȳ, S², boxplot)','Choisir la loi : t, F, χ²','Tester : t₀ et p-value','Mesurer l’ampleur : IC','Prévoir n : puissance','Apparier, bloquer'];
+ h+=`<g data-s="8">${M.map((m,i)=>`<g transform="translate(110 ${70+i*48})"><circle r="16" fill="${[CO,TE,GO][i%3]}"/><path d="M-7 0l5 5 9-10" stroke="#07090c" stroke-width="3.5" fill="none" stroke-linecap="round"/><text x="32" y="7" style="fill:#eef1f4;font:700 19px Sora">${m}</text></g>`).join('')}</g>`;
+ S.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#33c9b4"/></marker></defs>`+h;
+ const G=[...S.querySelectorAll('[data-s]')],ST=[...document.querySelectorAll('.step')];
+ const set=n=>{G.forEach(g=>g.classList.toggle('on',g.dataset.s.split(' ').includes(String(n))));ST.forEach(e=>e.classList.toggle('on',+e.dataset.i===n));$('#stChap').textContent=STEPS_T[n-1]};
+ const STEPS_T=ST.map(e=>e.querySelector('.stc').textContent);
+ let last=0;const pick=()=>{const m=innerHeight/2;let best=1,bd=1e9;ST.forEach(e=>{const r=e.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-m);if(d<bd){bd=d;best=+e.dataset.i}});if(best!==last){last=best;set(best)}};
+ addEventListener('scroll',pick,{passive:true});addEventListener('resize',pick);pick();}
+
+/* ---------- QR ---------- */
+const DEF_URL='https://anszouari-creator.github.io/chapitre2/quiz.html';
+let qurl='';try{qurl=localStorage.getItem('ch2-qr2')||''}catch(e){}
+if(!qurl)qurl=DEF_URL;$('#qrUrl').value=qurl;
+const target=()=>{let u=(qurl||'').split('#')[0];if(!u)return'';return /\.html$/.test(u)&&!/index\.html$/.test(u)?u:u+'#quiz'};
+function qr(){const u=target();document.querySelectorAll('.qrlink').forEach(a=>{a.href=u||'#quiz';a.textContent=u||'lien à définir'});['#qr1','#qr2'].forEach(id=>{const el=$(id);if(!u){el.innerHTML='<span style="color:#333;font-size:12px;text-align:center;padding:8px">Ajoutez le lien public en bas de page</span>';return}if(typeof qrcode!=='function'){el.textContent='…';return}const g=qrcode(0,'M');g.addData(u);g.make();el.innerHTML=g.createSvgTag({cellSize:6,margin:2,scalable:true})})}
+$('#qrSave').onclick=()=>{qurl=$('#qrUrl').value.trim();try{localStorage.setItem('ch2-qr2',qurl)}catch(e){}qr()};
+$('#qrOpen').onclick=()=>{$('#qrBig').classList.add('on');qr()};$('#qrClose').onclick=()=>$('#qrBig').classList.remove('on');$('#qrBig').onclick=e=>{if(e.target.id==='qrBig')$('#qrBig').classList.remove('on')};
+addEventListener('load',qr);qr();
+
+/* ---------- QUIZ ---------- */
+const QZ=[
+{q:'Dans l’expérience du mortier, que compare-t-on ?',o:['Deux formulations de mortier','Trois types de ciment','Deux températures de cuisson','Dix ouvriers'],a:0,h:'Pensez « modifié » et « non modifié ».',e:'On compare le mortier modifié (avec latex) et le mortier non modifié, avec 10 éprouvettes chacun.'},
+{q:'La moyenne d’échantillon ȳ sert à estimer…',o:['La variance σ²','La moyenne de la population μ','La p-value','Le nombre de degrés de liberté'],a:1,h:'Une moyenne estime… une moyenne.',e:'ȳ est un estimateur sans biais de μ : E(ȳ) = μ.'},
+{q:'Pourquoi divise-t-on par n − 1 dans la variance S² ?',o:['Pour que S² soit sans biais','Pour aller plus vite','Parce que n est toujours pair','Pour obtenir un écart type plus petit'],a:0,h:'Pensez à E(S²).',e:'Diviser par n − 1 (les degrés de liberté) donne E(S²) = σ² : l’estimateur est sans biais.'},
+{q:'Une boîte à moustaches (boxplot) montre…',o:['Seulement la moyenne','Médiane, quartiles, minimum et maximum','La p-value du test','La loi F'],a:1,h:'La « boîte » va de Q1 à Q3.',e:'La boîte va du 1er au 3e quartile, avec un trait à la médiane ; les moustaches vont jusqu’aux extrêmes.'},
+{q:'Si y₁ et y₂ sont indépendantes, V(y₁ − y₂) vaut…',o:['σ₁² − σ₂²','σ₁² + σ₂²','0','σ₁ × σ₂'],a:1,h:'Les variances ne se soustraient jamais.',e:'Pour des variables indépendantes, V(y₁ ± y₂) = σ₁² + σ₂². Une différence ajoute aussi de l’incertitude.'},
+{q:'Vrai ou faux : la loi t de Student devient la loi normale quand les degrés de liberté deviennent très grands.',o:['Vrai','Faux'],a:0,h:'Regardez l’explorateur de lois avec k = 40.',e:'Vrai. Quand k → ∞, la loi t tend vers N(0, 1). Avec peu de ddl, ses queues sont plus épaisses.'},
+{q:'Quelle loi utilise-t-on pour comparer deux variances ?',o:['La loi normale','La loi t','La loi F','La loi uniforme'],a:2,h:'Un rapport de deux variances…',e:'F₀ = S₁²/S₂² suit une loi F à (n₁ − 1, n₂ − 1) ddl si les variances sont égales.'},
+{q:'Dans le test t à deux échantillons, l’hypothèse nulle H₀ est…',o:['μ₁ ≠ μ₂','μ₁ = μ₂','μ₁ > μ₂','σ₁ = 0'],a:1,h:'H₀ dit « il n’y a pas de différence ».',e:'H₀ : μ₁ = μ₂ (pas de différence). H₁ : μ₁ ≠ μ₂ est l’alternative bilatérale.'},
+{q:'Une erreur de type I, c’est…',o:['Rejeter H₀ alors qu’elle est vraie','Ne pas rejeter H₀ alors qu’elle est fausse','Se tromper dans un calcul','Prendre un échantillon trop petit'],a:0,h:'Sa probabilité est α.',e:'Type I = rejeter à tort une H₀ vraie. Sa probabilité est α, le seuil de signification.'},
+{q:'Une erreur de type II, c’est…',o:['Rejeter H₀ alors qu’elle est vraie','Ne pas rejeter H₀ alors qu’elle est fausse','Choisir α = 0,01','Oublier les unités'],a:1,h:'Sa probabilité est β.',e:'Type II = manquer une vraie différence. Sa probabilité est β.'},
+{q:'La puissance d’un test est égale à…',o:['α','β','1 − β','1 − α'],a:2,h:'Probabilité de détecter une vraie différence.',e:'Puissance = 1 − β = P(rejeter H₀ | H₀ fausse).'},
+{q:'Pour le mortier, n₁ = n₂ = 10. Combien de degrés de liberté pour le test t ?',o:['9','10','18','20'],a:2,h:'n₁ + n₂ − 2.',e:'ddl = n₁ + n₂ − 2 = 10 + 10 − 2 = 18.'},
+{q:'S₁² = 0,100 et S₂² = 0,061 avec n₁ = n₂ = 10. Que vaut Sₚ² ?',o:['0,161','0,081','0,039','0,100'],a:1,h:'Avec des tailles égales, c’est la moyenne des deux variances.',e:'Sₚ² = (9 × 0,100 + 9 × 0,061) / 18 = 0,0805 ≈ 0,081.'},
+{q:'Le test donne p-value = 0,042 avec α = 0,05. Que conclut-on ?',o:['On rejette H₀','On ne rejette pas H₀','On ne peut rien dire','On doit changer α'],a:0,h:'Comparez p et α.',e:'0,042 < 0,05 : on rejette H₀. Les deux mortiers ont des résistances moyennes différentes.'},
+{q:'Une p-value très petite (ex. 0,001) signifie…',o:['Une preuve forte contre H₀','Que H₀ est sûrement vraie','Que l’échantillon est trop petit','Que la variance est nulle'],a:0,h:'Petite p-value = résultat très surprenant si H₀ était vraie.',e:'Plus la p-value est petite, plus les données contredisent H₀.'},
+{q:'L’IC à 95 % de μ₁ − μ₂ est [−0,55 ; −0,01]. Que peut-on dire ?',o:['0 est dedans : pas de différence','0 n’est pas dedans : différence significative à 5 %','L’intervalle est faux','Les variances sont différentes'],a:1,h:'Cherchez 0 dans l’intervalle.',e:'0 n’appartient pas à l’intervalle, donc on rejette μ₁ = μ₂ au seuil de 5 %. C’est cohérent avec p = 0,042.'},
+{q:'Si on passe d’un IC à 95 % à un IC à 99 %, l’intervalle devient…',o:['Plus étroit','Plus large','Identique','Négatif'],a:1,h:'Plus de confiance demande plus de marge.',e:'Pour être plus sûr de capturer la vraie valeur, l’intervalle s’élargit (t critique plus grand).'},
+{q:'Si on augmente la taille d’échantillon n, la puissance du test…',o:['Diminue','Augmente','Ne change pas','Devient égale à α'],a:1,h:'Regardez la courbe de puissance.',e:'Plus n est grand, plus on détecte facilement une différence : la puissance augmente et β diminue.'},
+{q:'Dans un plan apparié (duromètre), on analyse…',o:['Les différences dⱼ dans chaque paire','Seulement la pointe 1','La somme des deux pointes','Les variances séparément'],a:0,h:'Une même éprouvette, deux mesures…',e:'On calcule dⱼ = y₁ⱼ − y₂ⱼ, puis un test t à une moyenne : t₀ = d̄ / (S_d/√n).'},
+{q:'Pourquoi apparier les mesures dans l’exemple du duromètre ?',o:['Pour éliminer la variabilité entre éprouvettes','Pour avoir plus de degrés de liberté','Pour rendre les données normales','Parce que c’est plus rapide'],a:0,h:'Les éprouvettes n’ont pas toutes la même dureté.',e:'L’appariement (blocage) retire l’effet éprouvette de l’erreur. On perd des ddl, mais la précision augmente beaucoup.'}];
+const LET='ABCD';let st,qa=[],k=0,sc=0,streak=0,best=0,jok=2,hint=3,name='',locked=false,order=[];
+const Z=$('#qz');const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function start(){Z.innerHTML=`<div class="card qcard"><h3>Prêt à décrocher 20/20 ?</h3><p>20 questions simples, une à la fois. Après chaque réponse : la correction et l’explication. Pour vous aider : <b class="go">2 jokers 50/50</b> et <b class="go">3 indices</b>. Enchaînez les bonnes réponses pour faire monter votre série !</p><label for="qn">Votre prénom (facultatif, affiché sur le score final)</label><div class="row" style="margin-top:6px"><input id="qn" style="flex:1" maxlength="30" autocomplete="given-name"><button class="btn p" id="qgo">Commencer le quiz</button></div></div>`;
+ $('#qgo').onclick=()=>{mode='full';name=$('#qn').value.trim();k=0;sc=0;streak=0;best=0;jok=2;hint=3;qa=[];order=QZ.map((q,i)=>({i,o:q.o.length===2?[0,1]:shuffle([0,1,2,3])}));show()}}
+let mode='full',keep=0;
+const head=()=>`<span class="chip">${mode==='rev'?'Révision':'Question'} ${k+1} / ${order.length}</span><span class="chip">Score ${sc}</span><span class="chip streak">Série ${streak}</span>`;
+function show(){locked=false;const{i,o}=order[k],Q=QZ[i];
+ Z.innerHTML=`<div class="qhead">${head()}</div><div class="qbar"><i style="width:${k/order.length*100}%"></i></div>
+ <div class="card qcard"><p class="qq">${esc(Q.q)}</p><div id="ops">${o.map((j,n)=>`<button class="opt" data-j="${j}"><span class="l">${LET[n]}</span><span>${esc(Q.o[j])}</span></button>`).join('')}</div>
+ <div class="row" style="margin-top:10px" id="aids"><button id="j50" ${jok&&o.length>2?'':'disabled'}>Joker 50/50 (${jok})</button><button id="hin" ${hint?'':'disabled'}>Indice (${hint})</button></div><div id="hx"></div><div id="ex"></div></div>`;
+ Z.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.j));
+ $('#j50').onclick=()=>{if(!jok||locked)return;jok--;const w=[...Z.querySelectorAll('.opt')].filter(b=>+b.dataset.j!==Q.a);shuffle(w).slice(0,2).forEach(b=>{b.classList.add('gone');b.disabled=true});$('#j50').disabled=true;$('#j50').textContent=`Joker 50/50 (${jok})`};
+ $('#hin').onclick=()=>{if(!hint||locked)return;hint--;$('#hx').innerHTML=`<p class="expl"><b class="go">Indice :</b> ${esc(Q.h)}</p>`;$('#hin').disabled=true;$('#hin').textContent=`Indice (${hint})`};
+ const r=Z.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)Z.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+function answer(j){if(locked)return;locked=true;const{i}=order[k],Q=QZ[i],ok=j===Q.a;
+ Z.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=+b.dataset.j;if(v===Q.a)b.classList.add('ok');else if(v===j)b.classList.add('ko')});
+ $('#aids').remove();
+ if(ok){sc++;streak++;best=Math.max(best,streak);burst(streak>=3?60:28)}else streak=0;
+ qa.push({i,j,ok});
+ const last=k>=order.length-1;
+ $('#ex').innerHTML=`<div class="expl"><b class="${ok?'y':'n'}">${ok?(streak>=3?`Bravo ! Série de ${streak} !`:'Bonne réponse !'):'Pas tout à fait.'}</b> ${ok?'':`La bonne réponse est : <b>${esc(Q.o[Q.a])}</b>.`}<p style="margin:8px 0 0">${esc(Q.e)}</p></div><div class="row" style="margin-top:14px;justify-content:flex-end"><button class="btn p" id="nx">${!last?'Question suivante':mode==='rev'?'Terminer la révision':'Voir mon score'}</button></div>`;
+ Z.querySelector('.qhead').innerHTML=head();
+ $('#nx').onclick=()=>{if(!last){k++;show()}else mode==='rev'?revEnd():end()};$('#nx').focus({preventScroll:true})}
+function revEnd(){Z.innerHTML=`<div class="card qcard" style="text-align:center"><h3>Révision terminée : ${sc} / ${order.length} réussies</h3><p class="mute" style="margin:0 auto 12px">Votre note du quiz complet reste ${keep}/20. Relancez le quiz pour l’améliorer.</p><button class="btn p" id="again2">Refaire le quiz complet</button></div>`;$('#again2').onclick=start;if(sc===order.length)burst(120)}
+function end(){const p=sc/QZ.length,C=2*Math.PI*70,m=p===1?'Parfait ! 20/20, vous maîtrisez le chapitre 2.':p>=.8?'Excellent travail !':p>=.6?'Bien ! Revoyez les questions manquées.':p>=.4?'Pas mal, mais relisez les sections clés.':'Courage : refaites un tour du cours, puis réessayez.';
+ keep=sc;
+ Z.innerHTML=`<div class="card qcard" style="text-align:center"><svg class="ring" viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="#ffffff14" stroke-width="14"/><circle id="rg" cx="85" cy="85" r="70" fill="none" stroke="${p>=.6?TE:CO}" stroke-width="14" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" transform="rotate(-90 85 85)" style="transition:stroke-dashoffset 1.6s cubic-bezier(.3,.8,.3,1)"/><text x="85" y="94" text-anchor="middle" style="font:800 34px Sora,sans-serif;fill:#eef1f4">${sc}/20</text></svg>
+ <h3>${name?esc(name)+', ':''}${m}</h3><p class="mute" style="margin:0 auto 12px">Note : ${sc}/20 · Meilleure série : ${best} · Jokers utilisés : ${2-jok} · Indices utilisés : ${3-hint}</p>
+ <div class="row" style="justify-content:center"><button class="btn p" id="again">Recommencer</button>${qa.some(x=>!x.ok)?'<button class="btn t" id="retry">Refaire seulement mes erreurs</button>':''}</div></div>
+ <div class="card" style="margin-top:16px"><h3>Correction détaillée</h3>${qa.map((x,n)=>{const Q=QZ[x.i];return`<div class="rev"><b class="${x.ok?'te':'co'}">${n+1}. ${x.ok?'Juste':'Faux'}</b> · ${esc(Q.q)}<span class="mute">Votre réponse : ${esc(Q.o[x.j])}${x.ok?'':' · Bonne réponse : '+esc(Q.o[Q.a])}</span><span class="mute">${esc(Q.e)}</span></div>`}).join('')}</div>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>$('#rg').style.strokeDashoffset=C*(1-p)));if(p>=.6)setTimeout(()=>burst(160),400);
+ $('#again').onclick=start;const r=$('#retry');if(r)r.onclick=()=>{order=qa.filter(x=>!x.ok).map(x=>({i:x.i,o:QZ[x.i].o.length===2?[0,1]:shuffle([0,1,2,3])}));mode='rev';k=0;sc=0;qa=[];streak=0;jok=2;hint=3;show()};
+ Z.scrollIntoView({behavior:RM?'auto':'smooth'})}
+start();
+
+/* confetti */
+const cf=$('#conf'),cx=cf.getContext('2d');let parts=[],run=false;
+function burst(n){if(RM)return;cf.width=innerWidth;cf.height=innerHeight;const ox=innerWidth/2,oy=innerHeight*.45;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=4+Math.random()*9;parts.push({x:ox,y:oy,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:Math.random()*6+3,c:[CO,TE,GO,'#fff'][i%4],l:90+Math.random()*40,a:Math.random()*6})}if(!run){run=true;requestAnimationFrame(cfl)}}
+function cfl(){cx.clearRect(0,0,cf.width,cf.height);parts=parts.filter(p=>p.l>0);for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=.25;p.vx*=.99;p.l--;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=Math.min(1,p.l/30);cx.fillStyle=p.c;cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);cx.restore()}if(parts.length)requestAnimationFrame(cfl);else{run=false;cx.clearRect(0,0,cf.width,cf.height)}}
+
+/* ---------- quiz mode via #quiz ---------- */
+if(window.QONLY||location.hash==='#quiz'){document.body.classList.add('qmode');scrollTo(0,0)}
+if(window.QONLY)$('#toCourse').href='index.html';
+addEventListener('hashchange',()=>{if(window.QONLY)return;if(location.hash!=='#quiz'&&document.body.classList.contains('qmode')){document.body.classList.remove('qmode');setTimeout(()=>{const t=document.getElementById(location.hash.slice(1));t&&t.scrollIntoView()},40)}});
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+</body>
+</html>
