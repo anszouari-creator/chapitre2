@@ -200,6 +200,20 @@ nav .top .in{flex:1}
 .vcard .pl::before{content:"";border-left:14px solid #1b0c07;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
 .vcard small{display:block;color:var(--mute)}
 @media(max-width:860px){.story{grid-template-columns:minmax(0,1fr)}.stage{top:112px;height:44vh;z-index:3;background:#07090c}.steps .step{min-height:74vh;align-items:flex-end;padding-bottom:2vh}.steps .step .card{background:#1c2129}}
+
+/* symboles annotés */
+.sy{cursor:help;border-radius:4px;transition:color .25s,text-shadow .25s,background .25s}
+.sy:hover,.sy.hl{color:var(--go)!important;text-shadow:0 0 16px #ffc857cc;background:#ffc8571c}
+.sy.hl{animation:symp .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes symp{40%{transform:translateY(-3px) scale(1.18)}}
+.legend{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 2px 12px;margin-top:6px;border-top:1px dashed var(--line)}
+.chip2{display:inline-flex;gap:8px;align-items:center;padding:4px 12px 4px 4px;min-height:36px;border-radius:99px;background:#ffffff0b;border:1px solid var(--line);font:600 13.5px Manrope,sans-serif;color:#dfe5ea;cursor:pointer;opacity:0;transform:translateY(10px) scale(.92);transition:opacity .45s,transform .55s cubic-bezier(.2,1.5,.4,1),background .2s,border-color .2s}
+.chip2 i{font:italic 700 17px KaTeX_Math,'Times New Roman',serif;min-width:28px;height:28px;padding:0 6px;border-radius:99px;display:grid;place-items:center;background:#ffc85724;color:var(--go)}
+.chip2:hover,.chip2.on{background:#ffc85718;border-color:#ffc85799}
+.eq.seen .chip2{opacity:1;transform:none}
+.dec{min-height:36px;padding:6px 14px;font-size:13.5px;border-radius:99px;background:linear-gradient(90deg,#ff6b4a33,#33c9b433);border-color:#ffffff22}
+.cap2{flex-basis:100%;min-height:1.6em;font-size:15px;color:var(--ink);opacity:0;transform:translateX(-8px);transition:.35s}
+.cap2.on{opacity:1;transform:none}.cap2 b{color:var(--go)}
 body.qmode #seg,body.qmode #rail,body.qmode .nring{display:none}
 @media(max-width:860px){.grid2,.hero{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}}
 @media(max-width:600px){body{font-size:16px}table{font-size:13px}.lead{font-size:17px}.vid .scr{aspect-ratio:4/3.4}}
@@ -268,7 +282,7 @@ body.qmode #seg,body.qmode #rail,body.qmode .nring{display:none}
 <div class="grid2">
 <div class="rv">
 <p>La résistance mesurée est une <span class="tip" tabindex="0" data-t="Variable aléatoire" data-tip="Une grandeur dont la valeur change d’un essai à l’autre à cause du hasard. On ne prédit pas sa valeur, mais sa loi.">variable aléatoire</span> y : discrète si ses valeurs se comptent, continue si elles forment un intervalle. On la décrit par sa <b>loi de probabilité</b> : p(y) dans le cas discret (la hauteur est la probabilité), f(y) dans le cas continu (l'aire sous la courbe est la probabilité).</p>
-<div class="eq">\[\mu = E(y)=\begin{cases}\displaystyle\int_{-\infty}^{\infty} y\,f(y)\,dy & \text{continue}\\[4pt] \displaystyle\sum_{y} y\,p(y) & \text{discrète}\end{cases}\qquad \sigma^2=V(y)=E\big[(y-\mu)^2\big]\]</div>
+<div class="eq" data-sym="d=d de dy::Notation de l’intégrale : une variation infinitésimale de y.">\[\mu = E(y)=\begin{cases}\displaystyle\int_{-\infty}^{\infty} y\,f(y)\,dy & \text{continue}\\[4pt] \displaystyle\sum_{y} y\,p(y) & \text{discrète}\end{cases}\qquad \sigma^2=V(y)=E\big[(y-\mu)^2\big]\]</div>
 <h3>Propriétés à connaître</h3>
 <div class="eq">\[E(cy)=c\,\mu \qquad V(cy)=c^2\sigma^2 \qquad V(c)=0\]
 \[V(y_1\pm y_2)=\sigma_1^2+\sigma_2^2 \;\;\text{si } y_1,y_2 \text{ indépendantes}\]
@@ -296,8 +310,8 @@ body.qmode #seg,body.qmode #rail,body.qmode .nring{display:none}
 <div class="grid2">
 <div class="rv">
 <p>Une <span class="tip" tabindex="0" data-t="Statistique" data-tip="Toute quantité calculée uniquement à partir des données de l’échantillon, comme ȳ ou S².">statistique</span> est une fonction des observations sans paramètre inconnu, comme \(\bar y\) ou \(S^2\). Ce sont des <b>estimateurs ponctuels</b> de μ et σ². Un bon estimateur est <span class="tip" tabindex="0" data-t="Sans biais" data-tip="En moyenne, sur un très grand nombre d’échantillons, l’estimateur tombe exactement sur la vraie valeur.">sans biais</span> et de <b>variance minimale</b>. On montre que \(E(\bar y)=\mu\) et \(E(S^2)=\sigma^2\).</p>
-<div class="key"><b><span class="tip" tabindex="0" data-t="Degrés de liberté (ddl)" data-tip="Le nombre de valeurs libres de varier. Si on connaît la moyenne de 10 valeurs, seules 9 sont libres : la 10ᵉ est imposée.">Degrés de liberté</span>.</b> La somme des carrés \(SS=\sum (y_i-\bar y)^2\) a n − 1 degrés de liberté, car les écarts vérifient \(\sum (y_i-\bar y)=0\) : un seul est « imposé » par les autres.</div>
-<div class="eq">\[\text{Normale : } z=\frac{y-\mu}{\sigma}\sim N(0,1) \qquad \frac{SS}{\sigma^2}\sim\chi^2_{n-1}\]
+<div class="key"><b><span class="tip" tabindex="0" data-t="Degrés de liberté (ddl)" data-tip="Le nombre de valeurs libres de varier. Si on connaît la moyenne de 10 valeurs, seules 9 sont libres : la 10ᵉ est imposée.">Degrés de liberté</span>.</b> La somme des carrés \(\mathrm{SS}=\sum (y_i-\bar y)^2\) a n − 1 degrés de liberté, car les écarts vérifient \(\sum (y_i-\bar y)=0\) : un seul est « imposé » par les autres.</div>
+<div class="eq">\[\text{Normale : } z=\frac{y-\mu}{\sigma}\sim N(0,1) \qquad \frac{\mathrm{SS}}{\sigma^2}\sim\chi^2_{n-1}\]
 \[t=\frac{\bar y-\mu}{S/\sqrt n}\sim t_{n-1}\qquad \frac{S_1^2}{S_2^2}\sim F_{n_1-1,\,n_2-1}\]</div>
 <p><b><span class="tip" tabindex="0" data-t="TCL" data-tip="Additionnez beaucoup de petits effets aléatoires indépendants : le total suit presque une loi normale, quelle que soit la loi de départ.">Théorème central limite</span>.</b> Une somme de n variables indépendantes et de même loi est approximativement normale. C'est pour cela que l'erreur expérimentale, somme de nombreuses petites causes, est souvent normale.</p>
 </div>
@@ -349,7 +363,7 @@ body.qmode #seg,body.qmode #rail,body.qmode .nring{display:none}
 <div class="grid2">
 <div class="rv">
 <p>Un test dit « oui ou non ». Un <span class="tip" tabindex="0" data-t="Intervalle de confiance" data-tip="Une fourchette construite par une méthode qui capture la vraie valeur dans 95 % des cas (pour un IC à 95 %).">intervalle de confiance</span> dit « de combien », avec une précision.</p>
-<div class="eq">\[\bar y_1-\bar y_2 \;\pm\; t_{\alpha/2,\,n_1+n_2-2}\; S_p\sqrt{\frac1{n_1}+\frac1{n_2}}\]</div>
+<div class="eq" data-sym="t=t, valeur critique::Valeur de la loi t de Student qui laisse α/2 dans chaque queue.">\[\bar y_1-\bar y_2 \;\pm\; t_{\alpha/2,\,n_1+n_2-2}\; S_p\sqrt{\frac1{n_1}+\frac1{n_2}}\]</div>
 <p>Mortier : \(-0{,}28 \pm 0{,}27\), soit \(-0{,}55\le\mu_1-\mu_2\le-0{,}01\) kgf/cm². <b>0 n'est pas dans l'intervalle</b>, donc la différence est significative à 5 %.</p>
 <div class="card"><h3>Changez le niveau de confiance</h3>
 <label for="ciL">Niveau : <b id="ciV" class="go">95 %</b></label><input id="ciL" type="range" min="80" max="99" value="95">
@@ -368,7 +382,7 @@ body.qmode #seg,body.qmode #rail,body.qmode .nring{display:none}
 <div class="rv">
 <p>La <span class="tip" tabindex="0" data-t="Puissance" data-tip="La probabilité de détecter une différence qui existe vraiment. On vise souvent 0,80 à 0,95.">puissance</span> \(1-\beta\) est la probabilité de détecter une vraie différence \(\delta=\mu_1-\mu_2\). Elle augmente quand :</p>
 <ul><li>la différence δ à détecter est plus grande ;</li><li>la taille d'échantillon n augmente ;</li><li>la variabilité σ diminue.</li></ul>
-<div class="eq">\[d=\frac{|\delta|}{2\sigma}\qquad \text{précision de l'IC} \propto t_{\alpha/2,\,2n-2}\sqrt{2/n}\]</div>
+<div class="eq" data-sym="d=d, taille d’effet::La différence à détecter, exprimée en nombre d’écarts types.">\[d=\frac{|\delta|}{2\sigma}\qquad \text{précision de l'IC} \propto t_{\alpha/2,\,2n-2}\sqrt{2/n}\]</div>
 <div class="key"><b>Exemple du livre.</b> Pour détecter δ = 0,5 kgf/cm² avec σ ≈ 0,25 et une puissance de 0,95 à α = 0,05, il faut environ <b>8 éprouvettes par formulation</b>. Au-delà de n ≈ 10 à 12, on gagne peu en précision.</div>
 </div>
 <div class="card rv">
@@ -431,7 +445,7 @@ body.qmode #seg,body.qmode #rail,body.qmode .nring{display:none}
 <div class="grid2">
 <div class="rv">
 <p>Une formulation plus régulière (variance plus faible) peut être préférable même à moyenne égale. Deux tests classiques :</p>
-<div class="eq">\[\text{Une variance : } H_0:\sigma^2=\sigma_0^2 \qquad \chi_0^2=\frac{SS}{\sigma_0^2}=\frac{(n-1)S^2}{\sigma_0^2}\sim\chi^2_{n-1}\]
+<div class="eq">\[\text{Une variance : } H_0:\sigma^2=\sigma_0^2 \qquad \chi_0^2=\frac{\mathrm{SS}}{\sigma_0^2}=\frac{(n-1)S^2}{\sigma_0^2}\sim\chi^2_{n-1}\]
 \[\text{Deux variances : } H_0:\sigma_1^2=\sigma_2^2 \qquad F_0=\frac{S_1^2}{S_2^2}\sim F_{n_1-1,\,n_2-1}\]</div>
 <p>On rejette \(H_0:\sigma_1^2=\sigma_2^2\) si \(F_0>F_{\alpha/2,\,n_1-1,\,n_2-1}\) ou \(F_0<F_{1-\alpha/2,\,n_1-1,\,n_2-1}\).</p>
 <div class="key"><b>Attention.</b> Ces tests sont sensibles à la non-normalité. Vérifiez la normalité avant de conclure.</div>
@@ -734,6 +748,32 @@ $('#tab26').innerHTML=`<tr><td class="co">Pointe 1</td>${H1.map(v=>`<td>${v}</td
   const[qq,o]=N[k];T2.innerHTML=`<h3>${qq}</h3>`+o.map((a,i)=>`<button data-i="${i}">${a[0]}</button>`).join('')+(path.length?`<p class="mute" style="margin-top:10px">${path.join(' → ')}</p>`:'');T2.querySelectorAll('button').forEach(b=>b.onclick=()=>{path.push(o[b.dataset.i][0]);r(o[b.dataset.i][1])})};r('s');}
 
 
+
+/* ---------- symboles : noms au survol + légende animée ---------- */
+{const D={'μ':['mu','Moyenne de la population : la vraie valeur, inconnue, que l’on cherche à estimer.'],'σ':['sigma','Écart type de la population (σ² = variance) : la dispersion réelle des mesures.'],'E':['E, espérance','Moyenne théorique : la valeur moyenne que l’on obtiendrait sur une infinité d’essais.'],'V':['V, variance','Mesure de la dispersion autour de la moyenne.'],'y':['y, observation','Une valeur mesurée de la réponse (ici, une résistance).'],'ȳ':['y barre','Moyenne de l’échantillon : somme des observations divisée par n.'],'f':['f, densité','Densité de probabilité : la courbe dont l’aire donne les probabilités (variable continue).'],'p':['p, probabilité','Probabilité qu’une variable discrète prenne une valeur donnée.'],'∫':['intégrale','Somme « continue » : l’aire sous la courbe.'],'∑':['sigma majuscule, somme','Additionner tous les termes, de l’indice de départ à l’indice final.'],'∞':['infini','Aucune borne : on parcourt toutes les valeurs possibles.'],'S':['S, écart type d’échantillon','Dispersion calculée à partir des données (S² = variance d’échantillon).'],'n':['n, taille d’échantillon','Nombre d’observations dans l’échantillon.'],'i':['i, indice','Numéro de l’observation : i = 1, 2, …, n.'],'j':['j, indice','Numéro de l’observation ou de la paire.'],'t':['t, Student','Statistique ou valeur de la loi t de Student.'],'z':['z, normale centrée réduite','Valeur ramenée à une moyenne 0 et un écart type 1.'],'Z':['Z, statistique normale','Statistique de test qui suit N(0, 1) quand σ est connu.'],'N':['N, loi normale','N(moyenne, variance) : la loi en cloche.'],'χ':['khi (χ)','Loi du khi-deux : somme de carrés de variables normales.'],'F':['F, Fisher','Loi F : rapport de deux variances.'],'α':['alpha','Seuil de signification : risque de rejeter H₀ à tort (souvent 5 %).'],'β':['bêta','Risque de ne pas détecter une vraie différence.'],'H':['H, hypothèse','H₀ : hypothèse nulle (pas de différence) ; H₁ : hypothèse alternative.'],'δ':['delta','Différence réelle entre les moyennes que l’on veut détecter.'],'ν':['nu','Degrés de liberté ajustés du test de Welch.'],'ε':['epsilon, erreur','Erreur aléatoire : le bruit propre à chaque observation.'],'c':['c, constante','Un nombre fixe, non aléatoire.'],'d':['d, différence','Différence entre les deux mesures d’une même paire.'],'d̄':['d barre','Moyenne des différences appariées.'],'SS':['SS, somme des carrés','Somme des carrés des écarts à la moyenne : Σ(yᵢ − ȳ)².'],'Cov':['Cov, covariance','Mesure de la variation conjointe de deux variables.'],'∼':['« suit la loi »','La quantité à gauche suit la loi de probabilité à droite.'],'±':['plus ou moins','On ajoute puis on retire la marge : on obtient les deux bornes.'],'∝':['proportionnel à','Varie dans le même rapport que l’expression à droite.']};
+ const SUB={'1':['indice 1','Se rapporte à l’échantillon 1 (le mortier modifié).'],'2':['indice 2','Se rapporte à l’échantillon 2 (le mortier non modifié).'],'0':['indice 0','Valeur de référence sous H₀, ou statistique calculée sur les données.'],'p':['p comme « pooled »','Combinée : estimation commune à partir des deux échantillons.'],'d':['indice d','Se rapporte aux différences appariées.']};
+ const SUP={'2':['au carré','Le nombre est multiplié par lui-même.']};
+ const glyph={'1':'₁','2':'₂','0':'₀','p':'ₚ','d':'d'};
+ window.annotate=()=>{document.querySelectorAll('.katex').forEach(K=>{if(K.dataset.an)return;K.dataset.an=1;const eq=K.closest('.eq'),ov={};if(eq&&eq.dataset.sym)eq.dataset.sym.split('|').forEach(x=>{const[k,v]=x.split('=');ov[k]=v});
+  K.querySelectorAll('.katex-html span').forEach(sp=>{if(sp.children.length)return;let t=sp.textContent.trim();if(!t)return;let key=null,info=null;const ms=sp.closest('.msupsub');
+   if(ms&&!sp.closest('.accent')){const base=ms.previousElementSibling,br=base&&base.getBoundingClientRect(),r=sp.getBoundingClientRect();const sup=br&&br.height&&(r.top+r.height/2)<(br.top+br.height*.4);
+    if(sup&&SUP[t]){key='sup'+t;info=SUP[t];sp.dataset.g='²'}else if(!sup&&SUB[t]){key='sub'+t;info=SUB[t];sp.dataset.g=glyph[t]}}
+   if(!info){if(sp.closest('.accent')&&(t==='y'||t==='d'))t=t==='y'?'ȳ':'d̄';if(D[t]){key=t;info=ov[t]?ov[t].split('::'):D[t];sp.dataset.g=t}}
+   if(info){sp.classList.add('sy');sp.dataset.k=key;sp.dataset.n=info[0];sp.dataset.d=info[1]}});
+  if(eq&&!eq.querySelector('.legend')&&eq.querySelector('.sy')){const seen=new Map();eq.querySelectorAll('.sy').forEach(e=>{if(!seen.has(e.dataset.k))seen.set(e.dataset.k,e)});
+   const L=document.createElement('div');L.className='legend';L.innerHTML=`<button class="dec" type="button">Décoder la formule</button>`+[...seen.values()].map((e,i)=>`<span class="chip2" tabindex="0" data-k="${e.dataset.k}" style="transition-delay:${.08*i}s"><i>${e.dataset.g}</i>${e.dataset.n}</span>`).join('')+'<div class="cap2"></div>';eq.appendChild(L);
+   const cap=L.querySelector('.cap2'),hl=k=>{eq.querySelectorAll('.sy').forEach(e=>{e.classList.remove('hl');if(e.dataset.k===k){void e.offsetWidth;e.classList.add('hl')}});L.querySelectorAll('.chip2').forEach(c=>c.classList.toggle('on',c.dataset.k===k));const e=seen.get(k);cap.innerHTML=k?`<b>${e.dataset.g} · ${e.dataset.n}</b> : ${e.dataset.d}`:'';cap.classList.toggle('on',!!k)};
+   L.querySelectorAll('.chip2').forEach(c=>{c.onpointerenter=()=>hl(c.dataset.k);c.onfocus=()=>hl(c.dataset.k);c.onclick=()=>hl(c.dataset.k)});L.onpointerleave=()=>{if(!L.dataset.play)hl(null)};
+   L.querySelector('.dec').onclick=()=>{if(L.dataset.play)return;L.dataset.play=1;const ks=[...seen.keys()];let i=0;const nx=()=>{if(i>=ks.length){delete L.dataset.play;hl(null);return}hl(ks[i++]);setTimeout(nx,RM?900:1900)};nx()};
+   new IntersectionObserver((es,o)=>es.forEach(x=>{if(x.isIntersecting){eq.classList.add('seen');o.disconnect()}}),{threshold:.3}).observe(eq)}})};
+ const B=$('#tipb');let on=null;
+ const show=el=>{on=el;B.innerHTML=`<b>${el.dataset.g||''} · ${el.dataset.n}</b>${el.dataset.d}`;B.classList.add('on');const r=el.getBoundingClientRect(),bw=B.offsetWidth,bh=B.offsetHeight;B.style.left=Math.max(10,Math.min(innerWidth-bw-10,r.left+r.width/2-bw/2))+'px';let y=r.top-bh-12;if(y<70)y=r.bottom+12;B.style.top=y+'px';const eq=el.closest('.eq');if(eq)eq.querySelectorAll('.sy').forEach(e=>e.classList.toggle('hl',e.dataset.k===el.dataset.k))};
+ const hide=()=>{if(on){const eq=on.closest('.eq');if(eq)eq.querySelectorAll('.sy.hl').forEach(e=>e.classList.remove('hl'))}on=null;B.classList.remove('on')};
+ document.addEventListener('pointerover',e=>{const s=e.target.closest&&e.target.closest('.sy');if(s&&e.pointerType==='mouse')show(s)});
+ document.addEventListener('pointerout',e=>{const s=e.target.closest&&e.target.closest('.sy');if(s&&e.pointerType==='mouse')hide()});
+ document.addEventListener('click',e=>{const s=e.target.closest&&e.target.closest('.sy');if(s){e.stopPropagation();on===s?hide():show(s)}},true);
+ if(window.katex&&document.querySelector('.katex'))annotate();}
+
 /* ---------- histoire : scène animée ---------- */
 {const S=$('#stsvg');const X=v=>70+(v-16.3)/(17.45-16.3)*460;
  let h='';
@@ -843,7 +883,7 @@ addEventListener('hashchange',()=>{if(window.QONLY)return;if(location.hash!=='#q
 }
 </script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false})"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});window.annotate&&annotate()"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 </body>
 </html>
