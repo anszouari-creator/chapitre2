@@ -247,6 +247,35 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 .chips button.in{background:var(--te);color:#06201c;border-color:var(--te)}
 .pt{cursor:pointer}
 
+/* application corrigée */
+.ap-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.ap-wrap{grid-template-columns:minmax(0,1fr)}}
+.ap-brief{position:sticky;top:96px}
+@media(max-width:860px){.ap-brief{position:static}}
+.ap-prog{display:flex;gap:6px;margin:4px 0 14px}.ap-prog i{flex:1;height:6px;border-radius:6px;background:var(--line);transition:background .4s}.ap-prog i.ok{background:var(--te)}.ap-prog i.seen{background:var(--go)}
+.ap-step{border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px;background:var(--card);transition:border-color .3s,box-shadow .3s}
+.ap-step.cur{border-color:var(--go);box-shadow:0 0 0 4px color-mix(in srgb,var(--go) 14%,transparent)}
+.ap-step.done{border-color:var(--te)}
+.ap-step h4{font:700 16px Sora,sans-serif;margin:0 0 6px;display:flex;gap:10px;align-items:center}
+.ap-step h4 .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--go);color:var(--bg);font-size:13px}
+.ap-step.done h4 .n{background:var(--te)}
+.ap-step p{margin:0 0 8px}
+.ap-in{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.ap-in label{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:15px}
+.ap-in input{width:7.5em}
+.ap-in input.ok{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+.ap-in input.ko{border-color:var(--ko);animation:shk .4s}
+.ap-ch{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.ap-ch button{min-height:40px;font-size:14px;padding:8px 12px}
+.ap-ch button.ok{background:var(--ok);border-color:var(--ok);color:#fff}.ap-ch button.ko{border-color:var(--ko);color:var(--ko)}
+.ap-fb{font-weight:700;font-size:14.5px;min-height:1.2em;margin:4px 0}.ap-fb.y{color:var(--ok)}.ap-fb.n{color:var(--ko)}
+.ap-bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.ap-bt button{min-height:40px;font-size:14px;padding:8px 14px}
+.ap-sol{display:none;margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--bg2);border-left:3px solid var(--te)}
+.ap-sol.open{display:block;animation:pop .45s}
+.ap-sol .katex-display{margin:.5em 0}
+.ap-tb{font-size:14px}.ap-tb td,.ap-tb th{padding:6px 8px}
+.ap-sol .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}.ap-sol .katex-display>.katex{white-space:nowrap}
+.ap-sol{overflow-x:auto}
+
 </style>
 <script>document.documentElement.classList.add('js');window.QONLY=1</script>
 </head>
@@ -255,7 +284,7 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 <canvas id="conf" aria-hidden="true"></canvas>
 
 <nav class="course" aria-label="Sections"><div class="top"><div class="in" id="navin">
-<a href="#accueil">Accueil</a><a href="#definitions">5.1 Définitions</a><a href="#avantage">5.2 Avantages</a><a href="#batterie">5.3.1 Batteries</a><a href="#anova">5.3.2 ANOVA</a><a href="#residus">5.3.3 Résidus</a><a href="#tukey">5.3.4 Estimation</a><a href="#taille">5.3.5 Taille n</a><a href="#cas">5.3.6–5.3.7 Cas</a><a href="#general">5.4 Général</a><a href="#surface">5.5 Surfaces</a><a href="#blocs">5.6 Blocs</a><a href="#resume">Résumé</a><a href="#quiz" class="qz">Quiz</a>
+<a href="#accueil">Accueil</a><a href="#definitions">5.1 Définitions</a><a href="#avantage">5.2 Avantages</a><a href="#batterie">5.3.1 Batteries</a><a href="#anova">5.3.2 ANOVA</a><a href="#residus">5.3.3 Résidus</a><a href="#tukey">5.3.4 Estimation</a><a href="#taille">5.3.5 Taille n</a><a href="#cas">5.3.6–5.3.7 Cas</a><a href="#general">5.4 Général</a><a href="#surface">5.5 Surfaces</a><a href="#blocs">5.6 Blocs</a><a href="#application">Application</a><a href="#resume">Résumé</a><a href="#quiz" class="qz">Quiz</a>
 </div><div class="nring" aria-live="polite"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#ffffff18" stroke-width="4"/><circle id="rgC" cx="18" cy="18" r="15" fill="none" stroke="url(#rgG)" stroke-width="4" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="94.2"/><defs><linearGradient id="rgG"><stop offset="0" stop-color="#ff6b4a"/><stop offset="1" stop-color="#33c9b4"/></linearGradient></defs></svg><b id="rgP">0 %</b><span id="rgTxt">Accueil</span></div></div><div id="seg" aria-hidden="true"></div></nav>
 <aside id="rail" class="course" aria-label="Progression du chapitre"><i class="fill"></i></aside><div id="glow" aria-hidden="true"></div><div id="tipb" role="tooltip"></div>
 
@@ -539,6 +568,16 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 <div class="scroll"><table id="bkD" style="font-size:13px"></table></div>
 </div>
 </div><div class="real rv"><svg viewBox="0 0 200 140" role="img" aria-label="Quatre hôpitaux reliés à un essai"><g><circle cx="100" cy="70" r="20" fill="#ffc857"/><text x="100" y="76" text-anchor="middle" style="fill:#1b1300;font:800 11px Sora">essai</text></g><g fill="#33c9b4"><rect x="12" y="14" width="40" height="30" rx="5"/><rect x="148" y="14" width="40" height="30" rx="5"/><rect x="12" y="96" width="40" height="30" rx="5"/><rect x="148" y="96" width="40" height="30" rx="5"/></g><g stroke="#9aa4b1" stroke-width="2"><path d="M52 34L82 60M148 34L118 60M52 106L82 80M148 106L118 80"/></g><g fill="#07090c"><path d="M30 20h4v6h6v4h-6v6h-4v-6h-6v-4h6z"/><path d="M166 20h4v6h6v4h-6v6h-4v-6h-6v-4h6z"/><path d="M30 102h4v6h6v4h-6v6h-4v-6h-6v-4h6z"/><path d="M166 102h4v6h6v4h-6v6h-4v-6h-6v-4h6z"/></g></svg><div><div class="lab">Exemple réel · essais cliniques</div><h3>Les essais multicentriques</h3><p>Un nouveau traitement est testé dans plusieurs hôpitaux. Chaque hôpital a ses patients et ses habitudes : on randomise <b>à l'intérieur de chaque centre</b> et on tient compte du centre dans l'analyse. C'est exactement le blocage du chapitre 5, appliqué à la médecine.</p><p class="src">Pratique standard des essais randomisés multicentriques (randomisation stratifiée par centre).</p></div></div>
+</div></section>
+
+<!-- application -->
+<div class="inter course"><div><div class="n">✎</div><p class="hk"><span class="w">À</span> <span class="w k">vous</span> <span class="w">de</span> <span class="w k">jouer</span> <span class="w">:</span> <span class="w">un</span> <span class="w">plan</span> <span class="w k">factoriel</span> <span class="w">complet,</span> <span class="w">de</span> <span class="w">la</span> <span class="w">table</span> <span class="w k">ANOVA</span> <span class="w">à</span> <span class="w">la</span> <span class="w k">décision.</span></p><div class="ln"></div></div></div>
+<section class="band course" id="application" data-fx="rise"><div class="wrap">
+<span class="pill">Application corrigée · pas à pas</span>
+<h2>Rugosité d’usinage : outil × avance</h2>
+<p class="mute">Faites chaque calcul vous-même, vérifiez votre réponse, puis ouvrez la correction détaillée. La virgule décimale est acceptée.</p>
+<div class="ap-wrap"><div class="ap-brief card rv"><h3>Énoncé</h3><p>Un atelier de tournage veut réduire la rugosité de surface R<sub>a</sub> (µm, plus bas = mieux). Deux facteurs fixes : <b>A</b> = type d’outil (1, 2) et <b>B</b> = avance (0,20 ; 0,25 ; 0,30 mm/tr). Plan 2 × 3 complet, n = 2 répliques, essais dans un ordre aléatoire.</p><div class="scroll"><table class="ap-tb"><thead><tr><th>Outil</th><th>0,20</th><th>0,25</th><th>0,30</th></tr></thead><tbody><tr><td><b>1</b></td><td>1,8 ; 2,0</td><td>2,6 ; 2,4</td><td>3,1 ; 3,3</td></tr><tr><td><b>2</b></td><td>1,6 ; 1,5</td><td>2,0 ; 2,2</td><td>2,4 ; 2,6</td></tr></tbody></table></div><p class="mute">a = 2, b = 3, n = 2, N = 12. Seuil α = 5 %.</p><button class="btn ap-all">Tout afficher (mode correction)</button></div>
+<div class="ap-main"><div class="ap-prog" aria-label="Progression de l'exercice"></div><div class="ap-steps"></div></div></div>
 </div></section>
 
 <!-- résumé -->
@@ -936,8 +975,45 @@ tabs('#ipT',d=>{ipMode=+d.v;$('#ipTxt').textContent=ipMode===1?'Vu autrement : �
  const T2=$('#tree');let path=[];const r=k=>{if(k.startsWith('=')){const bl=path[1]==='Oui'?'<p class="mute">Et comme les essais sont regroupés : ajoutez un effet de bloc δₖ au modèle (section 5.6).</p>':'';T2.innerHTML=`<h3>Votre analyse</h3><p class="ans">${k.slice(1)}</p>${bl}<p class="mute">${path.join(' → ')}</p><button id="trR">Recommencer</button>`;$('#trR').onclick=()=>{path=[];r('s')};return}
   const[qq,o]=N[k];T2.innerHTML=`<h3>${qq}</h3>`+o.map((a,i)=>`<button data-i="${i}">${a[0]}</button>`).join('')+(path.length?`<p class="mute" style="margin-top:10px">${path.join(' → ')}</p>`:'');T2.querySelectorAll('button').forEach(b=>b.onclick=()=>{path.push(o[b.dataset.i][0]);r(o[b.dataset.i][1])})};r('s');}
 
+/* ---------- application corrigée : moteur ---------- */
+window.appli=function(sel,steps){const R=document.querySelector(sel);if(!R)return;const st=steps.map(()=>({ok:false,seen:false}));
+ const num=s=>parseFloat(String(s).replace(/\s/g,'').replace(',','.').replace('−','-'));
+ const prog=R.querySelector('.ap-prog');prog.innerHTML=steps.map(()=>'<i></i>').join('');
+ const box=R.querySelector('.ap-steps');
+ box.innerHTML=steps.map((s,k)=>`<div class="ap-step${k?'':' cur'}" data-k="${k}"><h4><span class="n">${k+1}</span>${s.t}</h4><p>${s.q}</p>`+
+  (s.in?`<div class="ap-in">${s.in.map((f,j)=>`<label>${f.l} <input inputmode="decimal" data-j="${j}" aria-label="${f.l.replace(/<[^>]+>/g,'')}"></label>`).join('')}</div>`:'')+
+  (s.ch?`<div class="ap-ch">${s.ch.map((o,j)=>`<button data-c="${j}">${o}</button>`).join('')}</div>`:'')+
+  `<div class="ap-fb" aria-live="polite"></div><div class="ap-bt">${s.in?'<button class="btn t ap-ck">Vérifier</button>':''}<button class="ap-sh">Voir la correction</button></div><div class="ap-sol">${s.s}</div></div>`).join('');
+ const upd=()=>{[...prog.children].forEach((e,k)=>{e.className=st[k].ok?'ok':st[k].seen?'seen':''});const f=st.findIndex(x=>!x.ok&&!x.seen);box.querySelectorAll('.ap-step').forEach((e,k)=>{e.classList.toggle('done',st[k].ok);e.classList.toggle('cur',k===f)})};
+ const open=(el,k)=>{const so=el.querySelector('.ap-sol');if(so.classList.contains('open'))return;so.classList.add('open');st[k].seen=true;el.querySelector('.ap-sh').textContent='Masquer la correction';window.annotate&&annotate();upd()};
+ box.querySelectorAll('.ap-step').forEach(el=>{const k=+el.dataset.k,s=steps[k],fb=el.querySelector('.ap-fb');
+  const ck=el.querySelector('.ap-ck');if(ck){const run=()=>{let good=0,empty=0;el.querySelectorAll('input').forEach(i=>{const f=s.in[+i.dataset.j],v=num(i.value);if(i.value.trim()===''){empty++;i.className='';return}const ok=Math.abs(v-f.v)<=f.tol;i.className=ok?'ok':'ko';if(ok)good++});
+   if(empty===s.in.length){fb.className='ap-fb n';fb.textContent='Entrez une valeur (la virgule est acceptée).';return}
+   if(good===s.in.length){fb.className='ap-fb y';fb.textContent='Juste ! '+(s.bravo||'');st[k].ok=true;upd();window.burstAp&&burstAp()}else{fb.className='ap-fb n';fb.textContent=(s.h?'Pas encore. Indice : '+s.h:'Pas encore : revoyez le calcul.')}};
+   ck.onclick=run;el.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')run()}))}
+  el.querySelectorAll('.ap-ch button').forEach(b=>b.onclick=()=>{const j=+b.dataset.c;if(j===s.a){b.className='ok';fb.className='ap-fb y';fb.textContent='Juste !';st[k].ok=true;upd()}else{b.className='ko';fb.className='ap-fb n';fb.textContent=s.h?'Pas encore. Indice : '+s.h:'Pas encore.'}});
+  el.querySelector('.ap-sh').onclick=()=>{const so=el.querySelector('.ap-sol');if(so.classList.contains('open')){so.classList.remove('open');el.querySelector('.ap-sh').textContent='Voir la correction'}else open(el,k)}});
+ const all=R.querySelector('.ap-all');if(all)all.onclick=()=>box.querySelectorAll('.ap-step').forEach(el=>open(el,+el.dataset.k));
+ upd()};
+
+appli('#application',[
+{t:'Les totaux',q:'Calculez le total général y... et les totaux des deux outils.',in:[{l:'y... =',v:27.5,tol:.01},{l:'y₁.. =',v:15.2,tol:.01},{l:'y₂.. =',v:12.3,tol:.01}],h:'additionnez les 6 mesures de chaque outil.',
+ s:String.raw`<p>Totaux des cellules \(y_{ij.}\) : outil 1 : 3,8 ; 5,0 ; 6,4. Outil 2 : 3,1 ; 4,2 ; 5,0.</p><p>\[y_{1..}=3{,}8+5{,}0+6{,}4=15{,}2\]\[y_{2..}=12{,}3\]\[y_{...}=27{,}5\]</p><p>Totaux des avances : \(y_{.1.}=6{,}9\), \(y_{.2.}=9{,}2\), \(y_{.3.}=11{,}4\).</p>`},
+{t:'La somme des carrés totale',q:'Sachant que Σ y² = 66,43, calculez SS<sub>T</sub>.',in:[{l:'SS<sub>T</sub> =',v:3.4092,tol:.003}],h:'SS_T = Σ y² − y...² / N, avec N = abn = 12.',
+ s:String.raw`<p>\[\mathrm{SS}_T=\sum\sum\sum y_{ijk}^2-\frac{y_{...}^2}{abn}=66{,}43-\frac{27{,}5^2}{12}=66{,}43-63{,}0208=3{,}4092\]</p>`},
+{t:'Les effets principaux',q:'Calculez SS<sub>A</sub> (outil) et SS<sub>B</sub> (avance).',in:[{l:'SS<sub>A</sub> =',v:.7008,tol:.003},{l:'SS<sub>B</sub> =',v:2.5317,tol:.003}],h:'SS_A = Σ yᵢ..² / (bn) − y...² / N ; SS_B = Σ y.ⱼ.² / (an) − y...² / N.',
+ s:String.raw`<p>\[\mathrm{SS}_A=\frac{15{,}2^2+12{,}3^2}{3\times2}-63{,}0208=63{,}7217-63{,}0208=0{,}7008\]</p><p>\[\mathrm{SS}_B=\frac{6{,}9^2+9{,}2^2+11{,}4^2}{2\times2}-63{,}0208=65{,}5525-63{,}0208=2{,}5317\]</p>`},
+{t:'Interaction et erreur',q:'Calculez SS<sub>AB</sub> et SS<sub>E</sub>.',in:[{l:'SS<sub>AB</sub> =',v:.0717,tol:.003},{l:'SS<sub>E</sub> =',v:.105,tol:.003}],h:'passez par SS des sous-totaux = Σ yᵢⱼ.² / n − y...² / N.',
+ s:String.raw`<p>\[\mathrm{SS}_{\text{sous-totaux}}=\frac{3{,}8^2+5{,}0^2+6{,}4^2+3{,}1^2+4{,}2^2+5{,}0^2}{2}-63{,}0208=3{,}3042\]</p><p>\[\mathrm{SS}_{AB}=3{,}3042-0{,}7008-2{,}5317=0{,}0717\]\[\mathrm{SS}_E=3{,}4092-3{,}3042=0{,}1050\]</p>`},
+{t:'Les carrés moyens',q:'Avec les ddl a − 1 = 1, b − 1 = 2, (a − 1)(b − 1) = 2 et ab(n − 1) = 6, calculez MS<sub>B</sub> et MS<sub>E</sub>.',in:[{l:'MS<sub>B</sub> =',v:1.2658,tol:.003},{l:'MS<sub>E</sub> =',v:.0175,tol:.0005}],h:'MS = SS / ddl.',
+ s:String.raw`<table class="ap-tb"><thead><tr><th>Source</th><th>SS</th><th>ddl</th><th>MS</th><th>F₀</th></tr></thead><tbody><tr><td>Outil (A)</td><td>0,7008</td><td>1</td><td>0,7008</td><td>40,05</td></tr><tr><td>Avance (B)</td><td>2,5317</td><td>2</td><td>1,2658</td><td>72,33</td></tr><tr><td>AB</td><td>0,0717</td><td>2</td><td>0,0358</td><td>2,05</td></tr><tr><td>Erreur</td><td>0,1050</td><td>6</td><td>0,0175</td><td></td></tr><tr><td>Total</td><td>3,4092</td><td>11</td><td></td><td></td></tr></tbody></table>`},
+{t:'Les tests F',q:'Valeurs critiques à 5 % : F₀,₀₅;₁;₆ = 5,99 et F₀,₀₅;₂;₆ = 5,14. Quels effets sont significatifs ?',ch:['Outil et avance, pas l’interaction','Les trois effets','Seulement l’avance','Aucun effet'],a:0,h:'F₀ = MS / MS_E, puis comparez à la valeur critique.',
+ s:String.raw`<p>\[F_0(A)=\frac{0{,}7008}{0{,}0175}=40{,}05>5{,}99\]\[F_0(B)=\frac{1{,}2658}{0{,}0175}=72{,}33>5{,}14\]\[F_0(AB)=\frac{0{,}0358}{0{,}0175}=2{,}05<5{,}14\]</p><p>L’outil et l’avance ont un effet significatif ; l’interaction non. On peut donc interpréter les effets principaux directement.</p>`},
+{t:'La recommandation',q:'L’atelier veut la rugosité la plus faible. Quel réglage conseillez-vous ?',ch:['Outil 2, avance 0,20 mm/tr','Outil 1, avance 0,20 mm/tr','Outil 2, avance 0,30 mm/tr','Outil 1, avance 0,30 mm/tr'],a:0,h:'comparez les moyennes de cellule.',
+ s:String.raw`<p>Moyennes de cellule \(\bar y_{ij.}\) : outil 1 : 1,90 / 2,50 / 3,20 ; outil 2 : <b>1,55</b> / 2,10 / 2,50 µm. La rugosité augmente avec l’avance pour les deux outils (pas d’interaction), et l’outil 2 est meilleur partout.</p><div class="key"><b>Conseil.</b> Outil 2 à 0,20 mm/tr. Si la cadence compte, l’outil 2 à 0,25 mm/tr (2,10 µm) reste meilleur que l’outil 1 à 0,20.</div>`}]);
+
 {const D=CFG.D,SUB=CFG.SUB,SUP=CFG.SUP,glyph=CFG.glyph,ACC=CFG.acc||{};
- window.annotate=()=>{document.querySelectorAll('.katex').forEach(K=>{if(K.dataset.an)return;K.dataset.an=1;const eq=K.closest('.eq'),ov={};if(eq&&eq.dataset.sym)eq.dataset.sym.split('|').forEach(x=>{const[k,v]=x.split('=');ov[k]=v});
+ window.annotate=()=>{document.querySelectorAll('.katex').forEach(K=>{if(K.dataset.an||K.closest(".ap-sol:not(.open)"))return;K.dataset.an=1;const eq=K.closest('.eq'),ov={};if(eq&&eq.dataset.sym)eq.dataset.sym.split('|').forEach(x=>{const[k,v]=x.split('=');ov[k]=v});
   K.querySelectorAll('.katex-html span').forEach(sp=>{if(sp.children.length)return;let t=sp.textContent.trim();if(!t)return;let key=null,info=null;const ms=sp.closest('.msupsub');
    if(ms&&!sp.closest('.accent')){const base=ms.previousElementSibling,br=base&&base.getBoundingClientRect(),r=sp.getBoundingClientRect();const sup=br&&br.height&&(r.top+r.height/2)<(br.top+br.height*.4);
     if(sup&&SUP[t]){key='sup'+t;info=SUP[t];sp.dataset.g=SUP[t][2]||t}else if(!sup&&SUB[t]){key='sub'+t;info=SUB[t];sp.dataset.g=glyph[t]||t}else if(!sup&&t.length>1&&[...t].every(c=>SUB[c])){key='sub'+t;const u=[...new Set([...t])];info=['indices '+[...t].join(' '),u.map(c=>SUB[c][1]).join(' ')];sp.dataset.g=t}}

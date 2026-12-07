@@ -219,6 +219,35 @@ body.qmode #seg,body.qmode #rail,body.qmode .nring{display:none}
 @media(max-width:860px){.grid2,.hero{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}}
 @media(max-width:600px){body{font-size:16px}table{font-size:13px}.lead{font-size:17px}.vid .scr{aspect-ratio:4/3.4}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+/* application corrigée */
+.ap-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:860px){.ap-wrap{grid-template-columns:minmax(0,1fr)}}
+.ap-brief{position:sticky;top:96px}
+@media(max-width:860px){.ap-brief{position:static}}
+.ap-prog{display:flex;gap:6px;margin:4px 0 14px}.ap-prog i{flex:1;height:6px;border-radius:6px;background:var(--line);transition:background .4s}.ap-prog i.ok{background:var(--te)}.ap-prog i.seen{background:var(--go)}
+.ap-step{border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin-bottom:12px;background:var(--card);transition:border-color .3s,box-shadow .3s}
+.ap-step.cur{border-color:var(--go);box-shadow:0 0 0 4px color-mix(in srgb,var(--go) 14%,transparent)}
+.ap-step.done{border-color:var(--te)}
+.ap-step h4{font:700 16px Sora,sans-serif;margin:0 0 6px;display:flex;gap:10px;align-items:center}
+.ap-step h4 .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--go);color:var(--bg);font-size:13px}
+.ap-step.done h4 .n{background:var(--te)}
+.ap-step p{margin:0 0 8px}
+.ap-in{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.ap-in label{display:flex;gap:6px;align-items:center;color:var(--ink);font-size:15px}
+.ap-in input{width:7.5em}
+.ap-in input.ok{border-color:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}
+.ap-in input.ko{border-color:var(--ko);animation:shk .4s}
+.ap-ch{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}.ap-ch button{min-height:40px;font-size:14px;padding:8px 12px}
+.ap-ch button.ok{background:var(--ok);border-color:var(--ok);color:#fff}.ap-ch button.ko{border-color:var(--ko);color:var(--ko)}
+.ap-fb{font-weight:700;font-size:14.5px;min-height:1.2em;margin:4px 0}.ap-fb.y{color:var(--ok)}.ap-fb.n{color:var(--ko)}
+.ap-bt{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.ap-bt button{min-height:40px;font-size:14px;padding:8px 14px}
+.ap-sol{display:none;margin-top:12px;padding:14px 16px;border-radius:14px;background:var(--bg2);border-left:3px solid var(--te)}
+.ap-sol.open{display:block;animation:pop .45s}
+.ap-sol .katex-display{margin:.5em 0}
+.ap-tb{font-size:14px}.ap-tb td,.ap-tb th{padding:6px 8px}
+.ap-sol .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}.ap-sol .katex-display>.katex{white-space:nowrap}
+.ap-sol{overflow-x:auto}
+
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -227,7 +256,7 @@ body.qmode #seg,body.qmode #rail,body.qmode .nring{display:none}
 <canvas id="conf" aria-hidden="true"></canvas>
 
 <nav class="course" aria-label="Sections"><div class="top"><div class="in" id="navin">
-<a href="#accueil">Accueil</a><a href="#intro">2.1 Mortier</a><a href="#concepts">2.2 Concepts</a><a href="#echantillonnage">2.3 Lois</a><a href="#test-t">2.4.1 Test t</a><a href="#intervalle">2.4.2 IC</a><a href="#taille">2.4.3 Taille n</a><a href="#cas">2.4.4–2.4.7 Cas</a><a href="#apparie">2.5 Apparié</a><a href="#variances">2.6 Variances</a><a href="#resume">Résumé</a><a href="#quiz" class="qz">Quiz</a>
+<a href="#accueil">Accueil</a><a href="#intro">2.1 Mortier</a><a href="#concepts">2.2 Concepts</a><a href="#echantillonnage">2.3 Lois</a><a href="#test-t">2.4.1 Test t</a><a href="#intervalle">2.4.2 IC</a><a href="#taille">2.4.3 Taille n</a><a href="#cas">2.4.4–2.4.7 Cas</a><a href="#apparie">2.5 Apparié</a><a href="#variances">2.6 Variances</a><a href="#application">Application</a><a href="#resume">Résumé</a><a href="#quiz" class="qz">Quiz</a>
 </div><div class="nring" aria-live="polite"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="#ffffff18" stroke-width="4"/><circle id="rgC" cx="18" cy="18" r="15" fill="none" stroke="url(#rgG)" stroke-width="4" stroke-linecap="round" stroke-dasharray="94.2" stroke-dashoffset="94.2"/><defs><linearGradient id="rgG"><stop offset="0" stop-color="#ff6b4a"/><stop offset="1" stop-color="#33c9b4"/></linearGradient></defs></svg><b id="rgP">0 %</b><span id="rgTxt">Accueil</span></div></div><div id="seg" aria-hidden="true"></div></nav>
 <aside id="rail" class="course" aria-label="Progression du chapitre"><i class="fill"></i></aside><div id="glow" aria-hidden="true"></div><div id="tipb" role="tooltip"></div>
 
@@ -453,6 +482,16 @@ body.qmode #seg,body.qmode #rail,body.qmode .nring{display:none}
 </div>
 <div class="card rv"><h3>Test F sur le mortier</h3><div class="fig" style="min-height:230px"><svg id="fplot"></svg></div><div class="stats" id="fstats"></div><div id="fver" class="verdict v-a"></div></div>
 </div><div class="real rv"><svg viewBox="0 0 200 140" role="img" aria-label="Bouteilles remplies à des niveaux plus ou moins réguliers"><rect x="10" y="118" width="180" height="8" rx="4" fill="#3a424d"/><g transform="translate(22 40)"><path d="M4 0h8v14c6 4 8 8 8 14v50H-4V28c0-6 2-10 8-14z" fill="#ffffff14" stroke="#9aa4b1"/><rect x="-3" y="30" width="22" height="47" fill="#33c9b4" opacity=".8"/></g><g transform="translate(44 40)"><path d="M4 0h8v14c6 4 8 8 8 14v50H-4V28c0-6 2-10 8-14z" fill="#ffffff14" stroke="#9aa4b1"/><rect x="-3" y="31" width="22" height="46" fill="#33c9b4" opacity=".8"/></g><g transform="translate(66 40)"><path d="M4 0h8v14c6 4 8 8 8 14v50H-4V28c0-6 2-10 8-14z" fill="#ffffff14" stroke="#9aa4b1"/><rect x="-3" y="29" width="22" height="48" fill="#33c9b4" opacity=".8"/></g><g transform="translate(88 40)"><path d="M4 0h8v14c6 4 8 8 8 14v50H-4V28c0-6 2-10 8-14z" fill="#ffffff14" stroke="#9aa4b1"/><rect x="-3" y="30" width="22" height="47" fill="#33c9b4" opacity=".8"/></g><g transform="translate(110 40)"><path d="M4 0h8v14c6 4 8 8 8 14v50H-4V28c0-6 2-10 8-14z" fill="#ffffff14" stroke="#9aa4b1"/><rect x="-3" y="22" width="22" height="55" fill="#ff6b4a" opacity=".8"/></g><g transform="translate(132 40)"><path d="M4 0h8v14c6 4 8 8 8 14v50H-4V28c0-6 2-10 8-14z" fill="#ffffff14" stroke="#9aa4b1"/><rect x="-3" y="40" width="22" height="37" fill="#ff6b4a" opacity=".8"/></g><g transform="translate(154 40)"><path d="M4 0h8v14c6 4 8 8 8 14v50H-4V28c0-6 2-10 8-14z" fill="#ffffff14" stroke="#9aa4b1"/><rect x="-3" y="26" width="22" height="51" fill="#ff6b4a" opacity=".8"/></g><g transform="translate(176 40)"><path d="M4 0h8v14c6 4 8 8 8 14v50H-4V28c0-6 2-10 8-14z" fill="#ffffff14" stroke="#9aa4b1"/><rect x="-3" y="36" width="22" height="41" fill="#ff6b4a" opacity=".8"/></g><path d="M20 69h86" stroke="#ffc857" stroke-dasharray="4 3"/><text x="58" y="30" text-anchor="middle" style="fill:#33c9b4;font:700 11px Manrope">machine 1</text><text x="146" y="30" text-anchor="middle" style="fill:#ff6b4a;font:700 11px Manrope">machine 2</text></svg><div><div class="lab">Dans la vraie vie · conditionnement</div><h3>Deux machines de remplissage, même moyenne, régularité différente</h3><p>Une usine d’embouteillage veut des bouteilles remplies au bon volume, mais surtout de façon régulière : une machine trop dispersée crée des bouteilles sous-remplies (non conformes) ou trop remplies (perte de produit). Le test F permet de comparer la dispersion de deux machines ou de deux fournisseurs.</p><p class="src">Problème classique de maîtrise de la variabilité (démarche Six Sigma).</p></div></div></div></section>
+
+<!-- application -->
+<div class="inter course"><div><div class="n">✎</div><p class="hk"><span class="w">À</span> <span class="w k">vous</span> <span class="w">de</span> <span class="w k">jouer</span> <span class="w">:</span> <span class="w">deux</span> <span class="w">colles,</span> <span class="w">un</span> <span class="w k">verdict.</span></p><div class="ln"></div></div></div>
+<section class="band course" id="application" data-fx="rise"><div class="wrap">
+<span class="pill">Application corrigée · pas à pas</span>
+<h2>Deux colles industrielles : laquelle tient le mieux ?</h2>
+<p class="mute">Faites chaque calcul vous-même, vérifiez votre réponse, puis ouvrez la correction détaillée. La virgule décimale est acceptée.</p>
+<div class="ap-wrap"><div class="ap-brief card rv"><h3>Énoncé</h3><p>Un fabricant de meubles compare deux colles. Pour chacune, 8 éprouvettes collées sont arrachées et on mesure la résistance au cisaillement (MPa). Les éprouvettes sont affectées au hasard.</p><div class="scroll"><table class="ap-tb"><thead><tr><th>Colle</th><th colspan="8">Résistance (MPa)</th></tr></thead><tbody><tr><td><b>A</b></td><td>12,1</td><td>11,6</td><td>12,8</td><td>12,4</td><td>11,9</td><td>12,6</td><td>12,2</td><td>12,0</td></tr><tr><td><b>B</b></td><td>12,9</td><td>13,4</td><td>12,6</td><td>13,1</td><td>13,8</td><td>12,7</td><td>13,3</td><td>13,0</td></tr></tbody></table></div><p class="mute">Questions : moyennes, variances, test t à 5 %, intervalle de confiance à 95 %, égalité des variances.</p><button class="btn ap-all">Tout afficher (mode correction)</button></div>
+<div class="ap-main"><div class="ap-prog" aria-label="Progression de l'exercice"></div><div class="ap-steps"></div></div></div>
+</div></section>
 
 <!-- résumé -->
 <div class="inter course" aria-hidden="false"><div><div class="n">★</div><p class="hk"><span class="w">Revivons</span> <span class="w">toute</span> <span class="w">l’histoire,</span> <span class="w">en</span> <span class="w k">huit</span> <span class="w k">scènes.</span></p><div class="ln"></div></div></div>
@@ -755,7 +794,7 @@ $('#tab26').innerHTML=`<tr><td class="co">Pointe 1</td>${H1.map(v=>`<td>${v}</td
  const SUB={'1':['indice 1','Se rapporte à l’échantillon 1 (le mortier modifié).'],'2':['indice 2','Se rapporte à l’échantillon 2 (le mortier non modifié).'],'0':['indice 0','Valeur de référence sous H₀, ou statistique calculée sur les données.'],'p':['p comme « pooled »','Combinée : estimation commune à partir des deux échantillons.'],'d':['indice d','Se rapporte aux différences appariées.']};
  const SUP={'2':['au carré','Le nombre est multiplié par lui-même.']};
  const glyph={'1':'₁','2':'₂','0':'₀','p':'ₚ','d':'d'};
- window.annotate=()=>{document.querySelectorAll('.katex').forEach(K=>{if(K.dataset.an)return;K.dataset.an=1;const eq=K.closest('.eq'),ov={};if(eq&&eq.dataset.sym)eq.dataset.sym.split('|').forEach(x=>{const[k,v]=x.split('=');ov[k]=v});
+ window.annotate=()=>{document.querySelectorAll('.katex').forEach(K=>{if(K.dataset.an||K.closest(".ap-sol:not(.open)"))return;K.dataset.an=1;const eq=K.closest('.eq'),ov={};if(eq&&eq.dataset.sym)eq.dataset.sym.split('|').forEach(x=>{const[k,v]=x.split('=');ov[k]=v});
   K.querySelectorAll('.katex-html span').forEach(sp=>{if(sp.children.length)return;let t=sp.textContent.trim();if(!t)return;let key=null,info=null;const ms=sp.closest('.msupsub');
    if(ms&&!sp.closest('.accent')){const base=ms.previousElementSibling,br=base&&base.getBoundingClientRect(),r=sp.getBoundingClientRect();const sup=br&&br.height&&(r.top+r.height/2)<(br.top+br.height*.4);
     if(sup&&SUP[t]){key='sup'+t;info=SUP[t];sp.dataset.g='²'}else if(!sup&&SUB[t]){key='sub'+t;info=SUB[t];sp.dataset.g=glyph[t]}}
@@ -884,6 +923,45 @@ if(window.QONLY||location.hash==='#quiz'){document.body.classList.add('qmode');s
 if(window.QONLY)$('#toCourse').href='index.html';
 addEventListener('hashchange',()=>{if(window.QONLY)return;if(location.hash!=='#quiz'&&document.body.classList.contains('qmode')){document.body.classList.remove('qmode');setTimeout(()=>{const t=document.getElementById(location.hash.slice(1));t&&t.scrollIntoView()},40)}});
 }
+</script>
+<script>
+/* ---------- application corrigée : moteur ---------- */
+window.appli=function(sel,steps){const R=document.querySelector(sel);if(!R)return;const st=steps.map(()=>({ok:false,seen:false}));
+ const num=s=>parseFloat(String(s).replace(/\s/g,'').replace(',','.').replace('−','-'));
+ const prog=R.querySelector('.ap-prog');prog.innerHTML=steps.map(()=>'<i></i>').join('');
+ const box=R.querySelector('.ap-steps');
+ box.innerHTML=steps.map((s,k)=>`<div class="ap-step${k?'':' cur'}" data-k="${k}"><h4><span class="n">${k+1}</span>${s.t}</h4><p>${s.q}</p>`+
+  (s.in?`<div class="ap-in">${s.in.map((f,j)=>`<label>${f.l} <input inputmode="decimal" data-j="${j}" aria-label="${f.l.replace(/<[^>]+>/g,'')}"></label>`).join('')}</div>`:'')+
+  (s.ch?`<div class="ap-ch">${s.ch.map((o,j)=>`<button data-c="${j}">${o}</button>`).join('')}</div>`:'')+
+  `<div class="ap-fb" aria-live="polite"></div><div class="ap-bt">${s.in?'<button class="btn t ap-ck">Vérifier</button>':''}<button class="ap-sh">Voir la correction</button></div><div class="ap-sol">${s.s}</div></div>`).join('');
+ const upd=()=>{[...prog.children].forEach((e,k)=>{e.className=st[k].ok?'ok':st[k].seen?'seen':''});const f=st.findIndex(x=>!x.ok&&!x.seen);box.querySelectorAll('.ap-step').forEach((e,k)=>{e.classList.toggle('done',st[k].ok);e.classList.toggle('cur',k===f)})};
+ const open=(el,k)=>{const so=el.querySelector('.ap-sol');if(so.classList.contains('open'))return;so.classList.add('open');st[k].seen=true;el.querySelector('.ap-sh').textContent='Masquer la correction';window.annotate&&annotate();upd()};
+ box.querySelectorAll('.ap-step').forEach(el=>{const k=+el.dataset.k,s=steps[k],fb=el.querySelector('.ap-fb');
+  const ck=el.querySelector('.ap-ck');if(ck){const run=()=>{let good=0,empty=0;el.querySelectorAll('input').forEach(i=>{const f=s.in[+i.dataset.j],v=num(i.value);if(i.value.trim()===''){empty++;i.className='';return}const ok=Math.abs(v-f.v)<=f.tol;i.className=ok?'ok':'ko';if(ok)good++});
+   if(empty===s.in.length){fb.className='ap-fb n';fb.textContent='Entrez une valeur (la virgule est acceptée).';return}
+   if(good===s.in.length){fb.className='ap-fb y';fb.textContent='Juste ! '+(s.bravo||'');st[k].ok=true;upd();window.burstAp&&burstAp()}else{fb.className='ap-fb n';fb.textContent=(s.h?'Pas encore. Indice : '+s.h:'Pas encore : revoyez le calcul.')}};
+   ck.onclick=run;el.querySelectorAll('input').forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')run()}))}
+  el.querySelectorAll('.ap-ch button').forEach(b=>b.onclick=()=>{const j=+b.dataset.c;if(j===s.a){b.className='ok';fb.className='ap-fb y';fb.textContent='Juste !';st[k].ok=true;upd()}else{b.className='ko';fb.className='ap-fb n';fb.textContent=s.h?'Pas encore. Indice : '+s.h:'Pas encore.'}});
+  el.querySelector('.ap-sh').onclick=()=>{const so=el.querySelector('.ap-sol');if(so.classList.contains('open')){so.classList.remove('open');el.querySelector('.ap-sh').textContent='Voir la correction'}else open(el,k)}});
+ const all=R.querySelector('.ap-all');if(all)all.onclick=()=>box.querySelectorAll('.ap-step').forEach(el=>open(el,+el.dataset.k));
+ upd()};
+
+appli('#application',[
+{t:'Les moyennes',q:'Calculez la résistance moyenne de chaque colle.',in:[{l:'ȳ₁ =',v:12.2,tol:.01},{l:'ȳ₂ =',v:13.1,tol:.01}],h:'additionnez les 8 valeurs, puis divisez par 8.',
+ s:String.raw`<p>\[\bar y_1=\frac{12{,}1+11{,}6+\dots+12{,}0}{8}=\frac{97{,}6}{8}=12{,}20\ \text{MPa}\]\[\bar y_2=\frac{104{,}8}{8}=13{,}10\ \text{MPa}\]</p><p>La colle B semble plus résistante de 0,90 MPa. Reste à savoir si cet écart dépasse le bruit.</p>`},
+{t:'Les variances',q:'Calculez la variance de chaque échantillon (diviseur n − 1).',in:[{l:'S₁² =',v:.1514,tol:.003},{l:'S₂² =',v:.1543,tol:.003}],h:'S² = [Σy² − n ȳ²] / (n − 1).',
+ s:String.raw`<p>\[S_1^2=\frac{\sum y_{1j}^2-n\bar y_1^2}{n-1}=\frac{1191{,}78-8\times12{,}2^2}{7}=\frac{1{,}06}{7}=0{,}1514\]</p><p>\[S_2^2=\frac{1373{,}96-8\times13{,}1^2}{7}=\frac{1{,}08}{7}=0{,}1543\]</p>`},
+{t:'La variance combinée',q:'Les deux variances sont proches : on les combine. Calculez Sₚ² et Sₚ.',in:[{l:'Sₚ² =',v:.1529,tol:.003},{l:'Sₚ =',v:.391,tol:.004}],h:'avec n₁ = n₂, Sₚ² est la moyenne des deux variances.',
+ s:String.raw`<p>\[S_p^2=\frac{(n_1-1)S_1^2+(n_2-1)S_2^2}{n_1+n_2-2}\]\[S_p^2=\frac{7\times0{,}1514+7\times0{,}1543}{14}=0{,}1529\]\[S_p=0{,}391\]</p>`},
+{t:'La statistique de test',q:'Calculez t₀ pour tester H₀ : μ₁ = μ₂.',in:[{l:'t₀ =',v:-4.60,tol:.04}],h:'t₀ = (ȳ₁ − ȳ₂) / [Sₚ √(1/n₁ + 1/n₂)].',
+ s:String.raw`<p>\[t_0=\frac{\bar y_1-\bar y_2}{S_p\sqrt{\frac{1}{n_1}+\frac{1}{n_2}}}=\frac{12{,}20-13{,}10}{0{,}391\times\sqrt{0{,}25}}=\frac{-0{,}90}{0{,}1955}=-4{,}60\]</p>`},
+{t:'La décision',q:'Avec α = 0,05 et n₁ + n₂ − 2 = 14 ddl, la valeur critique est t₀,₀₂₅;₁₄ = 2,145. Que décidez-vous ?',ch:['Rejeter H₀ : les colles diffèrent','Ne pas rejeter H₀'],a:0,h:'comparez |t₀| à 2,145.',
+ s:String.raw`<p>\(|t_0|=4{,}60>t_{0{,}025;14}=2{,}145\) : on <b>rejette</b> \(H_0\). La p-value est très petite (environ 0,0004). La colle B est significativement plus résistante.</p>`},
+{t:'L’intervalle de confiance',q:'Construisez l’IC à 95 % de μ₁ − μ₂.',in:[{l:'borne basse',v:-1.32,tol:.02},{l:'borne haute',v:-0.48,tol:.02}],h:'(ȳ₁ − ȳ₂) ± 2,145 × Sₚ × √(1/4).',
+ s:String.raw`<p>\[(\bar y_1-\bar y_2)\pm t_{0{,}025;14}\,S_p\sqrt{\tfrac{1}{n_1}+\tfrac{1}{n_2}}\]\[=-0{,}90\pm2{,}145\times0{,}1955=-0{,}90\pm0{,}42\]</p><p>IC = [−1,32 ; −0,48] MPa. Zéro n’y est pas : cohérent avec le rejet de \(H_0\). La colle B gagne entre 0,5 et 1,3 MPa.</p>`},
+{t:'Vérifier l’hypothèse des variances égales',q:'Calculez F₀ = S₁² / S₂². L’hypothèse σ₁² = σ₂² était-elle raisonnable ?',in:[{l:'F₀ =',v:.98,tol:.02}],h:'divisez les deux variances.',bravo:'F₀ est très proche de 1.',
+ s:String.raw`<p>\[F_0=\frac{S_1^2}{S_2^2}=\frac{0{,}1514}{0{,}1543}=0{,}98\]</p><p>Les bornes à 5 % sont \(F_{0{,}975;7;7}=0{,}20\) et \(F_{0{,}025;7;7}=4{,}99\) : 0,98 est entre les deux, on ne rejette pas l’égalité des variances. Le test t avec \(S_p\) était donc justifié.</p><div class="key"><b>Conclusion pour l’atelier.</b> Choisir la colle B : elle résiste mieux, avec la même régularité.</div>`}]);
+
 </script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true},{left:'\\(',right:'\\)',display:false}],throwOnError:false});window.annotate&&annotate()"></script>
