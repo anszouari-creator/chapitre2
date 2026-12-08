@@ -246,6 +246,13 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 .chips button.on{background:var(--go);color:#211800;border-color:var(--go)}
 .chips button.in{background:var(--te);color:#06201c;border-color:var(--te)}
 .pt{cursor:pointer}
+/* B1 : encadré de vocabulaire et listes simples */
+.mots{border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:10px 0 16px;background:#ffffff08}
+.mots .ml{display:inline-block;font:700 12px Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--te);margin-bottom:6px}
+.mots dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px}
+.mots dt{font-weight:700;color:var(--go)}.mots dd{margin:0}
+@media(max-width:560px){.mots dl{grid-template-columns:minmax(0,1fr)}.mots dd{margin-bottom:6px}}
+ul.simple{margin:0 0 1em;padding-left:1.2em}ul.simple li{margin:4px 0}
 
 /* application corrigée */
 .ap-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
@@ -313,19 +320,15 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 <h2>Effet principal et interaction</h2>
 <div class="grid2">
 <div class="rv">
-<p>Dans un <span class="tip" tabindex="0" data-t="Plan factoriel" data-tip="Plan où chaque réplique contient toutes les combinaisons des niveaux de tous les facteurs. On dit que les facteurs sont « croisés ».">plan factoriel</span>, chaque réplique teste <b>toutes les combinaisons</b> des niveaux : avec a niveaux de A et b niveaux de B, on a ab <span class="tip" tabindex="0" data-t="Traitement" data-tip="Une combinaison précise des niveaux des facteurs, par exemple « matériau 2 à 70 °F ».">traitements</span>.</p>
-<p>L'<b>effet principal</b> d'un facteur est le changement moyen de la réponse quand il passe du niveau bas (−) au niveau haut (+). Pour la figure 5.1 du livre :</p>
-<div class="eq">\[A=\bar y_{A^+}-\bar y_{A^-}=\frac{40+52}{2}-\frac{20+30}{2}=21\]
-\[B=\bar y_{B^+}-\bar y_{B^-}=\frac{30+52}{2}-\frac{20+40}{2}=11\]</div>
-<p>Il y a <b>interaction</b> quand l'effet d'un facteur <b>dépend du niveau</b> de l'autre. On la mesure par la moitié de la différence entre l'effet de A à B haut et l'effet de A à B bas :</p>
-<div class="eq">\[AB=\frac{(\text{effet de }A\text{ à }B^+)-(\text{effet de }A\text{ à }B^-)}{2}\]</div>
-<p>Le même plan s'écrit comme une <span class="tip" tabindex="0" data-t="Modèle de régression" data-tip="Équation qui prédit la réponse à partir des variables codées x₁ et x₂ (−1 = bas, +1 = haut). Chaque coefficient vaut la moitié de l'effet correspondant.">régression</span> en variables codées :</p>
-<div class="eq" data-sym="β=bêta, coefficient::Coefficient du modèle de régression. β₀ est la moyenne générale ; β₁, β₂, β₁₂ valent la moitié des effets A, B et AB.">\[y=\beta_0+\beta_1x_1+\beta_2x_2+\beta_{12}x_1x_2+\varepsilon\]</div>
-<div class="key"><b>À retenir.</b> Quand l'interaction est forte, un effet principal peut devenir trompeur : il fait la moyenne de deux comportements opposés.</div>
+<p>Dans un <span class="tip" tabindex="0" data-t="Plan factoriel" data-tip="On teste tous les mélanges possibles des niveaux des facteurs.">plan factoriel</span>, on teste <b>tous les mélanges</b> possibles. Avec 2 facteurs qui ont chacun 2 niveaux (bas et haut), on fait donc 4 essais : bas-bas, haut-bas, bas-haut et haut-haut.</p>
+<div class="mots"><span class="ml">Les mots importants</span><dl><dt>Effet principal</dt><dd>De combien le résultat change, en moyenne, quand un facteur passe du niveau bas au niveau haut.</dd><dt>Interaction</dt><dd>L’effet d’un facteur <b>dépend</b> de l’autre facteur. Les deux facteurs « travaillent ensemble ».</dd><dt>Graphique d’interaction</dt><dd>Un dessin avec une ligne pour chaque niveau du deuxième facteur.</dd></dl></div>
+<p><b>Exemple simple</b> (figure 5.1 du livre). Les 4 résultats sont 20, 40, 30 et 52. Quand A est bas, la moyenne est 25. Quand A est haut, la moyenne est 46. L’effet de A est donc <b>46 − 25 = 21</b>.</p>
+<p>Comment voir une interaction ? Regardez les lignes du graphique : <b>parallèles</b> = pas d’interaction ; <b>croisées</b> = interaction.</p>
+<div class="key"><b>À retenir.</b> Quand il y a une interaction, la moyenne d’un facteur peut tromper : il peut faire monter le résultat dans un cas et le faire baisser dans l’autre.</div>
 </div>
 <div class="card rv">
 <h3>À vous : réglez les quatre coins</h3>
-<p class="mute">Faites glisser les curseurs (réponse à chaque combinaison). Les effets, le graphique d'interaction et la surface se recalculent.</p>
+<p class="mute">Bougez les quatre curseurs (un résultat pour chaque essai). Le graphique change tout de suite. Essayez de rendre les lignes parallèles, puis de les croiser.</p>
 <div class="tabs" id="f22p"><button data-p="0" class="on">Figure 5.1 : sans interaction</button><button data-p="1">Figure 5.2 : avec interaction</button></div>
 <div class="sl4" id="f22s"></div>
 <div class="grid2" style="gap:12px;margin-top:8px"><div class="fig" style="min-height:190px"><svg id="f22i"></svg></div><div class="fig" style="min-height:190px"><canvas id="f22c"></canvas></div></div>
@@ -342,11 +345,10 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 <h2>Plus efficace, et seul à voir les interactions</h2>
 <div class="grid2">
 <div class="rv">
-<p>La méthode <span class="tip" tabindex="0" data-t="Un facteur à la fois (OFAT)" data-tip="One Factor At a Time : on part d'un réglage de base, on fait varier A seul, puis B seul. Intuitif, mais inefficace et aveugle aux interactions.">« un facteur à la fois »</span> part de A⁻B⁻, teste A⁺B⁻ puis A⁻B⁺. Pour estimer chaque effet avec <b>deux</b> observations par niveau, il faut <b>6 essais</b>. Le plan factoriel 2 × 2 obtient la même précision avec <b>4 essais</b> : chaque essai sert à estimer A <i>et</i> B.</p>
-<div class="eq">\[\text{Efficacité relative}=\frac{\text{essais OFAT}}{\text{essais factoriel}}=\frac{6}{4}=1{,}5\]
-\[\text{et, pour }k\text{ facteurs : }\approx\frac{k+1}{2}\]</div>
-<p>Deuxième avantage, décisif : si A et B interagissent, l'approche « un à la fois » peut conclure à un optimum qui n'en est pas un (voir la mini-vidéo du haut). Enfin, le factoriel permet d'estimer l'effet d'un facteur <b>à plusieurs niveaux de l'autre</b> : ses conclusions valent sur tout un domaine de conditions.</p>
-<div class="key"><b>En une phrase.</b> Le plan factoriel est plus efficace, il détecte les interactions et ses conclusions sont plus générales.</div>
+<p>Une autre méthode existe : changer <span class="tip" tabindex="0" data-t="Un facteur à la fois" data-tip="On change d’abord A seul, puis B seul. C’est simple, mais on fait plus d’essais et on ne voit pas les interactions.">un seul facteur à la fois</span>. Elle semble prudente, mais elle a <b>deux défauts</b> :</p>
+<ul class="simple"><li>elle demande <b>plus d’essais</b> : 6 essais au lieu de 4 pour la même précision ;</li><li>elle <b>ne voit pas les interactions</b>, et peut donc choisir un mauvais réglage (regardez la petite vidéo en haut de la page).</li></ul>
+<p>Dans un plan factoriel, <b>chaque essai sert à étudier tous les facteurs</b> en même temps. On gagne du temps et de l’argent, et les conclusions sont valables dans plus de situations.</p>
+<div class="key"><b>En une phrase.</b> Le plan factoriel demande moins d’essais, il voit les interactions et ses conclusions sont plus générales.</div>
 </div>
 <div class="card rv">
 <h3>Combien d'essais pour la même précision ?</h3>
@@ -364,10 +366,11 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 <h2>L'expérience des batteries</h2>
 <div class="grid2">
 <div class="rv">
-<p>Un ingénieur conçoit une batterie pour un appareil qui subira de fortes variations de température. Il peut choisir le <b>matériau de la plaque</b> (3 types), mais <b>pas</b> la température d'utilisation. Il teste donc les trois matériaux à <b>15, 70 et 125 °F</b> (environ −9, 21 et 52 °C), avec <b>4 batteries</b> par combinaison : 36 essais dans un ordre tiré au hasard.</p>
-<p>Deux questions : <b>(1)</b> quel est l'effet du matériau et de la température ? <b>(2)</b> existe-t-il un matériau qui donne une longue durée de vie <i>quelle que soit</i> la température ? Cette seconde question, celle de la <span class="tip" tabindex="0" data-t="Robustesse" data-tip="Un produit robuste garde de bonnes performances malgré des facteurs qu'on ne contrôle pas (température, humidité, usage).">robustesse</span>, est une question d'interaction.</p>
+<p>Un ingénieur fabrique une batterie. Elle doit bien marcher quand il fait <b>très froid</b> et quand il fait <b>très chaud</b>. Il peut choisir le <b>matériau</b> (3 choix). Il ne peut <b>pas</b> choisir la température : c’est le client qui utilise la batterie.</p>
+<p>Il teste les 3 matériaux à 3 températures : froid (15 °F ≈ −9 °C), moyen (70 °F ≈ 21 °C) et chaud (125 °F ≈ 52 °C). Il prend <b>4 batteries</b> pour chaque mélange : 3 × 3 × 4 = <b>36 batteries</b>, testées dans un ordre tiré au sort.</p>
+<p>Sa grande question : <b>existe-t-il un matériau qui marche bien partout ?</b> On appelle cela la <span class="tip" tabindex="0" data-t="Robustesse" data-tip="Un produit robuste marche bien dans toutes les conditions, même quand on ne les contrôle pas.">robustesse</span>.</p>
 <div class="scroll"><table><thead><tr><th>Matériau</th><th>15 °F</th><th>70 °F</th><th>125 °F</th></tr></thead><tbody id="tab51"></tbody></table></div>
-<p class="mute">Durées de vie en heures (tableau 5.1). En or : la moyenne de chaque cellule. Survolez une cellule pour la voir sur le graphique.</p>
+<p class="mute">Durées de vie en heures. En or : la moyenne de chaque case. Passez la souris sur une case pour la voir sur le graphique.</p>
 </div>
 <div class="card rv">
 <h3>Graphique d'interaction (figure 5.9)</h3>
@@ -385,21 +388,15 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 <h2>L'ANOVA à deux facteurs</h2>
 <div class="grid2">
 <div class="rv">
-<p>Chaque observation est décrite par le <b>modèle des effets</b>. Survolez un symbole pour voir son nom, cliquez pour l'explication.</p>
-<div class="eq">\[y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\varepsilon_{ijk}\qquad \begin{cases}i=1,\dots,a\\ j=1,\dots,b\\ k=1,\dots,n\end{cases}\]</div>
-<p>Trois paires d'hypothèses : \(H_0:\tau_1=\dots=\tau_a=0\) (pas d'effet de A), \(H_0:\beta_1=\dots=\beta_b=0\) (pas d'effet de B) et \(H_0:(\tau\beta)_{ij}=0\) pour tout i, j (pas d'interaction).</p>
-<p>La somme des carrés totale se <b>partage exactement</b> :</p>
-<div class="eq">\[\mathrm{SS}_T=\mathrm{SS}_A+\mathrm{SS}_B+\mathrm{SS}_{AB}+\mathrm{SS}_E\]
-\[\mathrm{SS}_A=bn\sum_{i=1}^{a}(\bar y_{i..}-\bar y_{...})^2\qquad \mathrm{SS}_B=an\sum_{j=1}^{b}(\bar y_{.j.}-\bar y_{...})^2\]
-\[\mathrm{SS}_{AB}=n\sum_{i}\sum_{j}(\bar y_{ij.}-\bar y_{i..}-\bar y_{.j.}+\bar y_{...})^2\]
-\[\mathrm{SS}_E=\sum_{i}\sum_{j}\sum_{k}(y_{ijk}-\bar y_{ij.})^2\]</div>
-<p>Degrés de liberté : \(a-1\), \(b-1\), \((a-1)(b-1)\) et \(ab(n-1)\), pour un total \(abn-1\). On divise chaque SS par ses ddl pour obtenir les carrés moyens, puis :</p>
-<div class="eq">\[F_0=\frac{MS_A}{MS_E},\quad F_0=\frac{MS_B}{MS_E},\quad F_0=\frac{MS_{AB}}{MS_E}\]</div>
-<div class="key"><b>Lecture.</b> Si un effet est nul, son MS estime seulement σ² et F₀ ≈ 1. Un F₀ bien plus grand que 1 (p-value petite) signale un effet réel.</div>
+<p>Les 36 batteries n’ont pas toutes la même durée de vie. On appelle cela la <span class="tip" tabindex="0" data-t="Variabilité" data-tip="Les résultats changent d’un essai à l’autre.">variabilité</span>. L’<span class="tip" tabindex="0" data-t="ANOVA" data-tip="Analyse de la variance : une méthode qui partage la variabilité en morceaux.">ANOVA</span> pose une question simple : <b>d’où vient cette variabilité ?</b></p>
+<p>Elle coupe la variabilité en <b>quatre morceaux</b> : la part du <b>matériau</b>, la part de la <b>température</b>, la part de l’<b>interaction</b>, et le reste, le <b>bruit</b> (le hasard).</p>
+<div class="key"><b>Une image.</b> Dans une classe, les notes sont différentes. Une partie vient du professeur, une partie de l’heure du cours, une partie du mélange des deux, et le reste vient du hasard. L’ANOVA fait ce partage.</div>
+<div class="mots"><span class="ml">Les mots importants</span><dl><dt>SS</dt><dd>La taille d’un morceau de variabilité.</dd><dt>MS</dt><dd>Le même morceau, « mis à la même échelle » pour pouvoir comparer.</dd><dt>F</dt><dd>Morceau du facteur ÷ morceau du bruit. <b>Grand F = effet réel.</b></dd><dt>p-value</dt><dd>Plus elle est petite, plus on est sûr. Si elle est sous 0,05 : l’effet est <b>significatif</b>.</dd></dl></div>
+<p>Pour les batteries : la température explique environ <b>la moitié</b> de la variabilité, le matériau 14 %, l’interaction 12 %. Les trois effets sont significatifs.</p>
 </div>
 <div class="card rv">
 <h3>Laboratoire : jouez avec les données</h3>
-<p class="mute">Le curseur « interaction » retire ou amplifie la part d'interaction des vraies données. Le curseur « bruit » change l'écart des batteries autour de leur moyenne de cellule. Le tableau 5.5 se recalcule.</p>
+<p class="mute">Deux curseurs : « interaction » et « bruit ». Mettez l'interaction à 0 % : son F devient très petit. Augmentez le bruit : les effets deviennent difficiles à voir. Le tableau change tout seul.</p>
 <label for="sInt">Interaction : <b id="sIntV">100 %</b> des données réelles</label><input type="range" id="sInt" min="0" max="200" value="100">
 <label for="sNoi">Bruit : <b id="sNoiV">100 %</b></label><input type="range" id="sNoi" min="20" max="200" value="100">
 <div class="scroll"><table id="anT"></table></div>
@@ -416,11 +413,11 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 <h2>Les résidus disent si le modèle tient</h2>
 <div class="grid2">
 <div class="rv">
-<p>Le modèle prédit chaque observation par la moyenne de sa cellule. Le <b>résidu</b> est ce qui reste :</p>
-<div class="eq">\[e_{ijk}=y_{ijk}-\hat y_{ijk}=y_{ijk}-\bar y_{ij.}\]</div>
-<p>On vérifie trois choses : la <b>normalité</b> (les résidus s'alignent sur la droite de Henry), la <b>variance constante</b> (même dispersion quelle que soit la valeur ajustée) et l'<b>indépendance</b> (pas de motif selon l'ordre des essais).</p>
-<p>Pour les batteries, le livre note une légère tendance de la variance à augmenter avec la durée de vie, et un résidu un peu isolé : la batterie à <b>74 h</b> (matériau 1, 15 °F), dont le résidu vaut \(74-134{,}75=-60{,}75\). Rien d'assez grave pour remettre en cause l'analyse.</p>
-<div class="key"><b>Bon réflexe.</b> Un résidu « aberrant » se vérifie (erreur de saisie ? batterie défectueuse ?) avant d'être retiré. On ne supprime jamais une donnée juste parce qu'elle dérange.</div>
+<p>Le modèle fait une <b>prévision</b> pour chaque batterie : la moyenne de son groupe. Le <span class="tip" tabindex="0" data-t="Résidu" data-tip="La différence entre la vraie mesure et la prévision du modèle.">résidu</span> est la différence entre la vraie mesure et cette prévision. C’est « ce que le modèle n’explique pas ».</p>
+<p>On regarde les résidus pour vérifier <b>trois choses</b> :</p>
+<ul class="simple"><li>les points sont <b>presque sur une droite</b> (loi normale) ;</li><li>ils ont <b>la même dispersion partout</b> (pas de forme d’entonnoir) ;</li><li>il n’y a <b>pas de motif</b> selon l’ordre des essais.</li></ul>
+<p>Pour les batteries, tout est correct. Une batterie a un résidu un peu grand (74 heures, alors que son groupe fait 135 heures en moyenne), mais ce n’est pas grave.</p>
+<div class="key"><b>Bon réflexe.</b> On ne supprime jamais une mesure parce qu’elle est bizarre. On vérifie d’abord : erreur d’écriture ? batterie cassée ?</div>
 </div>
 <div class="card rv">
 <h3>Les 36 résidus des batteries</h3>
@@ -438,13 +435,11 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 <h2>Quel matériau, à quelle température ?</h2>
 <div class="grid2">
 <div class="rv">
-<p>Les paramètres du modèle s'estiment par des moyennes, avec la contrainte que les effets ont une somme nulle :</p>
-<div class="eq">\[\hat\mu=\bar y_{...}\quad \hat\tau_i=\bar y_{i..}-\bar y_{...}\quad \hat\beta_j=\bar y_{.j.}-\bar y_{...}\]
-\[(\widehat{\tau\beta})_{ij}=\bar y_{ij.}-\bar y_{i..}-\bar y_{.j.}+\bar y_{...}\qquad \hat y_{ijk}=\bar y_{ij.}\]</div>
-<p>Comme l'interaction est significative, comparer les matériaux « en moyenne » n'a pas de sens. On fixe une température, par exemple 70 °F, et on applique le <b>test de Tukey</b> aux trois moyennes de cellule :</p>
-<div class="eq">\[T_{0{,}05}=q_{0{,}05}(3,27)\sqrt{\frac{MS_E}{n}}=3{,}50\sqrt{\frac{675{,}21}{4}}=45{,}47\]</div>
-<p>Deux moyennes dont l'écart dépasse T sont jugées différentes. À 70 °F : matériau 1 = 57,25 h, matériau 2 = 119,75 h, matériau 3 = 145,75 h.</p>
-<div class="key"><b>Conclusion du livre.</b> À 70 °F, les matériaux 2 et 3 sont équivalents ; le matériau 1 est nettement moins bon.</div>
+<p>Il y a une interaction. Donc on ne peut pas dire « le meilleur matériau » en général. On choisit <b>une température</b>, puis on compare les matériaux <b>à cette température</b>.</p>
+<p>On utilise le <span class="tip" tabindex="0" data-t="Test de Tukey" data-tip="Il donne une distance minimale : si deux moyennes sont plus éloignées que cette distance, elles sont vraiment différentes.">test de Tukey</span>. Il donne une <b>distance minimale</b> : ici, environ <b>45 heures</b>. Si deux moyennes sont plus éloignées que 45 heures, elles sont vraiment différentes.</p>
+<p>À 70 °F : matériau 1 = 57 h, matériau 2 = 120 h, matériau 3 = 146 h.</p>
+<ul class="simple"><li>1 et 2 : 63 h d’écart → <b>différents</b></li><li>1 et 3 : 89 h d’écart → <b>différents</b></li><li>2 et 3 : 26 h d’écart → <b>pas vraiment différents</b></li></ul>
+<div class="key"><b>Conclusion.</b> Le matériau 1 est le moins bon. Le matériau 3 est le plus solide à toutes les températures.</div>
 </div>
 <div class="card rv">
 <h3>Comparaisons de Tukey en direct</h3>
@@ -464,10 +459,10 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 <h2>Choisir n avant de lancer l'expérience</h2>
 <div class="grid2">
 <div class="rv">
-<p>On fixe la plus petite différence <b>D</b> entre deux moyennes que l'on veut détecter, et une estimation du bruit σ. Pour le facteur B (température), le livre utilise :</p>
-<div class="eq">\[\Phi^2=\frac{naD^2}{2b\sigma^2}\]</div>
-<p>On lit ensuite la probabilité β de manquer cet écart sur les <span class="tip" tabindex="0" data-t="Courbes caractéristiques (OC)" data-tip="Courbes de l'annexe du livre qui donnent β (risque de manquer un effet) en fonction de Φ et des degrés de liberté.">courbes caractéristiques</span>, avec \(\nu_1=b-1\) et \(\nu_2=ab(n-1)\) degrés de liberté. Exemple des batteries : D = 40 h, σ = 25 h. Le tableau 5.7 du livre donne β ≈ 0,45 pour n = 2, 0,18 pour n = 3 et 0,06 pour n = 4. Avec <b>n = 4</b>, la puissance dépasse 90 % : c'est le choix de l'ingénieur.</p>
-<div class="key"><b>Idée clé.</b> Petit effet à détecter ou gros bruit : il faut plus de répliques. Le calcul se fait <b>avant</b> l'expérience.</div>
+<p>Avant l’expérience, on se demande : <b>combien de batteries</b> faut-il tester pour voir une différence importante ?</p>
+<ul class="simple"><li>On choisit la <b>plus petite différence</b> qui nous intéresse : ici 40 heures.</li><li>On estime le <b>bruit</b> : ici environ 25 heures.</li><li>On calcule la <span class="tip" tabindex="0" data-t="Puissance" data-tip="La chance de voir une différence si elle existe vraiment.">puissance</span> : la chance de voir la différence si elle existe vraiment.</li></ul>
+<p>Avec 2 batteries par mélange, la puissance est faible (environ 55 %). Avec <b>4 batteries</b>, elle dépasse <b>90 %</b>. L’ingénieur choisit donc 4 batteries.</p>
+<div class="key"><b>Idée clé.</b> Petite différence à voir ou beaucoup de bruit : il faut plus d’essais. On fait ce calcul <b>avant</b> l’expérience.</div>
 </div>
 <div class="card rv">
 <h3>Calculateur de puissance</h3>
@@ -488,16 +483,16 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 <h2>Supposer l'additivité, ou n'avoir qu'une mesure</h2>
 <div class="grid2">
 <div class="rv">
-<h3>Modèle sans interaction (5.3.6)</h3>
-<p>Si l'on est sûr qu'il n'y a pas d'interaction, on retire le terme \((\tau\beta)_{ij}\) : \(y_{ijk}=\mu+\tau_i+\beta_j+\varepsilon_{ijk}\). Son SS et ses ddl rejoignent l'erreur. Danger : si l'interaction existe, le modèle s'ajuste mal. Pour les batteries, les résidus de ce modèle montrent un motif net : l'interaction est bien réelle.</p>
-<h3>Une seule observation par cellule (5.3.7)</h3>
-<p>Avec n = 1, l'erreur a \(ab(n-1)=0\) degré de liberté : on ne peut plus séparer l'interaction du bruit. Deux solutions : supposer l'absence d'interaction (le MS de l'interaction sert alors d'erreur), ou utiliser le <b>test d'additivité de Tukey</b>, qui consacre 1 ddl à une interaction de forme particulière :</p>
-<div class="eq">\[\mathrm{SS}_N=\frac{\left[\sum_i\sum_j y_{ij}\,y_{i.}\,y_{.j}-y_{..}\left(\mathrm{SS}_A+\mathrm{SS}_B+\frac{y_{..}^2}{ab}\right)\right]^2}{ab\,\mathrm{SS}_A\,\mathrm{SS}_B}\]</div>
-<p>Exemple 5.2 du livre (impureté d'un produit chimique, 3 températures × 5 pressions, n = 1) : F₀ = 0,36, pas d'interaction ; température et pression sont toutes deux significatives.</p>
+<h3>Cas 1 : on pense qu’il n’y a pas d’interaction</h3>
+<p>On peut l’enlever du modèle. Le modèle devient plus simple. Mais attention : si l’interaction existe vraiment, le modèle devient <b>faux</b>. Pour les batteries, on ne peut pas faire cela, car l’interaction est réelle.</p>
+<h3>Cas 2 : une seule mesure par mélange</h3>
+<p>Si on ne répète pas les essais, on ne peut plus mesurer le <b>bruit</b>. Il faut alors supposer qu’il n’y a pas d’interaction, ou utiliser un test spécial (le <b>test d’additivité de Tukey</b>).</p>
+<p>Exemple du livre : un produit chimique, 3 températures et 5 pressions, une seule mesure à chaque fois. Le test ne trouve pas d’interaction ; la température et la pression ont un effet.</p>
+<div class="key"><b>À retenir.</b> Pour mesurer le bruit, il faut <b>répéter</b> les essais.</div>
 </div>
 <div class="card rv">
 <h3>Compteur de degrés de liberté</h3>
-<p class="mute">Changez a, b et n : le tableau des ddl se met à jour. Essayez n = 1.</p>
+<p class="mute">Changez le nombre de niveaux (a, b) et de répétitions (n). Essayez n = 1 : la ligne « Erreur » tombe à zéro, on ne peut plus mesurer le bruit.</p>
 <div class="row"><label>a <input type="number" id="dA" min="2" max="8" value="3" style="width:72px"></label><label>b <input type="number" id="dB" min="2" max="8" value="3" style="width:72px"></label><label>n <input type="number" id="dN" min="1" max="8" value="4" style="width:72px"></label></div>
 <div class="scroll" style="margin-top:12px"><table id="dT"></table></div>
 <div id="dV" class="verdict v-a"></div>
@@ -512,14 +507,15 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 <h2>Les bouteilles de soda : trois facteurs</h2>
 <div class="grid2">
 <div class="rv">
-<p>Un embouteilleur veut des hauteurs de remplissage plus régulières. Il fait varier le <b>taux de carbonatation</b> A (10, 12, 14 %), la <b>pression</b> B (25, 30 psi) et la <b>vitesse de la ligne</b> C (200, 250 bouteilles/min), avec 2 répliques : 3 × 2 × 2 × 2 = <b>24 essais</b>. La réponse est l'écart moyen à la hauteur cible.</p>
-<div class="eq">\[\begin{aligned}y_{ijkl}=\mu&+\tau_i+\beta_j+\gamma_k+(\tau\beta)_{ij}+(\tau\gamma)_{ik}\\&+(\beta\gamma)_{jk}+(\tau\beta\gamma)_{ijk}+\varepsilon_{ijkl}\end{aligned}\]</div>
-<p>Il faut au moins <b>n = 2</b> répliques pour estimer toutes les interactions et l'erreur. Le tableau 5.14 du livre montre que les trois effets principaux sont très significatifs. L'interaction carbonatation × pression a une p-value de 0,056 : une interaction légère, à la limite du seuil de 5 %. Les autres interactions sont négligeables.</p>
-<div class="key"><b>Conclusion pratique.</b> Les trois facteurs ont un effet positif : les augmenter fait monter le remplissage. Pour viser un écart nul, l'ingénieur recommande la pression basse (25 psi) et la vitesse haute (250 bpm, pour la cadence). Reste la carbonatation, mal maîtrisée en production : on l'a stabilisée en améliorant le contrôle de la température.</div>
+<p>Une usine remplit des bouteilles de soda. Elle veut que le niveau de remplissage soit <b>toujours le même</b>. Elle étudie <b>trois facteurs</b> :</p>
+<ul class="simple"><li>le <b>gaz</b> dans la boisson (3 niveaux : 10, 12, 14 %) ;</li><li>la <b>pression</b> (2 niveaux : 25 et 30 psi) ;</li><li>la <b>vitesse</b> de la machine (2 niveaux : 200 et 250 bouteilles par minute).</li></ul>
+<p>Avec 2 répliques, cela fait <b>24 essais</b>. L’idée est la même qu’avec deux facteurs, avec plus de morceaux dans l’ANOVA.</p>
+<p><b>Résultat :</b> les trois facteurs ont un effet fort. L’interaction gaz × pression est faible (juste à la limite). Les autres interactions ne comptent pas.</p>
+<div class="key"><b>Décision.</b> Pression basse, vitesse haute (pour produire vite), et un meilleur contrôle du gaz.</div>
 </div>
 <div class="card rv">
 <h3>Tableau d'ANOVA (tableau 5.14)</h3>
-<p class="mute">Barre = F₀. Trait or = valeur critique F à 5 %. Cliquez sur une ligne pour l'explication.</p>
+<p class="mute">Chaque barre montre F. Le trait or est la limite : une barre qui dépasse = effet réel. Cliquez sur une ligne pour lire une explication.</p>
 <div id="bt"></div>
 <p class="mute" id="btTxt" style="margin-top:10px">Cliquez une source.</p>
 </div>
@@ -533,10 +529,9 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 <h2>Prédire la durée de vie à toute température</h2>
 <div class="grid2">
 <div class="rv">
-<p>La température est un facteur <b>quantitatif</b>. Plutôt que de comparer trois niveaux, on peut ajuster un <b>modèle de régression</b> qui prédit la réponse entre les niveaux testés. Avec trois températures, chaque matériau admet un terme linéaire et un terme quadratique :</p>
-<div class="eq" data-sym="β=bêta, coefficient::Coefficient de régression estimé par moindres carrés. β₀ : ordonnée ; β₁ : pente ; β₁₁ : courbure.">\[\hat y=\hat\beta_0+\hat\beta_1x+\hat\beta_{11}x^2\qquad x=\frac{\text{T}-70}{55}\]</div>
-<p>Le livre ajuste un seul modèle avec le matériau (qualitatif) et la température (quantitative), y compris les termes d'interaction : on obtient une courbe par matériau (figure 5.15). Quand les deux facteurs sont quantitatifs, on obtient une <b>surface de réponse</b> en 3D et ses <b>courbes de niveau</b>, comme pour la durée de vie d'un outil de coupe (exemple 5.5 : angle et vitesse de coupe).</p>
-<div class="key"><b>Prudence.</b> Le modèle est fiable entre 15 et 125 °F. Au-delà, c'est de l'extrapolation.</div>
+<p>La température est un <b>nombre</b>. On peut donc dessiner une <b>courbe</b> qui relie les résultats. Avec cette courbe, on peut <b>prévoir</b> la durée de vie à une température que l’on n’a pas testée, par exemple 100 °F.</p>
+<p>Ici, on obtient <b>une courbe pour chaque matériau</b>. Quand les deux facteurs sont des nombres, on obtient une <span class="tip" tabindex="0" data-t="Surface de réponse" data-tip="Une « carte » qui montre le résultat prévu pour chaque réglage, comme une carte de montagne.">surface de réponse</span> : une sorte de carte de montagne qui montre le résultat pour chaque réglage.</p>
+<div class="key"><b>Attention.</b> La courbe est fiable seulement <b>entre</b> les températures testées (15 à 125 °F). En dehors, c’est une supposition.</div>
 </div>
 <div class="card rv">
 <h3>Courbes de réponse par matériau</h3>
@@ -555,10 +550,10 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 <h2>Le radar et ses quatre opérateurs</h2>
 <div class="grid2">
 <div class="rv">
-<p>Une ingénieure étudie la détection de cibles sur un écran radar : <b>niveau de brouillage</b> (faible, moyen, fort) et <b>type de filtre</b> (1, 2). La réponse est l'intensité à laquelle l'opérateur voit la cible (plus bas = mieux). Chaque opérateur fait les 6 combinaisons dans un ordre aléatoire, mais les opérateurs n'ont pas tous la même vue : ce sont des <span class="tip" tabindex="0" data-t="Bloc" data-tip="Groupe d'essais réalisés dans des conditions homogènes (même opérateur, même jour, même lot). Le hasard est restreint à l'intérieur de chaque bloc.">blocs</span>.</p>
-<div class="eq">\[y_{ijk}=\mu+\tau_i+\beta_j+(\tau\beta)_{ij}+\delta_k+\varepsilon_{ijk}\]</div>
-<p>Le bloc retire sa variabilité de l'erreur. Le livre suppose aussi qu'il n'y a pas d'interaction entre blocs et traitements. Résultat (tableau 5.22) : brouillage et filtre sont significatifs à 1 %, l'interaction seulement à 10 %.</p>
-<div class="key"><b>Comparez.</b> Basculez « sans blocs » : la variabilité des opérateurs retombe dans l'erreur, MS<sub>E</sub> est multiplié par près de 3 et les F₀ s'effondrent.</div>
+<p>Parfois, une chose change les résultats mais <b>ne nous intéresse pas</b>. Exemple : une ingénieure étudie un écran radar (niveau de brouillage × type de filtre). Quatre opérateurs regardent l’écran, mais ils n’ont pas tous la même vue.</p>
+<p>On fait alors des <span class="tip" tabindex="0" data-t="Bloc" data-tip="Un groupe d’essais faits dans les mêmes conditions : même opérateur, même jour, même lot.">blocs</span> : chaque opérateur fait tous les essais. Ensuite, l’analyse <b>enlève</b> les différences entre opérateurs. Le bruit devient plus petit, et on voit mieux les vrais effets.</p>
+<p><b>Résultat :</b> le brouillage et le filtre ont un effet clair. L’interaction est faible.</p>
+<div class="key"><b>Comparez.</b> Appuyez sur « Sans blocs » : le bruit devient presque 3 fois plus grand, et les effets deviennent difficiles à voir.</div>
 </div>
 <div class="card rv">
 <h3>Avec ou sans blocs ?</h3>
@@ -591,8 +586,8 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 <div class="step" data-i="1"><div class="card"><span class="stc">Scène 1 · Le problème</span><h3>Une batterie pour tous les climats</h3><p style="margin:0">L'ingénieur peut choisir le matériau de la plaque, mais pas la température à laquelle la batterie servira. Il veut un matériau robuste.</p></div></div>
 <div class="step" data-i="2"><div class="card"><span class="stc">Scène 2 · Le plan</span><h3>Croiser les deux facteurs</h3><p style="margin:0">3 matériaux × 3 températures = 9 traitements, chacun répété 4 fois : 36 batteries testées dans un ordre aléatoire. C'est un plan factoriel 3².</p></div></div>
 <div class="step" data-i="3"><div class="card"><span class="stc">Scène 3 · Les données</span><h3>Des lignes qui se croisent</h3><p style="margin:0">Toutes les batteries durent moins longtemps à chaud. Mais le matériau 1 chute dès 70 °F, alors que le matériau 3 tient jusqu'à 125 °F : les lignes ne sont pas parallèles.</p></div></div>
-<div class="step" data-i="4"><div class="card"><span class="stc">Scène 4 · Le partage</span><h3>Qui explique la variabilité ?</h3><p style="margin:0">L'ANOVA découpe SS<sub>T</sub> = 77 647 en quatre morceaux : la température en explique la moitié, le matériau 14 %, l'interaction 12 %, et le bruit le reste.</p></div></div>
-<div class="step" data-i="5"><div class="card"><span class="stc">Scène 5 · Le verdict</span><h3>Trois effets significatifs</h3><p style="margin:0">Chaque F₀ = MS / MS<sub>E</sub> dépasse la valeur critique : matériau, température et interaction sont tous significatifs à 5 %.</p></div></div>
+<div class="step" data-i="4"><div class="card"><span class="stc">Scène 4 · Le partage</span><h3>Qui explique la variabilité ?</h3><p style="margin:0">L'ANOVA coupe la variabilité en quatre morceaux : la température en explique la moitié, le matériau 14 %, l'interaction 12 %, et le bruit le reste.</p></div></div>
+<div class="step" data-i="5"><div class="card"><span class="stc">Scène 5 · Le verdict</span><h3>Trois effets significatifs</h3><p style="margin:0">Pour chaque effet, F est grand : matériau, température et interaction ont tous un effet réel.</p></div></div>
 <div class="step" data-i="6"><div class="card"><span class="stc">Scène 6 · L'interaction</span><h3>Pas de « meilleur » matériau absolu</h3><p style="margin:0">Parce que l'interaction est réelle, la réponse à « quel matériau ? » dépend de la température. Les effets principaux seuls tromperaient.</p></div></div>
 <div class="step" data-i="7"><div class="card"><span class="stc">Scène 7 · Les comparaisons</span><h3>Tukey à 70 °F</h3><p style="margin:0">Avec T = 45,47 h, les matériaux 2 et 3 sont équivalents, le matériau 1 est nettement plus faible. Le matériau 3 est le plus robuste sur toute la plage.</p></div></div>
 <div class="step" data-i="8"><div class="card"><span class="stc">Scène 8 · La méthode</span><h3>Ce qu'il faut retenir</h3><p style="margin:0">Croiser les facteurs, lire les interactions, partager la variabilité, tester, vérifier les résidus, puis comparer les moyennes au bon niveau.</p></div></div>
@@ -673,22 +668,22 @@ acc:{y:'ȳ'},
 QZ:[
 {q:'Dans un plan factoriel, chaque réplique contient…',o:['Toutes les combinaisons des niveaux des facteurs','Un seul facteur à la fois','Seulement les niveaux hauts','Une combinaison tirée au hasard'],a:0,h:'Le mot « factoriel » veut dire « croisé ».',e:'Un plan factoriel teste toutes les combinaisons : avec a niveaux de A et b niveaux de B, chaque réplique contient ab combinaisons.'},
 {q:'L’effet principal d’un facteur, c’est…',o:['Le changement moyen de la réponse quand ce facteur passe du bas au haut','La valeur la plus grande observée','La variance de la réponse','Le nombre de niveaux du facteur'],a:0,h:'On compare deux moyennes.',e:'Effet principal = moyenne de la réponse au niveau haut − moyenne au niveau bas.'},
-{q:'Figure 5.1 : A bas donne 20 et 30, A haut donne 40 et 52. Que vaut l’effet de A ?',o:['21','11','10','46'],a:0,h:'(40 + 52)/2 − (20 + 30)/2.',e:'A = 46 − 25 = 21 : passer A du bas au haut augmente la réponse de 21 unités en moyenne.'},
+{q:'Figure 5.1 : A bas donne 20 et 30, A haut donne 40 et 52. Que vaut l’effet de A ?',o:['21','11','10','46'],a:0,h:'Moyenne quand A est haut, moins moyenne quand A est bas.',e:'A = 46 − 25 = 21 : passer A du bas au haut augmente la réponse de 21 unités en moyenne.'},
 {q:'On parle d’interaction entre A et B quand…',o:['L’effet de A dépend du niveau de B','A et B ont le même effet','A et B sont mesurés en même temps','B n’a aucun effet'],a:0,h:'Pensez aux lignes qui se croisent.',e:'Il y a interaction quand l’effet d’un facteur change selon le niveau de l’autre.'},
 {q:'Sur un graphique d’interaction, des lignes à peu près parallèles indiquent…',o:['Pas d’interaction','Une forte interaction','Une erreur de mesure','Un effet principal nul'],a:0,h:'Parallèle = même écart partout.',e:'Si les lignes sont parallèles, l’effet de A est le même à chaque niveau de B : il n’y a pas d’interaction.'},
 {q:'Pourquoi un plan factoriel vaut mieux qu’un plan « un facteur à la fois » ?',o:['Il est plus efficace et détecte les interactions','Il demande toujours moins d’un essai','Il évite de faire des mesures','Il n’a pas besoin de hasard'],a:0,h:'Deux avantages principaux.',e:'Le plan factoriel utilise chaque essai pour estimer plusieurs effets, et il est le seul à pouvoir révéler une interaction.'},
 {q:'Dans l’exemple des batteries, quels sont les deux facteurs ?',o:['Le type de matériau et la température','La tension et le courant','Le prix et la marque','La taille et le poids'],a:0,h:'3 matériaux et 3 températures.',e:'Facteur A : type de matériau de la plaque (1, 2, 3). Facteur B : température (15, 70, 125 °F).'},
 {q:'Combien d’essais compte l’expérience des batteries (3 matériaux, 3 températures, 4 répliques) ?',o:['36','12','9','24'],a:0,h:'a × b × n.',e:'N = abn = 3 × 3 × 4 = 36 batteries testées, dans un ordre tiré au hasard.'},
-{q:'Dans le modèle yᵢⱼₖ = μ + τᵢ + βⱼ + (τβ)ᵢⱼ + εᵢⱼₖ, que représente (τβ)ᵢⱼ ?',o:['L’effet d’interaction','L’erreur aléatoire','La moyenne générale','Le produit des deux moyennes'],a:0,h:'Ce terme dépend des deux indices à la fois.',e:'(τβ)ᵢⱼ est l’effet d’interaction : ce qui reste de la cellule (i, j) après avoir retiré les deux effets principaux.'},
-{q:'Dans la notation ȳᵢ.., que signifient les points ?',o:['On a fait la moyenne sur ces indices','Ce sont des multiplications','Ce sont des valeurs manquantes','Ce sont des décimales'],a:0,h:'Un point remplace un indice.',e:'Un point à la place d’un indice veut dire qu’on a sommé (ou moyenné) sur cet indice. ȳᵢ.. est la moyenne du niveau i de A.'},
-{q:'La décomposition de l’ANOVA à deux facteurs est…',o:['SS_T = SS_A + SS_B + SS_AB + SS_E','SS_T = SS_A × SS_B','SS_T = SS_A − SS_B','SS_T = SS_E seulement'],a:0,h:'Les sommes de carrés s’additionnent.',e:'La variabilité totale se partage exactement entre A, B, l’interaction AB et l’erreur.'},
-{q:'Combien de degrés de liberté pour l’interaction AB avec a = 3 et b = 3 ?',o:['4','2','8','27'],a:0,h:'(a − 1)(b − 1).',e:'ddl(AB) = (a − 1)(b − 1) = 2 × 2 = 4.'},
-{q:'Combien de degrés de liberté pour l’erreur dans l’exemple des batteries ?',o:['27','35','9','4'],a:0,h:'ab(n − 1).',e:'ddl(erreur) = ab(n − 1) = 9 × 3 = 27.'},
-{q:'Comment calcule-t-on le F₀ d’un effet ?',o:['MS de l’effet divisé par MS de l’erreur','SS de l’effet divisé par SS total','MS de l’erreur divisé par MS de l’effet','La moyenne divisée par l’écart type'],a:0,h:'On compare l’effet au bruit.',e:'F₀ = MS(effet) / MS(erreur). Si l’effet est nul, F₀ est proche de 1.'},
-{q:'Batteries : F₀ de l’interaction = 3,56 avec p = 0,019. Que conclut-on (α = 0,05) ?',o:['L’interaction est significative','Il n’y a aucune interaction','Le matériau n’a pas d’effet','Il faut plus de répliques'],a:0,h:'Comparez p à 0,05.',e:'p = 0,019 < 0,05 : l’interaction matériau × température est significative.'},
+{q:'Que veut dire « bruit » dans une expérience ?',o:['Les petites différences dues au hasard','Le son de la machine','Une erreur de calcul','Le facteur le plus important'],a:0,h:'Ce que le modèle n’explique pas.',e:'Le bruit, ce sont les petites différences entre essais qui viennent du hasard (mesure, fabrication…).'},
+{q:'Que fait l’ANOVA ?',o:['Elle partage la variabilité en morceaux','Elle calcule seulement la moyenne','Elle choisit les facteurs','Elle supprime les mauvaises mesures'],a:0,h:'D’où vient la variabilité ?',e:'L’ANOVA coupe la variabilité en morceaux : chaque facteur, l’interaction et le bruit.'},
+{q:'Dans l’ANOVA des batteries, combien y a-t-il de morceaux ?',o:['4 : matériau, température, interaction, bruit','2 : matériau et température','1 : le total','3 : matériau, température, bruit'],a:0,h:'N’oubliez pas l’interaction et le hasard.',e:'Quatre morceaux : le matériau, la température, l’interaction et le bruit.'},
+{q:'Quel facteur explique la plus grande part de la variabilité des batteries ?',o:['La température','Le matériau','L’interaction','Le bruit'],a:0,h:'Environ la moitié.',e:'La température explique environ la moitié de la variabilité ; le matériau 14 % et l’interaction 12 %.'},
+{q:'Que veut dire « significatif » ?',o:['L’effet est trop grand pour être dû au hasard','L’effet est très petit','Le calcul est faux','On a fait beaucoup d’essais'],a:0,h:'On compare avec le hasard.',e:'Un effet significatif est trop grand pour venir seulement du hasard. On le voit avec une p-value plus petite que 0,05.'},
+{q:'Un grand F veut dire…',o:['L’effet est beaucoup plus fort que le bruit','L’effet est plus faible que le bruit','Il n’y a pas de bruit','Il faut refaire l’expérience'],a:0,h:'F = effet ÷ bruit.',e:'F compare l’effet au bruit. Si F est proche de 1, l’effet ne fait pas plus que le hasard. Grand F = effet réel.'},
+{q:'Batteries : le F de l’interaction = 3,56 avec p = 0,019. Que conclut-on (seuil 0,05) ?',o:['L’interaction est significative','Il n’y a aucune interaction','Le matériau n’a pas d’effet','Il faut plus de répliques'],a:0,h:'Comparez p à 0,05.',e:'p = 0,019 < 0,05 : l’interaction matériau × température est significative.'},
 {q:'Quand l’interaction est significative, il faut…',o:['Comparer les niveaux d’un facteur à niveau fixé de l’autre','Ignorer l’interaction','Ne regarder que les effets principaux','Supprimer un facteur'],a:0,h:'Le « meilleur » matériau dépend de la température.',e:'Avec une interaction, un effet principal seul peut tromper. On compare par exemple les matériaux à 70 °F (test de Tukey).'},
-{q:'Pour vérifier l’adéquation du modèle, on examine surtout…',o:['Les résidus','Le nombre de facteurs','Le prix des essais','La p-value seule'],a:0,h:'Ce qui reste après le modèle.',e:'On trace les résidus eᵢⱼₖ = yᵢⱼₖ − ȳᵢⱼ. (droite de Henry, résidus contre valeurs ajustées) pour vérifier normalité et variance constante.'},
-{q:'Avec une seule observation par cellule (n = 1), quel problème apparaît ?',o:['Plus de degrés de liberté pour l’erreur','Les moyennes sont impossibles à calculer','Le plan n’est plus factoriel','Les facteurs deviennent aléatoires'],a:0,h:'ab(n − 1) avec n = 1…',e:'Avec n = 1, ab(n − 1) = 0 : pas d’estimation de l’erreur. On suppose alors l’absence d’interaction, ou on utilise le test d’additivité de Tukey.'},
+{q:'Pour vérifier que le modèle est correct, on regarde surtout…',o:['Les résidus','Le nombre de facteurs','Le prix des essais','La couleur du graphique'],a:0,h:'Ce que le modèle n’explique pas.',e:'Le résidu est la différence entre la mesure et la prévision. Les résidus doivent être presque sur une droite et sans forme d’entonnoir.'},
+{q:'Si on fait une seule mesure par mélange, quel problème apparaît ?',o:['On ne peut plus mesurer le bruit','On ne peut plus calculer les moyennes','Le plan n’est plus factoriel','Les facteurs disparaissent'],a:0,h:'Pour mesurer le hasard, il faut répéter.',e:'Sans répétition, on ne peut pas mesurer le bruit. Il faut supposer qu’il n’y a pas d’interaction, ou faire un test spécial.'},
 {q:'Quand un facteur est quantitatif (comme la température), on peut…',o:['Ajuster une courbe ou une surface de réponse','Seulement faire un test t','Ignorer ce facteur','Le transformer en texte'],a:0,h:'Section 5.5.',e:'Avec un facteur quantitatif, on ajuste un modèle de régression (linéaire, quadratique) pour prédire la réponse entre les niveaux testés.'},
 {q:'Dans l’exemple du radar, pourquoi les opérateurs sont-ils des blocs ?',o:['Pour retirer leurs différences de l’erreur','Parce qu’ils sont un facteur d’intérêt','Pour avoir moins d’essais','Pour rendre les données normales'],a:0,h:'Les opérateurs n’ont pas tous la même vue.',e:'Les opérateurs diffèrent en habileté. En faisant de chacun un bloc, on retire cette variabilité de l’erreur : les tests deviennent plus précis.'}],
 story:()=>{let h='';const MC=[CO,TE,GO];
@@ -997,20 +992,20 @@ window.appli=function(sel,steps){const R=document.querySelector(sel);if(!R)retur
  upd()};
 
 appli('#application',[
-{t:'Les totaux',q:'Calculez le total général y... et les totaux des deux outils.',in:[{l:'y... =',v:27.5,tol:.01},{l:'y₁.. =',v:15.2,tol:.01},{l:'y₂.. =',v:12.3,tol:.01}],h:'additionnez les 6 mesures de chaque outil.',
- s:String.raw`<p>Totaux des cellules \(y_{ij.}\) : outil 1 : 3,8 ; 5,0 ; 6,4. Outil 2 : 3,1 ; 4,2 ; 5,0.</p><p>\[y_{1..}=3{,}8+5{,}0+6{,}4=15{,}2\]\[y_{2..}=12{,}3\]\[y_{...}=27{,}5\]</p><p>Totaux des avances : \(y_{.1.}=6{,}9\), \(y_{.2.}=9{,}2\), \(y_{.3.}=11{,}4\).</p>`},
-{t:'La somme des carrés totale',q:'Sachant que Σ y² = 66,43, calculez SS<sub>T</sub>.',in:[{l:'SS<sub>T</sub> =',v:3.4092,tol:.003}],h:'SS_T = Σ y² − y...² / N, avec N = abn = 12.',
- s:String.raw`<p>\[\mathrm{SS}_T=\sum\sum\sum y_{ijk}^2-\frac{y_{...}^2}{abn}=66{,}43-\frac{27{,}5^2}{12}=66{,}43-63{,}0208=3{,}4092\]</p>`},
-{t:'Les effets principaux',q:'Calculez SS<sub>A</sub> (outil) et SS<sub>B</sub> (avance).',in:[{l:'SS<sub>A</sub> =',v:.7008,tol:.003},{l:'SS<sub>B</sub> =',v:2.5317,tol:.003}],h:'SS_A = Σ yᵢ..² / (bn) − y...² / N ; SS_B = Σ y.ⱼ.² / (an) − y...² / N.',
- s:String.raw`<p>\[\mathrm{SS}_A=\frac{15{,}2^2+12{,}3^2}{3\times2}-63{,}0208=63{,}7217-63{,}0208=0{,}7008\]</p><p>\[\mathrm{SS}_B=\frac{6{,}9^2+9{,}2^2+11{,}4^2}{2\times2}-63{,}0208=65{,}5525-63{,}0208=2{,}5317\]</p>`},
-{t:'Interaction et erreur',q:'Calculez SS<sub>AB</sub> et SS<sub>E</sub>.',in:[{l:'SS<sub>AB</sub> =',v:.0717,tol:.003},{l:'SS<sub>E</sub> =',v:.105,tol:.003}],h:'passez par SS des sous-totaux = Σ yᵢⱼ.² / n − y...² / N.',
- s:String.raw`<p>\[\mathrm{SS}_{\text{sous-totaux}}=\frac{3{,}8^2+5{,}0^2+6{,}4^2+3{,}1^2+4{,}2^2+5{,}0^2}{2}-63{,}0208=3{,}3042\]</p><p>\[\mathrm{SS}_{AB}=3{,}3042-0{,}7008-2{,}5317=0{,}0717\]\[\mathrm{SS}_E=3{,}4092-3{,}3042=0{,}1050\]</p>`},
-{t:'Les carrés moyens',q:'Avec les ddl a − 1 = 1, b − 1 = 2, (a − 1)(b − 1) = 2 et ab(n − 1) = 6, calculez MS<sub>B</sub> et MS<sub>E</sub>.',in:[{l:'MS<sub>B</sub> =',v:1.2658,tol:.003},{l:'MS<sub>E</sub> =',v:.0175,tol:.0005}],h:'MS = SS / ddl.',
- s:String.raw`<table class="ap-tb"><thead><tr><th>Source</th><th>SS</th><th>ddl</th><th>MS</th><th>F₀</th></tr></thead><tbody><tr><td>Outil (A)</td><td>0,7008</td><td>1</td><td>0,7008</td><td>40,05</td></tr><tr><td>Avance (B)</td><td>2,5317</td><td>2</td><td>1,2658</td><td>72,33</td></tr><tr><td>AB</td><td>0,0717</td><td>2</td><td>0,0358</td><td>2,05</td></tr><tr><td>Erreur</td><td>0,1050</td><td>6</td><td>0,0175</td><td></td></tr><tr><td>Total</td><td>3,4092</td><td>11</td><td></td><td></td></tr></tbody></table>`},
-{t:'Les tests F',q:'Valeurs critiques à 5 % : F₀,₀₅;₁;₆ = 5,99 et F₀,₀₅;₂;₆ = 5,14. Quels effets sont significatifs ?',ch:['Outil et avance, pas l’interaction','Les trois effets','Seulement l’avance','Aucun effet'],a:0,h:'F₀ = MS / MS_E, puis comparez à la valeur critique.',
- s:String.raw`<p>\[F_0(A)=\frac{0{,}7008}{0{,}0175}=40{,}05>5{,}99\]\[F_0(B)=\frac{1{,}2658}{0{,}0175}=72{,}33>5{,}14\]\[F_0(AB)=\frac{0{,}0358}{0{,}0175}=2{,}05<5{,}14\]</p><p>L’outil et l’avance ont un effet significatif ; l’interaction non. On peut donc interpréter les effets principaux directement.</p>`},
-{t:'La recommandation',q:'L’atelier veut la rugosité la plus faible. Quel réglage conseillez-vous ?',ch:['Outil 2, avance 0,20 mm/tr','Outil 1, avance 0,20 mm/tr','Outil 2, avance 0,30 mm/tr','Outil 1, avance 0,30 mm/tr'],a:0,h:'comparez les moyennes de cellule.',
- s:String.raw`<p>Moyennes de cellule \(\bar y_{ij.}\) : outil 1 : 1,90 / 2,50 / 3,20 ; outil 2 : <b>1,55</b> / 2,10 / 2,50 µm. La rugosité augmente avec l’avance pour les deux outils (pas d’interaction), et l’outil 2 est meilleur partout.</p><div class="key"><b>Conseil.</b> Outil 2 à 0,20 mm/tr. Si la cadence compte, l’outil 2 à 0,25 mm/tr (2,10 µm) reste meilleur que l’outil 1 à 0,20.</div>`}]);
+{t:'Les totaux',q:'Additionnez toutes les mesures (le total général), puis les 6 mesures de chaque outil.',in:[{l:'Total général =',v:27.5,tol:.01},{l:'Total outil 1 =',v:15.2,tol:.01},{l:'Total outil 2 =',v:12.3,tol:.01}],h:'additionnez les 6 mesures de chaque outil.',
+ s:String.raw`<p>Outil 1 : 1,8 + 2,0 + 2,6 + 2,4 + 3,1 + 3,3 = <b>15,2</b></p><p>Outil 2 : 1,6 + 1,5 + 2,0 + 2,2 + 2,4 + 2,6 = <b>12,3</b></p><p>Total général : 15,2 + 12,3 = <b>27,5</b></p>`},
+{t:'Les moyennes',q:'Calculez la moyenne de chaque outil (6 mesures par outil).',in:[{l:'Moyenne outil 1 =',v:2.533,tol:.01},{l:'Moyenne outil 2 =',v:2.05,tol:.01}],h:'total de l’outil ÷ 6.',
+ s:String.raw`<p>Outil 1 : 15,2 ÷ 6 = <b>2,53</b></p><p>Outil 2 : 12,3 ÷ 6 = <b>2,05</b></p><p>L’outil 2 donne une surface plus lisse (plus petit = mieux).</p>`},
+{t:'Les moyennes par case',q:'Calculez la moyenne de chaque case pour l’outil 2 (2 mesures par case).',in:[{l:'Avance lente =',v:1.55,tol:.01},{l:'Moyenne =',v:2.1,tol:.01},{l:'Rapide =',v:2.5,tol:.01}],h:'(mesure 1 + mesure 2) ÷ 2.',
+ s:String.raw`<table class="ap-tb"><thead><tr><th>Outil</th><th>Lente</th><th>Moyenne</th><th>Rapide</th></tr></thead><tbody><tr><td>1</td><td>1,90</td><td>2,50</td><td>3,20</td></tr><tr><td>2</td><td><b>1,55</b></td><td>2,10</td><td>2,50</td></tr></tbody></table><p>Pour les deux outils, la rugosité monte quand l’avance est plus rapide.</p>`},
+{t:'Lire le graphique',q:'Dessinez une ligne par outil. Les deux lignes sont presque parallèles. Qu’est-ce que cela veut dire ?',ch:['Il n’y a probablement pas d’interaction','Il y a une forte interaction','L’avance n’a pas d’effet','Les deux outils sont identiques'],a:0,h:'Lignes parallèles = …',
+ s:String.raw`<p>Les deux lignes montent de la même façon. L’effet de l’avance est presque le même pour les deux outils : il n’y a probablement <b>pas d’interaction</b>.</p>`},
+{t:'Le tableau de l’ANOVA',q:'Le site a calculé l’ANOVA. Quel effet a le plus grand F ?',ch:['L’avance (F = 72,3)','L’outil (F = 40,1)','L’interaction (F = 2,1)','Le bruit'],a:0,h:'Cherchez le plus grand nombre dans la colonne F.',
+ s:String.raw`<table class="ap-tb"><thead><tr><th>Source</th><th>F</th><th>Limite (5 %)</th><th>Conclusion</th></tr></thead><tbody><tr><td>Outil</td><td>40,1</td><td>6,0</td><td>effet réel</td></tr><tr><td>Avance</td><td>72,3</td><td>5,1</td><td>effet réel</td></tr><tr><td>Interaction</td><td>2,1</td><td>5,1</td><td>pas d’effet</td></tr></tbody></table><p>Un F plus grand que la limite = effet réel.</p>`},
+{t:'Les conclusions',q:'Quels effets sont réels ?',ch:['L’outil et l’avance, pas l’interaction','Les trois effets','Seulement l’avance','Aucun effet'],a:0,h:'Comparez chaque F à sa limite.',
+ s:String.raw`<p>Outil : 40,1 &gt; 6,0 → <b>effet réel</b>. Avance : 72,3 &gt; 5,1 → <b>effet réel</b>. Interaction : 2,1 &lt; 5,1 → <b>pas d’effet</b>.</p><p>Comme il n’y a pas d’interaction, on peut regarder chaque facteur seul.</p>`},
+{t:'La recommandation',q:'L’atelier veut la surface la plus lisse. Quel réglage conseillez-vous ?',ch:['Outil 2, avance lente','Outil 1, avance lente','Outil 2, avance rapide','Outil 1, avance rapide'],a:0,h:'Cherchez la plus petite moyenne.',
+ s:String.raw`<p>La plus petite moyenne est <b>1,55</b> : outil 2 avec l’avance lente. L’outil 2 est meilleur pour toutes les avances.</p><div class="key"><b>Conseil.</b> Outil 2, avance lente. Si l’atelier veut produire plus vite, il peut prendre l’outil 2 avec l’avance moyenne (2,10) : c’est mieux que l’outil 1 avec la même avance (2,50).</div>`}]);
 
 {const D=CFG.D,SUB=CFG.SUB,SUP=CFG.SUP,glyph=CFG.glyph,ACC=CFG.acc||{};
  window.annotate=()=>{document.querySelectorAll('.katex').forEach(K=>{if(K.dataset.an||K.closest(".ap-sol:not(.open)"))return;K.dataset.an=1;const eq=K.closest('.eq'),ov={};if(eq&&eq.dataset.sym)eq.dataset.sym.split('|').forEach(x=>{const[k,v]=x.split('=');ov[k]=v});
