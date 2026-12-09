@@ -246,6 +246,17 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 .chips button.on{background:var(--go);color:#0b0618;border-color:var(--go)}
 .chips button.in{background:var(--te);color:#0b0618;border-color:var(--te)}
 .pt{cursor:pointer}
+/* B1 : encadré de vocabulaire et listes simples */
+.mots{border:1px solid var(--line);border-radius:16px;padding:12px 16px;margin:10px 0 16px;background:#ffffff08}
+.mots .ml{display:inline-block;font:700 12px Space Grotesk,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--te);margin-bottom:6px}
+.mots dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px}
+.mots dt{font-weight:700;color:var(--go)}.mots dd{margin:0}
+@media(max-width:560px){.mots dl{grid-template-columns:minmax(0,1fr)}.mots dd{margin-bottom:6px}}
+ul.simple{margin:0 0 1em;padding-left:1.2em}ul.simple li{margin:4px 0}
+.qrc .qr{width:180px;height:180px}
+.qrc.full{position:fixed;inset:0;z-index:80;margin:0!important;border-radius:0;display:grid;place-items:center;background:var(--bg);opacity:1!important;transform:none!important}
+.qrc.full .qrbox{flex-direction:column;text-align:center;align-items:center}
+.qrc.full .qr{width:min(78vmin,520px);height:min(78vmin,520px);padding:18px}
 
 /* application corrigée */
 .ap-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
@@ -1171,6 +1182,12 @@ function cfl(){cx.clearRect(0,0,cf.width,cf.height);parts=parts.filter(p=>p.l>0)
 if(window.QONLY||location.hash==='#quiz'){document.body.classList.add('qmode');scrollTo(0,0)}
 if(window.QONLY)$('#toCourse').href='index.html';
 addEventListener('hashchange',()=>{if(window.QONLY)return;if(location.hash!=='#quiz'&&document.body.classList.contains('qmode')){document.body.classList.remove('qmode');setTimeout(()=>{const t=document.getElementById(location.hash.slice(1));t&&t.scrollIntoView()},40)}});
+/* ---------- QR de fin : ouvrir le cours ---------- */
+{const box=$('#qrC');if(box&&CFG.courseUrl){const u=CFG.courseUrl;document.querySelectorAll('.qrclink').forEach(a=>{a.href=u;a.textContent=u});
+ const draw=()=>{if(typeof qrcode!=='function'){box.textContent='…';return}const g=qrcode(0,'M');g.addData(u);g.make();box.innerHTML=g.createSvgTag({cellSize:6,margin:2,scalable:true})};
+ addEventListener('load',draw);draw();
+ const card=$('#qrCourse'),bt=$('#qrCBig');if(bt)bt.onclick=()=>{const on=card.classList.toggle('full');bt.textContent=on?'Fermer':'Afficher en grand'};
+ card&&card.addEventListener('click',e=>{if(e.target===card&&card.classList.contains('full')){card.classList.remove('full');bt.textContent='Afficher en grand'}})}}
 /* ---------- ch.6 : titres qui se « décodent » ---------- */
 {const G='01+−±ABCxy#<>/';const run=h=>{if(h.dataset.dec)return;h.dataset.dec=1;const ws=[...h.querySelectorAll('.w')].filter(w=>!w.children.length);if(!ws.length)return;
   const orig=ws.map(w=>w.textContent);let f=0;const N=22;

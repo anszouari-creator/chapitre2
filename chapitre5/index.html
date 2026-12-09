@@ -253,6 +253,10 @@ td.cell small{display:block;color:var(--go);font-weight:700}
 .mots dt{font-weight:700;color:var(--go)}.mots dd{margin:0}
 @media(max-width:560px){.mots dl{grid-template-columns:minmax(0,1fr)}.mots dd{margin-bottom:6px}}
 ul.simple{margin:0 0 1em;padding-left:1.2em}ul.simple li{margin:4px 0}
+.qrc .qr{width:180px;height:180px}
+.qrc.full{position:fixed;inset:0;z-index:80;margin:0!important;border-radius:0;display:grid;place-items:center;background:var(--bg);opacity:1!important;transform:none!important}
+.qrc.full .qrbox{flex-direction:column;text-align:center;align-items:center}
+.qrc.full .qr{width:min(78vmin,520px);height:min(78vmin,520px);padding:18px}
 
 /* application corrigée */
 .ap-wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
@@ -602,7 +606,9 @@ ul.simple{margin:0 0 1em;padding-left:1.2em}ul.simple li{margin:4px 0}
 <a class="vcard" href="https://www.youtube.com/results?search_query=plan+factoriel+interaction+explication"><span class="pl"></span><span><b>Plans factoriels, en français</b><small>Recherche YouTube : explications simples</small></span></a>
 </div>
 <a class="btn p" href="#quiz" style="margin-top:16px">Je suis prêt : au quiz</a></div>
-</div></div></section>
+</div>
+<div class="card rv qrc" id="qrCourse" style="margin-top:40px"><div class="qrbox"><div class="qr" id="qrC" role="img" aria-label="QR code vers le cours"></div><div style="flex:1;min-width:200px"><span class="pill">Fin du cours</span><h3 style="margin-bottom:6px">Lire le cours sur votre téléphone</h3><p class="mute" style="margin-bottom:10px">Scannez ce code avec l'appareil photo du téléphone : le cours s'ouvre directement, du début. Lien : <a class="qrclink" style="overflow-wrap:anywhere"></a></p><button id="qrCBig">Afficher en grand</button></div></div></div>
+</div></section>
 
 <!-- QUIZ -->
 <section class="band" id="quiz" data-fx="rise"><div class="qwrap">
@@ -619,7 +625,7 @@ ul.simple{margin:0 0 1em;padding-left:1.2em}ul.simple li{margin:4px 0}
 <script>
 {
 /* ---------- configuration du chapitre 5 ---------- */
-const CFG={chap:'5',url:'https://anszouari-creator.github.io/chapitre2/chapitre5/quiz.html',qrKey:'ch5-qr1',
+const CFG={chap:'5',courseUrl:'https://anszouari-creator.github.io/chapitre2/chapitre5/',url:'https://anszouari-creator.github.io/chapitre2/chapitre5/quiz.html',qrKey:'ch5-qr1',
 sym:['A','B','AB','τ','β','(τβ)','SS','MS','F₀','ȳ..','a×b','ε','x₁x₂','n'],
 D:{'y':['y, observation','Une valeur mesurée de la réponse (ici, la durée de vie d’une batterie, en heures).'],
 'ȳ':['y barre, moyenne','Moyenne des observations. Les points en indice disent sur quoi on a fait la moyenne.'],
@@ -1096,6 +1102,12 @@ function cfl(){cx.clearRect(0,0,cf.width,cf.height);parts=parts.filter(p=>p.l>0)
 if(window.QONLY||location.hash==='#quiz'){document.body.classList.add('qmode');scrollTo(0,0)}
 if(window.QONLY)$('#toCourse').href='index.html';
 addEventListener('hashchange',()=>{if(window.QONLY)return;if(location.hash!=='#quiz'&&document.body.classList.contains('qmode')){document.body.classList.remove('qmode');setTimeout(()=>{const t=document.getElementById(location.hash.slice(1));t&&t.scrollIntoView()},40)}});
+/* ---------- QR de fin : ouvrir le cours ---------- */
+{const box=$('#qrC');if(box&&CFG.courseUrl){const u=CFG.courseUrl;document.querySelectorAll('.qrclink').forEach(a=>{a.href=u;a.textContent=u});
+ const draw=()=>{if(typeof qrcode!=='function'){box.textContent='…';return}const g=qrcode(0,'M');g.addData(u);g.make();box.innerHTML=g.createSvgTag({cellSize:6,margin:2,scalable:true})};
+ addEventListener('load',draw);draw();
+ const card=$('#qrCourse'),bt=$('#qrCBig');if(bt)bt.onclick=()=>{const on=card.classList.toggle('full');bt.textContent=on?'Fermer':'Afficher en grand'};
+ card&&card.addEventListener('click',e=>{if(e.target===card&&card.classList.contains('full')){card.classList.remove('full');bt.textContent='Afficher en grand'}})}}
 }
 </script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
